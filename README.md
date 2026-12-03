@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PandaVR — Sitio web
 
-## Getting Started
+Sitio oficial de **PandaVR**: convierte tu celular en un visor VR para SteamVR desde tu PC, con mandos hechos con el celular y pelotas de ping‑pong.
 
-First, run the development server:
+Aquí la gente conoce el producto, crea su cuenta, compra Premium y descarga la app para Windows y Android.
 
+## Stack
+- [Next.js](https://nextjs.org) (App Router) + TypeScript
+- Tailwind CSS
+- [Motion](https://motion.dev) para las animaciones
+- Previsto: Supabase (cuentas y base de datos), Wompi y PayPal (pagos), Netlify (hosting)
+
+## Empezar
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # compilación de producción
+npm run lint
 ```
+Copia `.env.example` a `.env.local` cuando se conecten los servicios.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estructura
+| Ruta | Qué hay |
+|---|---|
+| `app/` | Páginas: inicio, precios, descargar, iniciar sesión, registro, cuenta, términos, privacidad, blog |
+| `app/auth/dispositivo` + `app/api/auth/dispositivo` | Inicio de sesión desde la app de PC o del celular (código de dispositivo) |
+| `components/` | Barra, olas, cintas, mascota, secciones de la portada |
+| `lib/datos.ts` | **Textos editables**: planes, precios, pasos, funciones, FAQ, enlaces de descarga |
+| `lib/auth.ts`, `lib/pagos.ts`, `lib/telemetria.ts` | Esqueletos de cuentas, pagos y telemetría (aún sin servicios reales) |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estado
+- Portada y páginas listas.
+- Cuentas, pagos y descargas funcionan en modo demostración: no están conectados a Supabase, Wompi ni PayPal.
+- Logo y mascota son provisionales hasta tener el arte final en SVG.
+- Los textos legales son un borrador y hay que revisarlos antes de vender.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Accesibilidad
+Respeta `prefers-reduced-motion`, se puede navegar con teclado, tiene foco visible y el contraste cumple AA.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+© 2026 PandaVR. Todos los derechos reservados.
