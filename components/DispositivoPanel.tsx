@@ -5,11 +5,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import RequiereSesion from "./RequiereSesion";
 import Boton from "./Boton";
+import { useIdioma } from "@/lib/i18n/cliente";
 
 type Estado = "espera" | "aprobado" | "rechazado" | "error" | "expirado";
 
 function Confirmar({ correo, token, inicial }: { correo: string; token: string; inicial: string }) {
   const id = useId();
+  const { t } = useIdioma();
+  const d = t.dispositivo;
   const [codigo, setCodigo] = useState(inicial.toUpperCase());
   const [estado, setEstado] = useState<Estado>("espera");
   const [ocupado, setOcupado] = useState(false);
@@ -34,14 +37,12 @@ function Confirmar({ correo, token, inicial }: { correo: string; token: string; 
   if (estado === "aprobado" || estado === "rechazado") {
     return (
       <div className="max-w-xl panel p-8" role="status">
-        <h2 className="t-tarjeta">{estado === "aprobado" ? "Dispositivo vinculado" : "Solicitud rechazada"}</h2>
+        <h2 className="t-tarjeta">{estado === "aprobado" ? d.vinculado : d.rechazada}</h2>
         <p className="mt-3 text-suave">
-          {estado === "aprobado"
-            ? "Ya puedes volver a la app de PandaVR. Se iniciará sesión sola en unos segundos."
-            : "No se vinculó ningún dispositivo. Puedes cerrar esta pestaña."}
+          {estado === "aprobado" ? d.vinculadoTexto : d.rechazadaTexto}
         </p>
         <Link href="/cuenta" className="enlace mt-6 inline-block">
-          Ir a mi cuenta
+          {d.irCuenta}
         </Link>
       </div>
     );
@@ -49,12 +50,12 @@ function Confirmar({ correo, token, inicial }: { correo: string; token: string; 
 
   return (
     <div className="max-w-xl panel p-8">
-      <h2 className="t-tarjeta">Confirma el código de tu app</h2>
+      <h2 className="t-tarjeta">{d.confirmaCodigo}</h2>
       <p className="mt-3 text-suave">
-        Vas a vincular la app de PandaVR con la cuenta <strong className="font-medium text-tinta">{correo}</strong>. Confirma solo si el código coincide con el que ves en la app.
+        {d.vasA} <strong className="font-medium text-tinta">{correo}</strong>. {d.vasB}
       </p>
       <label htmlFor={id} className="mt-6 block text-sm text-suave">
-        Código
+        {d.codigo}
       </label>
       <input
         id={id}
@@ -66,15 +67,15 @@ function Confirmar({ correo, token, inicial }: { correo: string; token: string; 
         className="campo mt-2 h-14 text-center text-2xl font-medium tabular-nums tracking-widest"
       />
       <p role="alert" className="mt-3 min-h-6 text-sm text-error">
-        {estado === "error" && "Código no válido o no se pudo confirmar."}
-        {estado === "expirado" && "El código expiró o ya se usó. Genera uno nuevo en la app."}
+        {estado === "error" && d.errorCodigo}
+        {estado === "expirado" && d.expirado}
       </p>
       <div className="mt-2 flex flex-wrap gap-3">
         <Boton variante="primario" onClick={() => enviar("aprobar")} disabled={ocupado || codigo.length < 8}>
-          Confirmar
+          {d.confirmar}
         </Boton>
         <Boton variante="secundario" onClick={() => enviar("rechazar")} disabled={ocupado || codigo.length < 8}>
-          No fui yo
+          {d.noFuiYo}
         </Boton>
       </div>
     </div>
@@ -83,11 +84,12 @@ function Confirmar({ correo, token, inicial }: { correo: string; token: string; 
 
 /** Debe renderizarse dentro de <Suspense> (usa useSearchParams). */
 export default function DispositivoPanel() {
+  const { t } = useIdioma();
   const codigo = useSearchParams().get("codigo") ?? "";
   const volverA = `/auth/dispositivo${codigo ? `?codigo=${encodeURIComponent(codigo)}` : ""}`;
   return (
     <RequiereSesion
-      motivo="Inicia sesión en el navegador para vincular tu app de escritorio o de celular."
+      motivo={t.dispositivo.motivo}
       volverA={volverA}
     >
       {(sesion) => <Confirmar correo={sesion.correo} token={sesion.token} inicial={codigo} />}

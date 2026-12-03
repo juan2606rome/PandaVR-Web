@@ -6,6 +6,7 @@ const trazos = {
   mas: "M12 5v14M5 12h14",
   menu: "M4 8h16M4 16h16",
   cerrar: "M6 6l12 12M18 6L6 18",
+  idioma: "M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20M2 12h20M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20",
 } as const;
 
 export default function Icono({ nombre, tamaño = 18, className = "" }: { nombre: keyof typeof trazos; tamaño?: number; className?: string }) {

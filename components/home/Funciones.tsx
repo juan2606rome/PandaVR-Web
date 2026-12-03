@@ -5,9 +5,7 @@ import { motion, useInView, useMotionValueEvent, useScroll } from "motion/react"
 import Revelar from "../Revelar";
 import Punto from "../Punto";
 import { escenas } from "./EscenasFunciones";
-import { funciones as f } from "@/lib/datos";
-
-const bloques = [f.seisDof, f.latencia, f.mandos, f.pelotas, f.steamvr] as const;
+import { useIdioma } from "@/lib/i18n/cliente";
 
 /** En móvil cada bloque lleva su escena debajo; se anima al entrar en pantalla. */
 function EscenaMovil({ indice }: { indice: number }) {
@@ -22,6 +20,8 @@ function EscenaMovil({ indice }: { indice: number }) {
 }
 
 export default function Funciones() {
+  const { t } = useIdioma();
+  const bloques = t.funciones.bloques;
   const columna = useRef<HTMLDivElement>(null);
   const [activo, setActivo] = useState(0);
   const visible = useInView(columna, { margin: "-20% 0px -20% 0px" });
@@ -35,7 +35,7 @@ export default function Funciones() {
     <section id="funciones" className="oscuro fondo-oscuro scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-[1200px] px-6 md:px-8">
         <Revelar>
-          <h2 className="t-seccion max-w-2xl">Lo que hace tu celular dentro de la realidad virtual</h2>
+          <h2 className="t-seccion max-w-2xl">{t.funciones.titulo}</h2>
         </Revelar>
 
         <div className="mt-10 lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-16">
@@ -48,7 +48,7 @@ export default function Funciones() {
                 <div className={`max-w-md transition-colors duration-300 lg:border-l-2 lg:pl-8 ${activo === i ? "lg:border-acento" : "lg:border-transparent"}`}>
                   <h3 className="t-bloque">{b.titulo}</h3>
                   <p className="mt-4 text-lg text-suave">{b.texto}</p>
-                  {"puntos" in b && (
+                  {b.puntos && (
                     <ul className="mt-6 space-y-3">
                       {b.puntos.map((t) => (
                         <li key={t} className="flex gap-3 text-suave">

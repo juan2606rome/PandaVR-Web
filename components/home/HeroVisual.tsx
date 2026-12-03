@@ -2,17 +2,18 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Punto from "../Punto";
+import { useIdioma } from "@/lib/i18n/cliente";
 
 const SALIDA = [0.22, 1, 0.36, 1] as const;
 
 /** Biblioteca genérica: categorías inventadas, sin juegos ni arte reales. */
 const portadas = [
-  { nombre: "Ritmo", fondo: "#1f4f4c", trazo: "#3fb5aa", forma: "anillos" },
-  { nombre: "Carreras", fondo: "#5a2327", trazo: "#e0645e", forma: "rayas" },
-  { nombre: "Espacio", fondo: "#1f2547", trazo: "#8e9cf0", forma: "puntos" },
-  { nombre: "Puzles", fondo: "#4d4219", trazo: "#d9b44a", forma: "cuadros" },
-  { nombre: "Aventura", fondo: "#20402a", trazo: "#5fbf7f", forma: "montes" },
-  { nombre: "Deportes", fondo: "#2c3340", trazo: "#aab4c2", forma: "pelota" },
+  { fondo: "#1f4f4c", trazo: "#3fb5aa", forma: "anillos" },
+  { fondo: "#5a2327", trazo: "#e0645e", forma: "rayas" },
+  { fondo: "#1f2547", trazo: "#8e9cf0", forma: "puntos" },
+  { fondo: "#4d4219", trazo: "#d9b44a", forma: "cuadros" },
+  { fondo: "#20402a", trazo: "#5fbf7f", forma: "montes" },
+  { fondo: "#2c3340", trazo: "#aab4c2", forma: "pelota" },
 ] as const;
 
 function Forma({ tipo, color }: { tipo: (typeof portadas)[number]["forma"]; color: string }) {
@@ -87,6 +88,7 @@ const Marca = ({ color }: { color: string }) => <span className="inline-block si
 
 /** Visor visto de frente. Coordenadas en un lienzo de 640 x 520; la pantalla es HTML para que el texto no baje de 11 px. */
 export default function HeroVisual() {
+  const { t: { hero: h } } = useIdioma();
   const reducido = useReducedMotion();
   // Parallax muy sutil al bajar la página (desactivado con movimiento reducido)
   const { scrollY } = useScroll();
@@ -98,7 +100,7 @@ export default function HeroVisual() {
       <motion.div
         style={{ y: desplazamiento }}
         role="img"
-        aria-label="Un celular entra en la ranura del visor, la pantalla se enciende y muestra una biblioteca de juegos conectada a SteamVR"
+        aria-label={h.aria}
         className="relative -ml-[10%] aspect-[640/520] w-[120%] md:ml-0 md:w-full"
       >
         {/* Luz ambiental detrás del visor */}
@@ -192,18 +194,18 @@ export default function HeroVisual() {
             <Marca color="#d6403a" />
             <Marca color="#2f9e5a" />
           </span>
-          Mandos: 2 conectados
+          {h.mandos}
         </Ventana>
         <Ventana className="right-[1%] top-[10%]" retraso={2.7}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0062cc" strokeWidth="1.8" strokeLinecap="round">
             <path d="M3 9a13 13 0 0 1 18 0M6 12.5a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0" />
             <circle cx="12" cy="19" r="1" fill="#0062cc" />
           </svg>
-          Wi-Fi 5 GHz · señal buena
+          {h.wifi}
         </Ventana>
         <Ventana className="left-[3%] top-[24%]" retraso={3}>
           <Punto />
-          Guardián activo
+          {h.guardian}
         </Ventana>
 
         {/* Pantalla encendida: biblioteca de juegos */}
@@ -216,7 +218,7 @@ export default function HeroVisual() {
         >
           <div className="flex size-full flex-col gap-1.5 p-2 md:gap-2 md:p-3">
             <div className="flex items-center justify-between text-[11px] leading-4 text-white/70">
-              <span>Biblioteca</span>
+              <span>{h.biblioteca}</span>
               <motion.span
                 className="flex items-center gap-1.5 text-white/85"
                 initial={{ opacity: 0 }}
@@ -224,13 +226,13 @@ export default function HeroVisual() {
                 transition={t(3.0, 0.4)}
               >
                 <Punto />
-                Conectado a SteamVR
+                {h.conectado}
               </motion.span>
             </div>
             <div className="grid min-h-0 flex-1 grid-cols-2 grid-rows-2 gap-1.5 md:grid-cols-3 md:gap-2">
               {portadas.map((p, i) => (
                 <motion.div
-                  key={p.nombre}
+                  key={p.fondo}
                   className={`relative flex items-end overflow-hidden rounded-lg px-2 py-1.5 ${i > 3 ? "hidden md:flex" : ""}`}
                   style={{ background: p.fondo }}
                   initial={{ opacity: 0, y: 6 }}
@@ -240,7 +242,7 @@ export default function HeroVisual() {
                   <svg viewBox="0 0 48 32" preserveAspectRatio="xMaxYMid slice" className="absolute inset-y-0 right-0 h-full w-3/5" aria-hidden="true">
                     <Forma tipo={p.forma} color={p.trazo} />
                   </svg>
-                  <span className="relative text-[11px] font-medium leading-4 text-white">{p.nombre}</span>
+                  <span className="relative text-[11px] font-medium leading-4 text-white">{h.portadas[i]}</span>
                 </motion.div>
               ))}
             </div>

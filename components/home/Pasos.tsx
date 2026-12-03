@@ -1,15 +1,17 @@
 import Revelar from "../Revelar";
 import { IlustracionCelular, IlustracionInstalador, IlustracionVisor } from "./PasosIlustraciones";
-import { pasos } from "@/lib/datos";
+import { obtenerIdioma } from "@/lib/i18n";
 
 const ilustraciones = [IlustracionInstalador, IlustracionCelular, IlustracionVisor];
 
-export default function Pasos() {
+export default async function Pasos() {
+  const { t } = await obtenerIdioma();
+  const pasos = t.pasos.lista;
   return (
     <section id="como-funciona" className="scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-[1200px] px-6 md:px-8">
         <Revelar>
-          <h2 className="t-seccion max-w-2xl">Cómo funciona, en tres pasos</h2>
+          <h2 className="t-seccion max-w-2xl">{t.pasos.titulo}</h2>
         </Revelar>
         <ol className="mt-10 md:grid md:grid-cols-3 md:gap-8">
           {pasos.map((p, i) => {

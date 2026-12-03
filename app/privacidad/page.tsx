@@ -2,56 +2,51 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Legal from "@/components/Legal";
 import { sitio } from "@/lib/datos";
+import { obtenerIdioma } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Privacidad y telemetría" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await obtenerIdioma()).t.legal.privacidad.titulo };
+}
 
-export default function Privacidad() {
+export default async function Privacidad() {
+  const { t } = await obtenerIdioma();
+  const p = t.legal.privacidad;
   return (
-    <Legal titulo="Privacidad y telemetría">
-      <p>
-        Esta política explica qué datos trata PandaVR cuando usas este sitio y las apps de Windows y Android, y cómo controlarlos.
-      </p>
+    <Legal titulo={p.titulo}>
+      <p>{p.intro}</p>
 
-      <h2>Datos de tu cuenta</h2>
-      <p>
-        Para crear tu cuenta guardamos tu correo electrónico y tu plan o licencia. Las contraseñas se almacenan cifradas por el proveedor de autenticación y no las vemos.
-      </p>
+      <h2>{p.cuentaH}</h2>
+      <p>{p.cuenta}</p>
 
-      <h2 id="telemetria">Telemetría</h2>
+      <h2 id="telemetria">{p.telemetriaH}</h2>
       <p>
-        La telemetría está <strong>activada por defecto</strong> y sirve para corregir errores y mejorar el rendimiento. Puedes desactivarla en cualquier momento desde{" "}
-        <Link href="/cuenta">Mi cuenta</Link>.
+        {p.telemetriaA} <strong>{p.telemetriaB}</strong> {p.telemetriaC}{" "}
+        <Link href="/cuenta">{t.comun.miCuenta}</Link>.
       </p>
-      <p>Lo que se recoge:</p>
+      <p>{p.queSeRecoge}</p>
       <ul>
-        <li>Versión de la app y del sistema operativo.</li>
-        <li>Modelo del celular y características generales del equipo (por ejemplo, si tiene giroscopio).</li>
-        <li>Métricas técnicas de la sesión: duración, estado de la conexión y valores de latencia y fotogramas.</li>
-        <li>Informes de errores y fallos de la app.</li>
+        {p.recoge.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
       </ul>
-      <p>Lo que no se recoge:</p>
+      <p>{p.queNoSeRecoge}</p>
       <ul>
-        <li>El video que se transmite al visor ni lo que ve la cámara del celular o del PC.</li>
-        <li>El contenido de tus juegos, tu biblioteca de Steam ni tus archivos.</li>
-        <li>Tu ubicación.</li>
+        {p.noRecoge.map((x) => (
+          <li key={x}>{x}</li>
+        ))}
       </ul>
+      <p>{p.desactivar}</p>
+
+      <h2>{p.pagosH}</h2>
+      <p>{p.pagos}</p>
+
+      <h2 id="borrado">{p.borradoH}</h2>
       <p>
-        Si desactivas la telemetría, las apps dejan de enviar estos datos. Los datos ya enviados se eliminan al pedir el borrado (ver más abajo).
+        {p.borradoA} <a href={`mailto:${sitio.correoSoporte}`}>{sitio.correoSoporte}</a> {p.borradoB}
       </p>
 
-      <h2>Pagos</h2>
-      <p>
-        Los pagos los procesa un proveedor externo. No vemos ni guardamos los datos de tu tarjeta; solo recibimos la confirmación de la compra para activar tu licencia.
-      </p>
-
-      <h2 id="borrado">Borrado de datos</h2>
-      <p>
-        Puedes pedir en cualquier momento que borremos tu cuenta y los datos asociados, incluida la telemetría, escribiendo a{" "}
-        <a href={`mailto:${sitio.correoSoporte}`}>{sitio.correoSoporte}</a> desde el correo de tu cuenta. Lo haremos en un plazo razonable y te avisaremos al terminar.
-      </p>
-
-      <h2>Cambios</h2>
-      <p>Si cambiamos esta política, publicaremos la nueva versión aquí con su fecha.</p>
+      <h2>{p.cambiosH}</h2>
+      <p>{p.cambios}</p>
     </Legal>
   );
 }

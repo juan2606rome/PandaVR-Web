@@ -6,20 +6,22 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import Icono from "./Icono";
 import { clasesBoton } from "./Boton";
+import SelectorIdioma from "./SelectorIdioma";
 import { useSesion } from "@/lib/auth";
-
-const enlaces = [
-  { href: "/#como-funciona", texto: "Cómo funciona" },
-  { href: "/#funciones", texto: "Funciones" },
-  { href: "/precios", texto: "Precios" },
-  { href: "/blog", texto: "Blog" },
-];
+import { useIdioma } from "@/lib/i18n/cliente";
 
 export default function Navbar() {
   const [abierto, setAbierto] = useState(false);
   const [bajado, setBajado] = useState(false);
   const ruta = usePathname();
   const { sesion } = useSesion();
+  const { t } = useIdioma();
+  const enlaces = [
+    { href: "/#como-funciona", texto: t.nav.comoFunciona },
+    { href: "/#funciones", texto: t.nav.funciones },
+    { href: "/precios", texto: t.nav.precios },
+    { href: "/blog", texto: t.nav.blog },
+  ];
 
   useEffect(() => {
     const alDesplazar = () => setBajado(window.scrollY > 24);
@@ -35,7 +37,7 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", alTeclear);
   }, [abierto]);
 
-  const cuenta = { href: sesion ? "/cuenta" : "/iniciar-sesion", texto: sesion ? "Mi cuenta" : "Iniciar sesión" };
+  const cuenta = { href: sesion ? "/cuenta" : "/iniciar-sesion", texto: sesion ? t.comun.miCuenta : t.comun.iniciarSesion };
 
   const claseEnlace = (href: string) =>
     `inline-flex h-10 items-center rounded-full px-4 text-sm transition-colors duration-200 ${
@@ -45,14 +47,14 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3">
       <nav
-        aria-label="Principal"
+        aria-label={t.nav.principal}
         className={`panel mx-auto px-3 transition-[background-color] duration-300 lg:px-4 ${
           abierto ? "w-full max-w-sm lg:w-fit lg:max-w-[860px]" : "w-fit max-w-[860px]"
         } ${bajado || abierto ? "bg-white/70" : "bg-white/45"}`}
         style={{ borderRadius: abierto ? "1.75rem" : "2rem" }}
       >
         <div className="flex h-14 items-center gap-4 pl-1 lg:gap-5">
-          <Logo />
+          <Logo etiqueta={t.comun.inicio} />
           <ul className="hidden items-center gap-1 lg:flex">
             {enlaces.map((e) => (
               <li key={e.href}>
@@ -63,23 +65,27 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="hidden items-center gap-1 lg:flex">
+            <SelectorIdioma />
             <Link href={cuenta.href} className={claseEnlace(cuenta.href)} aria-current={ruta === cuenta.href ? "page" : undefined}>
               {cuenta.texto}
             </Link>
             <Link href="/descargar" className={clasesBoton("primario", "", "sm")}>
-              Descargar
+              {t.comun.descargar}
             </Link>
           </div>
+          <div className="ml-auto flex items-center gap-1 lg:hidden">
+            <SelectorIdioma />
           <button
             type="button"
-            className="ml-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-tinta transition-colors duration-200 hover:bg-hundido lg:hidden"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-tinta transition-colors duration-200 hover:bg-hundido"
             aria-expanded={abierto}
             aria-controls="menu-movil"
-            aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+            aria-label={abierto ? t.nav.cerrar : t.nav.abrir}
             onClick={() => setAbierto((v) => !v)}
           >
             <Icono nombre={abierto ? "cerrar" : "menu"} tamaño={20} />
           </button>
+          </div>
         </div>
         {abierto && (
           <div id="menu-movil" className="max-h-[calc(100dvh-6rem)] overflow-y-auto px-2 pb-4 lg:hidden">
@@ -98,7 +104,7 @@ export default function Navbar() {
               ))}
             </ul>
             <Link href="/descargar" onClick={() => setAbierto(false)} className={clasesBoton("primario", "mt-3 w-full")}>
-              Descargar
+              {t.comun.descargar}
             </Link>
           </div>
         )}

@@ -7,12 +7,14 @@ import { useAlmacen } from "@/lib/almacen";
 import { useSesion } from "@/lib/auth";
 import { configurado } from "@/lib/supabase";
 import Boton, { clasesBoton } from "./Boton";
+import { useIdioma } from "@/lib/i18n/cliente";
 
 const SIN_AVISO = ["/auth", "/iniciar-sesion", "/registro"];
 
 /** Aviso de bienvenida que invita a iniciar sesión; se puede cerrar y no vuelve a salir. */
 export default function BienvenidaSesion() {
   const ruta = usePathname();
+  const { t } = useIdioma();
   const { cargando, sesion } = useSesion();
   const [visto, poner] = useAlmacen("pv_bienvenida");
   const [cerrado, setCerrado] = useState(false);
@@ -44,17 +46,17 @@ export default function BienvenidaSesion() {
         className="panel panel-fuerte w-full max-w-md p-8"
       >
         <h2 id="tit-bienvenida" className="t-tarjeta">
-          Bienvenido a PandaVR
+          {t.bienvenida.titulo}
         </h2>
         <p className="mt-3 text-suave">
-          Inicia sesión para ver tu plan, vincular tu PC y activar Premium. También puedes seguir sin cuenta.
+          {t.bienvenida.texto}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/iniciar-sesion" onClick={cerrar} className={clasesBoton("primario")}>
-            Iniciar sesión
+            {t.comun.iniciarSesion}
           </Link>
           <Boton variante="secundario" onClick={cerrar}>
-            Seguir sin cuenta
+            {t.bienvenida.seguir}
           </Boton>
         </div>
       </div>

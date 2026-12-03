@@ -9,23 +9,25 @@ import BotonComprar from "./BotonComprar";
 import { cerrarSesion, usePlan, type Sesion } from "@/lib/auth";
 import { clienteNavegador } from "@/lib/supabase";
 import { useTelemetria } from "@/lib/telemetria";
-import { planes } from "@/lib/datos";
+import { useIdioma } from "@/lib/i18n/cliente";
 
 const tarjeta = "panel p-8";
 
 function Telemetria() {
+  const { t } = useIdioma();
+  const c = t.cuenta;
   const { cargando, activa, cambiar } = useTelemetria();
   return (
     <div className={tarjeta}>
       <div className="flex items-start justify-between gap-6">
         <div>
           <h2 id="tit-telemetria" className="t-tarjeta">
-            Telemetría
+            {c.telemetria}
           </h2>
           <p id="desc-telemetria" className="mt-3 max-w-xl text-suave">
-            Enviar datos técnicos anónimos de uso (versión, tipo de dispositivo, errores) para mejorar PandaVR. Nunca incluye tu video ni tu cámara.{" "}
+            {c.telemetriaTexto}{" "}
             <Link href="/privacidad#telemetria" className="enlace">
-              Qué se recoge
+              {c.queSeRecoge}
             </Link>
           </p>
         </div>
@@ -42,11 +44,11 @@ function Telemetria() {
           <span
             className={`absolute left-1 top-1 size-6 rounded-full bg-white shadow-ventana transition-transform duration-200 ${activa ? "translate-x-6" : ""}`}
           />
-          <span className="sr-only">{activa ? "Activada" : "Desactivada"}</span>
+          <span className="sr-only">{activa ? c.activada : c.desactivada}</span>
         </button>
       </div>
       <p role="status" className="mt-4 text-sm text-suave">
-        {cargando ? "" : activa ? "La telemetría está activada." : "La telemetría está desactivada."}
+        {cargando ? "" : activa ? c.telemetriaOn : c.telemetriaOff}
       </p>
     </div>
   );
@@ -56,11 +58,13 @@ type Disp = { id: string; nombre: string | null; plataforma: string | null; ulti
 
 function Contenido({ sesion }: { sesion: Sesion }) {
   const router = useRouter();
+  const { idioma, t } = useIdioma();
+  const c = t.cuenta;
   const params = useSearchParams();
   const pago = params.get("pago");
   const orden = params.get("token");
   const { plan: id, recargar } = usePlan(sesion.id);
-  const plan = planes.find((p) => p.id === id)!;
+  const plan = t.planes.lista.find((p) => p.id === id)!;
   const [dispositivos, setDispositivos] = useState<Disp[]>([]);
   const [aviso, setAviso] = useState("");
 
@@ -88,7 +92,7 @@ function Contenido({ sesion }: { sesion: Sesion }) {
         body: JSON.stringify({ orderId: orden }),
       })
         .then((r) => {
-          setAviso(r.ok ? "Pago recibido. Ya tienes Premium." : "No pudimos confirmar el pago de PayPal. Si te cobraron, escríbenos.");
+          setAviso(r.ok ? c.pagoOk : c.pagoError);
           recargar();
         })
         .finally(() => router.replace("/cuenta"));
@@ -100,7 +104,7 @@ function Contenido({ sesion }: { sesion: Sesion }) {
       }, 5000);
       return () => clearInterval(t);
     }
-  }, [pago, orden, sesion.token, recargar, router]);
+  }, [pago, orden, sesion.token, recargar, router, c.pagoOk, c.pagoError]);
 
   async function revocar(d: Disp) {
     await clienteNavegador()?.from("dispositivos").update({ revocado: true }).eq("id", d.id);
@@ -111,7 +115,7 @@ function Contenido({ sesion }: { sesion: Sesion }) {
     <div className="space-y-6">
       <div className={`${tarjeta} flex flex-wrap items-center justify-between gap-4`}>
         <div>
-          <p className="text-suave">Cuenta</p>
+          <p className="text-suave">{c.cuenta}</p>
           <p className="text-xl font-medium">{sesion.correo}</p>
         </div>
         <Boton
@@ -121,26 +125,26 @@ function Contenido({ sesion }: { sesion: Sesion }) {
             router.push("/");
           }}
         >
-          Cerrar sesión
+          {c.cerrarSesion}
         </Boton>
       </div>
 
       <div className={tarjeta}>
-        <h2 className="t-tarjeta">Plan</h2>
+        <h2 className="t-tarjeta">{c.plan}</h2>
         <p className="mt-3">
-          <span className="rounded-full bg-hundido px-3 py-1 text-sm font-medium">Plan {plan.nombre}</span>
+          <span className="rounded-full bg-hundido px-3 py-1 text-sm font-medium">{t.planes.etiqueta.replace("{n}", plan.nombre)}</span>
         </p>
         {(pago === "wompi" || aviso) && (
           <p role="status" className="mt-4">
-            {pago === "wompi" ? "Procesando el pago, se actualizará en unos segundos." : aviso}
+            {pago === "wompi" ? c.procesando : aviso}
           </p>
         )}
         {id === "gratis" && (
           <>
             <p className="mt-4 text-suave">
-              Premium activa 2 mandos, seguimiento de posición, Guardián, pantallas y simulación con un pago único.{" "}
+              {c.premiumActiva}{" "}
               <Link href="/precios" className="enlace">
-                Ver precios
+                {c.verPrecios}
               </Link>
             </p>
             <div className="mt-6 max-w-sm">
@@ -151,20 +155,20 @@ function Contenido({ sesion }: { sesion: Sesion }) {
       </div>
 
       <div className={tarjeta}>
-        <h2 className="t-tarjeta">Dispositivos</h2>
+        <h2 className="t-tarjeta">{c.dispositivos}</h2>
         {dispositivos.length === 0 ? (
           <p className="mt-3 text-suave">
-            Aún no hay dispositivos vinculados. Al iniciar sesión desde la app de escritorio aparecerán aquí.
+            {c.sinDispositivos}
           </p>
         ) : (
           <ul className="mt-4 divide-y divide-linea">
             {dispositivos.map((d) => (
               <li key={d.id} className="flex h-14 items-center justify-between gap-4">
-                <span>{d.nombre || "Dispositivo sin nombre"}</span>
+                <span>{d.nombre || c.sinNombre}</span>
                 <span className="flex items-center gap-4">
-                  <span className="text-sm text-suave">{new Date(d.ultimo_uso).toLocaleDateString("es")}</span>
+                  <span className="text-sm text-suave">{new Date(d.ultimo_uso).toLocaleDateString(idioma)}</span>
                   <button type="button" onClick={() => revocar(d)} className="enlace">
-                    Revocar
+                    {c.revocar}
                   </button>
                 </span>
               </li>
@@ -176,9 +180,9 @@ function Contenido({ sesion }: { sesion: Sesion }) {
       <Telemetria />
 
       <p className="text-sm text-suave">
-        ¿Quieres borrar tu cuenta y tus datos? Mira cómo en la{" "}
+        {c.borrar}{" "}
         <Link href="/privacidad#borrado" className="enlace">
-          política de privacidad
+          {c.politica}
         </Link>
         .
       </p>
@@ -188,8 +192,9 @@ function Contenido({ sesion }: { sesion: Sesion }) {
 
 /** Debe renderizarse dentro de <Suspense> (usa useSearchParams). */
 export default function CuentaPanel() {
+  const { t } = useIdioma();
   return (
-    <RequiereSesion motivo="Entra para ver tu plan, tus dispositivos y tus ajustes de privacidad.">
+    <RequiereSesion motivo={t.cuenta.motivo}>
       {(sesion) => <Contenido sesion={sesion} />}
     </RequiereSesion>
   );

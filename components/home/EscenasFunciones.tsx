@@ -2,6 +2,7 @@
 
 import type { ComponentType } from "react";
 import { motion, useReducedMotion, type TargetAndTransition } from "motion/react";
+import { useIdioma } from "@/lib/i18n/cliente";
 
 const SALIDA = [0.22, 1, 0.36, 1] as const;
 const LINEA = "rgb(15 23 42 / 0.2)";
@@ -42,18 +43,19 @@ const cuerpoVisor =
 
 /** 1. Seis grados de libertad: el visor se mueve y gira solo, sobre ejes sutiles. */
 function SeisGrados({ activa }: Props) {
+  const { t: { funciones: { escenas: e } } } = useIdioma();
   const a = useAnim(activa);
   return (
-    <Lienzo etiqueta="Un visor se desplaza y gira sobre tres ejes: lados, arriba y adelante">
+    <Lienzo etiqueta={e.seisAria}>
       <g stroke={LINEA} strokeWidth="1" fill="none">
         <path d="M56 160H344" />
         <path d="M200 48V272" />
         <path d="M128 228L272 92" strokeDasharray="3 5" />
       </g>
       <g className="fill-tenue" fontSize="13">
-        <text x="344" y="182" textAnchor="end">lados</text>
-        <text x="208" y="56">arriba</text>
-        <text x="280" y="92">adelante</text>
+        <text x="344" y="182" textAnchor="end">{e.lados}</text>
+        <text x="208" y="56">{e.arriba}</text>
+        <text x="280" y="92">{e.adelante}</text>
       </g>
       <g transform="translate(200 160)">
         <motion.g {...a({ x: 0, y: 0, rotate: 0, scale: 1 }, { x: [0, 44, -36, 0], y: [0, -28, 20, 0], rotate: [0, -10, 12, 0], scale: [1, 1, 1.14, 1] }, 0.2, 3.2)}>
@@ -62,10 +64,10 @@ function SeisGrados({ activa }: Props) {
         </motion.g>
       </g>
       <motion.g fontSize="13" {...a({ opacity: 0 }, { opacity: 1 }, 3.2, 0.4)}>
-        <text x="28" y="296" className="fill-suave">giro</text>
-        <text x="112" y="296" className="fill-tenue">cabeceo · guiñada · alabeo</text>
-        <text x="28" y="318" className="fill-suave">posición</text>
-        <text x="112" y="318" className="fill-tenue">lados · arriba · adelante</text>
+        <text x="28" y="296" className="fill-suave">{e.giro}</text>
+        <text x="112" y="296" className="fill-tenue">{e.giroEjes}</text>
+        <text x="28" y="318" className="fill-suave">{e.posicion}</text>
+        <text x="112" y="318" className="fill-tenue">{e.posicionEjes}</text>
       </motion.g>
     </Lienzo>
   );
@@ -73,11 +75,12 @@ function SeisGrados({ activa }: Props) {
 
 /** 2. Baja latencia: paquetes de vídeo viajan del PC al celular. */
 function Latencia({ activa }: Props) {
+  const { t: { funciones: { escenas: e } } } = useIdioma();
   const a = useAnim(activa);
   const reducido = useReducedMotion();
   const paquetes = [0, 1, 2, 3, 4];
   return (
-    <Lienzo etiqueta="Paquetes de vídeo viajan por Wi-Fi del PC al celular">
+    <Lienzo etiqueta={e.latenciaAria}>
       <g fill="none" stroke={LINEA} strokeWidth="1.5">
         <rect x="28" y="96" width="88" height="60" rx="8" fill={CUERPO} />
         <path d="M72 156v18M52 174h40" />
@@ -85,8 +88,8 @@ function Latencia({ activa }: Props) {
         <path d="M122 126H286" strokeDasharray="2 6" />
       </g>
       <g className="fill-tenue" fontSize="13" textAnchor="middle">
-        <text x="72" y="204">PC</text>
-        <text x="318" y="204">celular</text>
+        <text x="72" y="204">{e.pc}</text>
+        <text x="318" y="204">{e.celular}</text>
       </g>
       {paquetes.map((i) => (
         <motion.rect
@@ -106,7 +109,7 @@ function Latencia({ activa }: Props) {
         />
       ))}
       <motion.g {...a({ opacity: 0 }, { opacity: 1 }, 1.8, 0.4)}>
-        <text x="204" y="104" textAnchor="middle" className="fill-suave" fontSize="13">Wi-Fi 5 GHz</text>
+        <text x="204" y="104" textAnchor="middle" className="fill-suave" fontSize="13">{e.wifi}</text>
       </motion.g>
     </Lienzo>
   );
@@ -114,9 +117,10 @@ function Latencia({ activa }: Props) {
 
 /** 3. Mandos con tu celular: otro celular apunta con un rayo. */
 function Mandos({ activa }: Props) {
+  const { t: { funciones: { escenas: e } } } = useIdioma();
   const a = useAnim(activa);
   return (
-    <Lienzo etiqueta="Un celular usado como mando apunta con un rayo a un botón del menú">
+    <Lienzo etiqueta={e.mandosAria}>
       <g fill={CUERPO} stroke={LINEA} strokeWidth="1.5">
         <rect x="236" y="48" width="132" height="104" rx="12" fill="#ffffff" />
       </g>
@@ -126,7 +130,7 @@ function Mandos({ activa }: Props) {
         <rect x="252" y="94" width="84" height="6" rx="3" />
       </g>
       <motion.rect x="252" y="112" width="100" height="28" rx="8" fill="#dbe7f8" stroke={LINEA} strokeWidth="1.5" {...a({ stroke: "rgb(15 23 42 / 0.2)" }, { stroke: "#0062cc" }, 1.5, 0.3)} />
-      <text x="302" y="131" textAnchor="middle" className="fill-tinta" fontSize="14">Jugar</text>
+      <text x="302" y="131" textAnchor="middle" className="fill-tinta" fontSize="14">{e.jugar}</text>
 
       <motion.path d="M112 224C150 190 210 150 262 128" fill="none" stroke="#0a84ff" strokeWidth="2" strokeLinecap="round" {...a({ pathLength: 0, opacity: 0 }, { pathLength: 1, opacity: 0.9 }, 0.4, 1.0)} />
       <motion.circle cx="262" cy="128" r="4" fill="#0a84ff" {...a({ opacity: 0 }, { opacity: 1 }, 1.3, 0.2)} />
@@ -137,7 +141,7 @@ function Mandos({ activa }: Props) {
         <circle cx="112" cy="306" r="5" fill="#cdd5e3" stroke={LINEA} />
         <circle cx="112" cy="250" r="8" fill="none" stroke="rgb(15 23 42 / 0.3)" />
       </g>
-      <text x="180" y="320" className="fill-tenue" fontSize="13">celular como mando</text>
+      <text x="180" y="320" className="fill-tenue" fontSize="13">{e.celularMando}</text>
     </Lienzo>
   );
 }
@@ -157,18 +161,19 @@ function Esquinas({ x, y, l = 64 }: { x: number; y: number; l?: number }) {
 
 /** 4. Pelotas de ping-pong: la webcam las sigue con recuadros. */
 function Pelotas({ activa }: Props) {
+  const { t: { funciones: { escenas: e } } } = useIdioma();
   const a = useAnim(activa);
   return (
-    <Lienzo etiqueta="La webcam del PC sigue dos pelotas de ping-pong, una verde y una roja, con recuadros de seguimiento">
+    <Lienzo etiqueta={e.pelotasAria}>
       <rect x="28" y="36" width="344" height="236" rx="14" fill="#dde6f3" stroke={LINEA} strokeWidth="1.5" />
-      <text x="44" y="62" className="fill-tenue" fontSize="13">webcam del PC</text>
+      <text x="44" y="62" className="fill-tenue" fontSize="13">{e.webcam}</text>
 
       <motion.g {...a({ x: 34, y: -16 }, { x: 0, y: 0 }, 0.2, 1.4)}>
         <circle cx="130" cy="156" r="22" fill="#3fa66a" />
         <ellipse cx="122" cy="148" rx="8" ry="5" fill="#fff" opacity="0.35" transform="rotate(-30 122 148)" />
         <motion.g {...a({ opacity: 0 }, { opacity: 1 }, 0.8, 0.3)}>
           <Esquinas x={98} y={124} />
-          <text x="130" y="214" textAnchor="middle" className="fill-suave" fontSize="13">mano izquierda</text>
+          <text x="130" y="214" textAnchor="middle" className="fill-suave" fontSize="13">{e.izquierda}</text>
         </motion.g>
       </motion.g>
 
@@ -177,21 +182,22 @@ function Pelotas({ activa }: Props) {
         <ellipse cx="262" cy="120" rx="8" ry="5" fill="#fff" opacity="0.35" transform="rotate(-30 262 120)" />
         <motion.g {...a({ opacity: 0 }, { opacity: 1 }, 1.0, 0.3)}>
           <Esquinas x={238} y={96} />
-          <text x="270" y="186" textAnchor="middle" className="fill-suave" fontSize="13">mano derecha</text>
+          <text x="270" y="186" textAnchor="middle" className="fill-suave" fontSize="13">{e.derecha}</text>
         </motion.g>
       </motion.g>
 
-      <text x="28" y="308" className="fill-tenue" fontSize="14">La cámara da la posición, el celular da el giro</text>
+      <text x="28" y="308" className="fill-tenue" fontSize="14">{e.camaraGiro}</text>
     </Lienzo>
   );
 }
 
 /** 5. SteamVR en tu PC: los juegos corren en el PC, el celular muestra la imagen. */
 function SteamVR({ activa }: Props) {
+  const { t: { funciones: { escenas: e } } } = useIdioma();
   const a = useAnim(activa);
   const tiles = ["#1f4f4c", "#5a2327", "#1f2547"];
   return (
-    <Lienzo etiqueta="SteamVR corre en el PC y el celular muestra la imagen">
+    <Lienzo etiqueta={e.steamAria}>
       <g fill="none" stroke={LINEA} strokeWidth="1.5">
         <rect x="28" y="40" width="244" height="172" rx="12" fill="#ffffff" />
         <path d="M150 212v28M118 240h64" />
@@ -203,14 +209,14 @@ function SteamVR({ activa }: Props) {
       ))}
       <motion.g {...a({ opacity: 0 }, { opacity: 1 }, 0.9, 0.4)}>
         <circle cx="52" cy="186" r="4" fill="#0a84ff" />
-        <text x="64" y="191" className="fill-suave" fontSize="14">Conectado a SteamVR</text>
+        <text x="64" y="191" className="fill-suave" fontSize="14">{e.conectado}</text>
       </motion.g>
       <motion.path d="M276 144H314" fill="none" stroke="rgb(15 23 42 / 0.45)" strokeWidth="1.5" strokeLinecap="round" {...a({ pathLength: 0 }, { pathLength: 1 }, 1.2, 0.4)} />
       <g className="fill-tenue" fontSize="13" textAnchor="middle">
-        <text x="150" y="268">PC</text>
-        <text x="342" y="212">celular</text>
+        <text x="150" y="268">{e.pc}</text>
+        <text x="342" y="212">{e.celular}</text>
       </g>
-      <text x="28" y="312" className="fill-tenue" fontSize="14">El PC corre el juego, el celular muestra la imagen</text>
+      <text x="28" y="312" className="fill-tenue" fontSize="14">{e.pcJuego}</text>
     </Lienzo>
   );
 }

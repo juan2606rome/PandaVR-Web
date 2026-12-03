@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSesion } from "@/lib/auth";
 import { clasesBoton } from "./Boton";
+import { useIdioma } from "@/lib/i18n/cliente";
 
 type Proveedor = "wompi" | "paypal";
 
@@ -11,6 +12,7 @@ type Proveedor = "wompi" | "paypal";
 export default function BotonComprar({ variante = "primario" }: { variante?: "primario" | "secundario" }) {
   const router = useRouter();
   const { sesion } = useSesion();
+  const { t } = useIdioma();
   const [mensaje, setMensaje] = useState("");
   const [ocupado, setOcupado] = useState(false);
 
@@ -28,9 +30,9 @@ export default function BotonComprar({ variante = "primario" }: { variante?: "pr
         window.location.assign(j.url);
         return;
       }
-      setMensaje(j?.mensaje ?? "No pudimos iniciar el pago. Inténtalo de nuevo.");
+      setMensaje(j?.error === "no_configurado" ? t.comun.cuentasNoDisponibles : t.planes.errorPago);
     } catch {
-      setMensaje("No pudimos iniciar el pago. Inténtalo de nuevo.");
+      setMensaje(t.planes.errorPago);
     }
     setOcupado(false);
   }
@@ -38,10 +40,10 @@ export default function BotonComprar({ variante = "primario" }: { variante?: "pr
   return (
     <div className="space-y-3">
       <button type="button" onClick={() => comprar("wompi")} disabled={ocupado} className={clasesBoton(variante, "w-full")}>
-        Comprar con Wompi (COP)
+        {t.planes.comprarWompi}
       </button>
       <button type="button" onClick={() => comprar("paypal")} disabled={ocupado} className={clasesBoton(variante, "w-full")}>
-        Comprar con PayPal (USD)
+        {t.planes.comprarPaypal}
       </button>
       <p role="status" className="min-h-6 text-sm text-suave">
         {mensaje}

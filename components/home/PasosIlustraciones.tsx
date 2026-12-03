@@ -1,15 +1,17 @@
 import Punto from "../Punto";
+import { obtenerIdioma } from "@/lib/i18n";
 
 const marco = "panel flex h-64 items-center justify-center overflow-hidden p-4";
 
 /** Paso 1: mini ventana del instalador en Windows. */
-export function IlustracionInstalador() {
+export async function IlustracionInstalador() {
+  const { t } = await obtenerIdioma();
   const filas = ["SteamVR", "ALVR"];
   return (
-    <div className={marco} role="img" aria-label="Ventana del instalador de PandaVR con SteamVR y ALVR listos">
+    <div className={marco} role="img" aria-label={t.pasos.instaladorAria}>
       <div className="w-full max-w-72 rounded-2xl bg-white shadow-ventana" aria-hidden="true">
         <div className="flex h-9 items-center justify-between border-b border-linea px-3">
-          <span className="text-xs font-medium text-suave">Instalador de PandaVR</span>
+          <span className="text-xs font-medium text-suave">{t.pasos.instalador}</span>
           <span className="flex gap-1">
             <span className="size-2 rounded-full bg-hundido" />
             <span className="size-2 rounded-full bg-hundido" />
@@ -22,13 +24,13 @@ export function IlustracionInstalador() {
               <span>{f}</span>
               <span className="flex items-center gap-2 text-xs text-suave">
                 <Punto />
-                Listo
+                {t.pasos.listo}
               </span>
             </div>
           ))}
           <div>
             <div className="mb-2 flex items-center justify-between text-sm">
-              <span>PandaVR para Windows</span>
+              <span>{t.pasos.paraWindows}</span>
               <span className="text-xs text-suave tabular-nums">72%</span>
             </div>
             <div className="h-1.5 rounded-full bg-hundido">
@@ -36,7 +38,7 @@ export function IlustracionInstalador() {
             </div>
           </div>
           <div className="flex justify-end pt-1">
-            <span className="inline-flex h-8 items-center rounded-full bg-acento-fuerte px-4 text-xs font-medium text-white">Instalar</span>
+            <span className="inline-flex h-8 items-center rounded-full bg-acento-fuerte px-4 text-xs font-medium text-white">{t.pasos.instalar}</span>
           </div>
         </div>
       </div>
@@ -45,9 +47,10 @@ export function IlustracionInstalador() {
 }
 
 /** Paso 2: el celular busca el PC en la red. */
-export function IlustracionCelular() {
+export async function IlustracionCelular() {
+  const { t } = await obtenerIdioma();
   return (
-    <div className={marco} role="img" aria-label="Celular con la app de PandaVR buscando el PC por Wi-Fi">
+    <div className={marco} role="img" aria-label={t.pasos.celularAria}>
       <div className="h-full max-h-56 w-36 rounded-[2rem] bg-white p-3 shadow-ventana ring-4 ring-[#e6ebf4]" aria-hidden="true">
         <div className="mx-auto h-1 w-10 rounded-full bg-hundido" />
         <div className="mt-6 flex flex-col items-center gap-3 text-center">
@@ -57,10 +60,10 @@ export function IlustracionCelular() {
             <path d="M18 30a10 10 0 0 1 12 0" />
             <circle cx="24" cy="37" r="1.5" fill="currentColor" />
           </svg>
-          <span className="text-xs text-suave">Buscando PC…</span>
+          <span className="text-xs text-suave">{t.pasos.buscando}</span>
         </div>
         <div className="mt-5 flex items-center justify-between rounded-xl bg-hundido px-2 py-2 text-xs">
-          <span>PC de sala</span>
+          <span>{t.pasos.pcSala}</span>
           <span className="text-tenue">5 GHz</span>
         </div>
       </div>
@@ -69,9 +72,10 @@ export function IlustracionCelular() {
 }
 
 /** Paso 3: visor puesto, pantalla lista. */
-export function IlustracionVisor() {
+export async function IlustracionVisor() {
+  const { t } = await obtenerIdioma();
   return (
-    <div className={marco} role="img" aria-label="Visor puesto con el estado Listo en la pantalla">
+    <div className={marco} role="img" aria-label={t.pasos.visorAria}>
       <svg viewBox="0 0 240 160" className="w-full max-w-72" aria-hidden="true">
         <defs>
           <linearGradient id="pv-cuerpo" x1="0" y1="0" x2="0" y2="1">
@@ -85,7 +89,7 @@ export function IlustracionVisor() {
         <path d="M60 40.5H180a30 30 0 0 1 30 30" fill="none" stroke="#fff" strokeWidth="1.5" />
         <rect x="44" y="56" width="152" height="46" rx="14" fill="#0e1526" />
         <circle cx="94" cy="79" r="4" fill="#0a84ff" />
-        <text x="106" y="84" fontSize="14" fill="#ffffff" fontFamily="var(--font-interfaz)">Listo</text>
+        <text x="106" y="84" fontSize="14" fill="#ffffff" fontFamily="var(--font-interfaz)">{t.pasos.listo}</text>
       </svg>
     </div>
   );

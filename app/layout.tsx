@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Proveedores from "@/components/Proveedores";
 import BienvenidaSesion from "@/components/BienvenidaSesion";
+import { obtenerIdioma } from "@/lib/i18n";
 
 // Tipografía única: Inter (la del sistema espacial), pesos 400 / 500 / 600.
 const interfaz = Inter({
@@ -13,25 +14,25 @@ const interfaz = Inter({
   weight: ["400", "500", "600"],
 });
 
-export const metadata: Metadata = {
-  title: { default: "PandaVR: tu celular es tu visor VR", template: "%s | PandaVR" },
-  description:
-    "Usa tu celular como visor de realidad virtual para SteamVR en tu PC. Mandos con el celular y pelotas de ping-pong, 6DoF y baja latencia.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await obtenerIdioma();
+  return { title: { default: t.meta.titulo, template: "%s | PandaVR" }, description: t.meta.descripcion };
+}
 
 export const viewport: Viewport = { themeColor: "#eaf0f8" };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const valor = await obtenerIdioma();
   return (
-    <html lang="es" className={interfaz.variable}>
+    <html lang={valor.idioma} className={interfaz.variable}>
       <body className="flex min-h-screen flex-col">
         <a
           href="#contenido"
           className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-full bg-tinta px-4 py-2 font-medium text-white focus:translate-y-0"
         >
-          Saltar al contenido
+          {valor.t.nav.saltar}
         </a>
-        <Proveedores>
+        <Proveedores valor={valor}>
           <Navbar />
           <main id="contenido" className="flex-1">
             {children}

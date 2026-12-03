@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import EncabezadoPagina from "@/components/EncabezadoPagina";
 import Planes from "@/components/home/Planes";
 import Faq from "@/components/home/Faq";
+import { obtenerIdioma } from "@/lib/i18n";
 
-export const metadata: Metadata = {
-  title: "Precios",
-  description: "PandaVR es gratis para empezar. Premium cuesta unos 3 USD, pago único y sin suscripción.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await obtenerIdioma();
+  return { title: t.precios.titulo, description: t.precios.meta };
+}
 
-export default function Precios() {
+export default async function Precios() {
+  const { t } = await obtenerIdioma();
   return (
     <>
-      <EncabezadoPagina titulo="Precios" descripcion="Un plan gratis para probar y un plan Premium de pago único." />
+      <EncabezadoPagina titulo={t.precios.titulo} descripcion={t.precios.descripcion} />
       <section className="pb-14 pt-4 md:pb-20">
-        <Planes titulo="Elige tu plan" />
+        <Planes titulo={t.planes.tituloPrecios} />
       </section>
       <Faq />
     </>

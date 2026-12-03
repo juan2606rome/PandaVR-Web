@@ -5,17 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { iniciarConCorreo, iniciarConGoogle, registrar } from "@/lib/auth";
 import Boton from "./Boton";
+import { useIdioma } from "@/lib/i18n/cliente";
 
 const campo = "campo mt-2";
-
-function mensaje(e: unknown) {
-  const m = e instanceof Error ? e.message : "";
-  return m.startsWith("Cuentas no disponibles") ? m : "No pudimos completar la solicitud. Revisa tus datos e inténtalo de nuevo.";
-}
 
 export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entrar" | "registro"; siguiente?: string }) {
   const id = useId();
   const router = useRouter();
+  const { t } = useIdioma();
+  const a = t.auth;
+  // auth.ts lanza este texto fijo cuando no hay cuentas configuradas.
+  const mensaje = (e: unknown) =>
+    e instanceof Error && e.message.startsWith("Cuentas no disponibles") ? t.comun.cuentasNoDisponibles : a.errorGeneral;
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
   const [ocupado, setOcupado] = useState(false);
@@ -27,14 +28,14 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
     const correo = String(datos.get("correo") ?? "").trim();
     const clave = String(datos.get("clave") ?? "");
     if (esRegistro && clave.length < 8) {
-      setError("La contraseña debe tener al menos 8 caracteres.");
+      setError(a.errorClave);
       return;
     }
     setError("");
     setOcupado(true);
     try {
       if (esRegistro && !(await registrar(correo, clave, siguiente))) {
-        setAviso("Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve aquí.");
+        setAviso(a.confirmar);
         setOcupado(false);
         return;
       }
@@ -59,13 +60,13 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
     <form onSubmit={enviar} className="panel max-w-md p-8">
       <div>
         <label htmlFor={`${id}-correo`} className="text-sm text-suave">
-          Correo electrónico
+          {a.correo}
         </label>
         <input id={`${id}-correo`} name="correo" type="email" required autoComplete="email" className={campo} />
       </div>
       <div className="mt-5">
         <label htmlFor={`${id}-clave`} className="text-sm text-suave">
-          Contraseña
+          {a.clave}
         </label>
         <input
           id={`${id}-clave`}
@@ -76,19 +77,19 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
           autoComplete={esRegistro ? "new-password" : "current-password"}
           className={campo}
         />
-        {esRegistro && <p className="mt-2 text-sm text-suave">Mínimo 8 caracteres.</p>}
+        {esRegistro && <p className="mt-2 text-sm text-suave">{a.minimo}</p>}
       </div>
       {esRegistro && (
         <label className="mt-5 flex items-start gap-3 text-sm">
           <input type="checkbox" name="terminos" required className="mt-1 size-4 accent-acento-fuerte" />
           <span>
-            Acepto los{" "}
+            {a.acepto}{" "}
             <Link href="/terminos" className="enlace">
-              términos de uso
+              {a.terminos}
             </Link>{" "}
-            y la{" "}
+            {a.y}{" "}
             <Link href="/privacidad" className="enlace">
-              política de privacidad
+              {a.politica}
             </Link>
             .
           </span>
@@ -103,24 +104,24 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
         </p>
       )}
       <Boton type="submit" variante="primario" className="mt-2 w-full" disabled={ocupado}>
-        {esRegistro ? "Crear cuenta" : "Iniciar sesión"}
+        {esRegistro ? t.comun.crearCuenta : t.comun.iniciarSesion}
       </Boton>
       <Boton type="button" variante="secundario" className="mt-3 w-full" onClick={conGoogle}>
-        Continuar con Google
+        {a.google}
       </Boton>
       <p className="mt-4">
         {esRegistro ? (
           <>
-            ¿Ya tienes cuenta?{" "}
+            {a.yaTienes}{" "}
             <Link href={`/iniciar-sesion?next=${encodeURIComponent(siguiente)}`} className="enlace">
-              Inicia sesión
+              {a.entra}
             </Link>
           </>
         ) : (
           <>
-            ¿Aún no tienes cuenta?{" "}
+            {a.noTienes}{" "}
             <Link href={`/registro?next=${encodeURIComponent(siguiente)}`} className="enlace">
-              Regístrate
+              {a.registrate}
             </Link>
           </>
         )}

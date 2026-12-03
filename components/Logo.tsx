@@ -44,9 +44,9 @@ export function BaldosaPanda({ tamaño = 34 }: { tamaño?: number }) {
   );
 }
 
-export default function Logo({ className = "" }: { className?: string }) {
+export default function Logo({ className = "", etiqueta = "PandaVR" }: { className?: string; etiqueta?: string }) {
   return (
-    <Link href="/" className={`inline-flex items-center gap-2.5 rounded-full text-tinta ${className}`} aria-label="PandaVR, inicio">
+    <Link href="/" className={`inline-flex items-center gap-2.5 rounded-full text-tinta ${className}`} aria-label={etiqueta}>
       <BaldosaPanda />
       <span className="text-lg font-semibold leading-none">PandaVR</span>
     </Link>
