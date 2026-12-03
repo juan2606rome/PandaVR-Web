@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Proveedores from "@/components/Proveedores";
+import BienvenidaSesion from "@/components/BienvenidaSesion";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
+          <BienvenidaSesion />
         </Proveedores>
       </body>
     </html>

@@ -6,9 +6,9 @@ import { useSearchParams } from "next/navigation";
 import RequiereSesion from "./RequiereSesion";
 import Boton from "./Boton";
 
-type Estado = "espera" | "aprobado" | "rechazado" | "error";
+type Estado = "espera" | "aprobado" | "rechazado" | "error" | "expirado";
 
-function Confirmar({ correo, inicial }: { correo: string; inicial: string }) {
+function Confirmar({ correo, token, inicial }: { correo: string; token: string; inicial: string }) {
   const id = useId();
   const [codigo, setCodigo] = useState(inicial.toUpperCase());
   const [estado, setEstado] = useState<Estado>("espera");
@@ -19,10 +19,12 @@ function Confirmar({ correo, inicial }: { correo: string; inicial: string }) {
     try {
       const r = await fetch("/api/auth/dispositivo", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ accion, codigo }),
       });
-      setEstado(r.ok ? (accion === "aprobar" ? "aprobado" : "rechazado") : "error");
+      setEstado(
+        r.ok ? (accion === "aprobar" ? "aprobado" : "rechazado") : r.status === 410 ? "expirado" : "error",
+      );
     } catch {
       setEstado("error");
     }
@@ -64,7 +66,8 @@ function Confirmar({ correo, inicial }: { correo: string; inicial: string }) {
         className="mt-2 block h-14 w-full rounded-xl border border-borde-crema bg-white px-4 text-center font-display text-2xl tracking-widest text-tinta-crema"
       />
       <p role="alert" className="mt-3 min-h-6 text-sm text-[#a52a24]">
-        {estado === "error" ? "Código no válido o no se pudo confirmar." : ""}
+        {estado === "error" && "Código no válido o no se pudo confirmar."}
+        {estado === "expirado" && "El código expiró o ya se usó. Genera uno nuevo en la app."}
       </p>
       <div className="mt-2 flex flex-wrap gap-3">
         <Boton variante="oscuro" onClick={() => enviar("aprobar")} disabled={ocupado || codigo.length < 8}>
@@ -87,7 +90,7 @@ export default function DispositivoPanel() {
       motivo="Inicia sesión en el navegador para vincular tu app de escritorio o de celular."
       volverA={volverA}
     >
-      {(sesion) => <Confirmar correo={sesion.correo} inicial={codigo} />}
+      {(sesion) => <Confirmar correo={sesion.correo} token={sesion.token} inicial={codigo} />}
     </RequiereSesion>
   );
 }

@@ -23,7 +23,10 @@ export type Plan = {
   destacado?: boolean;
 };
 
-// PLACEHOLDER: límites del plan Gratis y precio Premium por confirmar.
+/** Premium: pago único. COP en centavos para Wompi; USD como texto para PayPal. */
+export const PRECIO_COP_CENTAVOS = 1200000;
+export const PRECIO_USD = "3.00";
+
 export const planes: Plan[] = [
   {
     id: "gratis",
@@ -32,24 +35,24 @@ export const planes: Plan[] = [
     tipoPago: "sin costo",
     resumen: "Para probar PandaVR y jugar un rato.",
     incluye: [
-      "Celular como visor con seguimiento 6DoF",
-      "Conexión a SteamVR vía ALVR",
-      "Mandos con el celular",
-      "Marca de PandaVR visible en el visor",
-      "Sesiones con límite de tiempo",
+      "Visor ALVR con preset de calidad y gran angular",
+      "1 mando, solo rotación (giro del celular)",
+      "Manos con la cámara",
     ],
   },
   {
     id: "premium",
     nombre: "Premium",
     precio: 3,
-    tipoPago: "pago único, sin suscripción",
-    resumen: "Sin marca y sin límite de sesión.",
+    tipoPago: "pago único (12.000 COP), sin suscripción",
+    resumen: "Seguimiento de posición y todos los módulos.",
     incluye: [
       "Todo lo del plan Gratis",
-      "Sin marca en el visor",
-      "Sesiones sin límite de tiempo",
-      "Mandos con pelotas de ping-pong",
+      "2 mandos",
+      "Seguimiento de posición (pelotas de ping-pong y ARCore)",
+      "Guardián",
+      "Pantallas flotantes",
+      "Simulación",
       "Actualizaciones futuras de la app",
     ],
     destacado: true,
@@ -60,7 +63,7 @@ export const pasos = [
   {
     titulo: "Instala PandaVR en tu PC y en tu celular",
     texto:
-      "El instalador de Windows deja listo SteamVR y ALVR. En el celular instalas la app de Android. Inicias sesión con tu cuenta en los dos.",
+      "El instalador de Windows deja listo SteamVR y ALVR. En el celular instalas la app de Android. Inicias sesión en el PC y el celular hereda tu plan.",
   },
   {
     titulo: "Conecta por Wi-Fi",
@@ -149,7 +152,7 @@ export const faq = [
   },
   {
     p: "¿Cuánto cuesta?",
-    r: "Hay un plan Gratis con marca y límite de sesión, y un plan Premium de pago único. No hay suscripciones.",
+    r: "Hay un plan Gratis con un mando y solo rotación, y un plan Premium de 3 USD (12.000 COP) de pago único. No hay suscripciones.",
   },
   {
     p: "¿Qué datos recogen?",

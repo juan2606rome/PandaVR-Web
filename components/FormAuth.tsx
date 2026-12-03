@@ -3,17 +3,22 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useSesion } from "@/lib/auth";
+import { iniciarConCorreo, iniciarConGoogle, registrar } from "@/lib/auth";
 import Boton from "./Boton";
 
 const campo =
   "mt-2 block h-12 w-full rounded-xl border border-borde-crema bg-white px-4 text-tinta-crema placeholder:text-tenue-crema/70";
 
+function mensaje(e: unknown) {
+  const m = e instanceof Error ? e.message : "";
+  return m.startsWith("Cuentas no disponibles") ? m : "No pudimos completar la solicitud. Revisa tus datos e inténtalo de nuevo.";
+}
+
 export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entrar" | "registro"; siguiente?: string }) {
   const id = useId();
   const router = useRouter();
-  const { entrar, registrar } = useSesion();
   const [error, setError] = useState("");
+  const [aviso, setAviso] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const esRegistro = modo === "registro";
 
@@ -29,11 +34,25 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
     setError("");
     setOcupado(true);
     try {
-      await (esRegistro ? registrar : entrar)(correo, clave);
+      if (esRegistro && !(await registrar(correo, clave, siguiente))) {
+        setAviso("Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve aquí.");
+        setOcupado(false);
+        return;
+      }
+      if (!esRegistro) await iniciarConCorreo(correo, clave);
       router.push(siguiente);
-    } catch {
-      setError("No pudimos completar la solicitud. Inténtalo de nuevo.");
+    } catch (e) {
+      setError(mensaje(e));
       setOcupado(false);
+    }
+  }
+
+  async function conGoogle() {
+    setError("");
+    try {
+      await iniciarConGoogle(siguiente);
+    } catch (e) {
+      setError(mensaje(e));
     }
   }
 
@@ -79,24 +98,29 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
       <p role="alert" className="mt-4 min-h-6 text-sm text-[#a52a24]">
         {error}
       </p>
+      {aviso && (
+        <p role="status" className="text-sm">
+          {aviso}
+        </p>
+      )}
       <Boton type="submit" variante="oscuro" className="mt-2 w-full" disabled={ocupado}>
         {esRegistro ? "Crear cuenta" : "Iniciar sesión"}
       </Boton>
-      <p className="mt-6 text-sm text-tenue-crema">
-        Modo demostración: todavía no hay servidor de cuentas, no se guarda ningún dato.
-      </p>
+      <Boton type="button" variante="contorno" className="mt-3 w-full" onClick={conGoogle}>
+        Continuar con Google
+      </Boton>
       <p className="mt-4">
         {esRegistro ? (
           <>
             ¿Ya tienes cuenta?{" "}
-            <Link href="/iniciar-sesion" className="text-cian-profundo underline underline-offset-2">
+            <Link href={`/iniciar-sesion?next=${encodeURIComponent(siguiente)}`} className="text-cian-profundo underline underline-offset-2">
               Inicia sesión
             </Link>
           </>
         ) : (
           <>
             ¿Aún no tienes cuenta?{" "}
-            <Link href="/registro" className="text-cian-profundo underline underline-offset-2">
+            <Link href={`/registro?next=${encodeURIComponent(siguiente)}`} className="text-cian-profundo underline underline-offset-2">
               Regístrate
             </Link>
           </>

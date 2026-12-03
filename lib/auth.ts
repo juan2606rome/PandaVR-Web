@@ -1,62 +1,101 @@
 "use client";
 
-import { useMemo } from "react";
-import { useAlmacen } from "./almacen";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import type { Session } from "@supabase/supabase-js";
+import { clienteNavegador } from "./supabase";
 
-/**
- * STUB de autenticación. No hay servidor: la "sesión" es un objeto en
- * localStorage para poder navegar el sitio. NO es seguro ni real.
- *
- * Más adelante: Supabase Auth (correo + contraseña / OAuth) con cookies de
- * sesión vía @supabase/ssr. Se conserva esta interfaz para no tocar las páginas.
- */
-export type Sesion = { correo: string };
+export type Sesion = { id: string; correo: string; token: string };
 
-export type Dispositivo = {
-  id: string;
-  nombre: string;
-  tipo: "pc" | "celular";
-  ultimaConexion: string; // ISO 8601
-};
+const SIN_CUENTAS = "Cuentas no disponibles todavía";
 
-export interface ProveedorAuth {
-  iniciarSesion(correo: string, clave: string): Promise<Sesion>;
-  registrar(correo: string, clave: string): Promise<Sesion>;
-  cerrarSesion(): Promise<void>;
-  listarDispositivos(): Promise<Dispositivo[]>;
+function cliente() {
+  const c = clienteNavegador();
+  if (!c) throw new Error(SIN_CUENTAS);
+  return c;
 }
 
-const CLAVE = "pandavr.sesion.demo";
+/** Destino interno tras entrar; evita redirecciones abiertas. */
+function destino(siguiente: string) {
+  return siguiente.startsWith("/") && !siguiente.startsWith("//") ? siguiente : "/cuenta";
+}
 
-/** Hook de sesión. `cargando` es true hasta hidratar; `sesion` es null sin sesión. */
-export function useSesion() {
-  const [crudo, poner] = useAlmacen(CLAVE);
-  const sesion = useMemo<Sesion | null>(() => {
-    if (!crudo) return null;
-    try {
-      return JSON.parse(crudo) as Sesion;
-    } catch {
-      return null;
+export async function iniciarConGoogle(siguiente = "/cuenta") {
+  const { error } = await cliente().auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(destino(siguiente))}` },
+  });
+  if (error) throw error;
+}
+
+export async function iniciarConCorreo(email: string, password: string) {
+  const { error } = await cliente().auth.signInWithPassword({ email, password });
+  if (error) throw error;
+}
+
+/** Devuelve true si ya hay sesión; false si hay que confirmar el correo. */
+export async function registrar(email: string, password: string, siguiente = "/cuenta"): Promise<boolean> {
+  const { data, error } = await cliente().auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(destino(siguiente))}` },
+  });
+  if (error) throw error;
+  return Boolean(data.session);
+}
+
+export async function cerrarSesion() {
+  await cliente().auth.signOut();
+}
+
+// Almacén de sesión compartido: una sola suscripción a Supabase para toda la página.
+let actual: Sesion | null | undefined; // undefined = sin hidratar
+const oyentes = new Set<() => void>();
+let iniciado = false;
+
+function poner(s: Session | null) {
+  const nueva = s?.user ? { id: s.user.id, correo: s.user.email ?? "", token: s.access_token } : null;
+  if (actual && nueva && actual.id === nueva.id && actual.token === nueva.token) return;
+  actual = nueva;
+  oyentes.forEach((f) => f());
+}
+
+function suscribir(cb: () => void) {
+  oyentes.add(cb);
+  if (!iniciado) {
+    iniciado = true;
+    const c = clienteNavegador();
+    if (!c) poner(null);
+    else {
+      c.auth.getSession().then(({ data }) => poner(data.session));
+      c.auth.onAuthStateChange((_e, s) => poner(s));
     }
-  }, [crudo]);
-
-  const entrar = async (correo: string, _clave: string): Promise<Sesion> => {
-    // TODO(supabase): supabase.auth.signInWithPassword({ email, password })
-    void _clave;
-    const s = { correo };
-    poner(JSON.stringify(s));
-    return s;
-  };
-  const registrar = entrar; // TODO(supabase): supabase.auth.signUp(...)
-  const salir = async () => {
-    // TODO(supabase): supabase.auth.signOut()
-    poner(null);
-  };
-
-  return { cargando: crudo === undefined, sesion, entrar, registrar, salir };
+  }
+  return () => void oyentes.delete(cb);
 }
 
-/** TODO(supabase): select de la tabla `dispositivos` filtrada por usuario. */
-export function listarDispositivos(): Dispositivo[] {
-  return [];
+/** `cargando` es true hasta conocer la sesión; `sesion` es null sin sesión. */
+export function useSesion() {
+  const sesion = useSyncExternalStore(suscribir, () => actual, () => undefined);
+  return { cargando: sesion === undefined, sesion: sesion ?? null };
+}
+
+/** Plan del usuario (tabla `licencias`, legible por RLS). `recargar` vuelve a leerlo. */
+export function usePlan(userId?: string) {
+  const [plan, setPlan] = useState<"gratis" | "premium">("gratis");
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    const c = clienteNavegador();
+    if (!c || !userId) return;
+    let vigente = true;
+    c.from("licencias")
+      .select("plan")
+      .eq("user_id", userId)
+      .maybeSingle()
+      .then(({ data }) => vigente && setPlan(data?.plan === "premium" ? "premium" : "gratis"));
+    return () => {
+      vigente = false;
+    };
+  }, [userId, version]);
+  const recargar = useCallback(() => setVersion((v) => v + 1), []);
+  return { plan, recargar };
 }

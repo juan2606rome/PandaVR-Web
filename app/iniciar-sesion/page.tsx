@@ -10,7 +10,7 @@ function rutaSegura(v: string | string[] | undefined) {
 }
 
 export default async function IniciarSesion({ searchParams }: PageProps<"/iniciar-sesion">) {
-  const siguiente = rutaSegura((await searchParams).siguiente);
+  const siguiente = rutaSegura((await searchParams).next);
   return (
     <>
       <EncabezadoPagina titulo="Iniciar sesión" descripcion="Entra para descargar PandaVR y gestionar tu licencia." />

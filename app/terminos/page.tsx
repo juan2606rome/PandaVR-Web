@@ -22,7 +22,7 @@ export default function Terminos() {
 
       <h2>Licencia y planes</h2>
       <p>
-        El plan Gratis tiene marca y límite de sesión. El plan Premium se paga una sola vez y activa la licencia en tu cuenta. La licencia es personal e intransferible. Las condiciones de reembolso se mostrarán en la compra.
+        El plan Gratis tiene funciones limitadas (un mando, solo rotación). El plan Premium se paga una sola vez y activa la licencia en tu cuenta. La licencia es personal e intransferible. Las condiciones de reembolso se mostrarán en la compra.
       </p>
 
       <h2>Uso aceptable</h2>

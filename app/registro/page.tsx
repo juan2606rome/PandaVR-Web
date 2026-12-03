@@ -10,7 +10,7 @@ function rutaSegura(v: string | string[] | undefined) {
 }
 
 export default async function Registro({ searchParams }: PageProps<"/registro">) {
-  const siguiente = rutaSegura((await searchParams).siguiente);
+  const siguiente = rutaSegura((await searchParams).next);
   return (
     <>
       <EncabezadoPagina titulo="Crear cuenta" descripcion="Una cuenta gratis para descargar PandaVR y activar tu licencia." />

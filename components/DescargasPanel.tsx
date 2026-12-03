@@ -4,7 +4,7 @@ import Icono from "./Icono";
 import RequiereSesion from "./RequiereSesion";
 import { clasesBoton } from "./Boton";
 import { descargas, planes } from "@/lib/datos";
-import { obtenerLicencia } from "@/lib/pagos";
+import { usePlan, type Sesion } from "@/lib/auth";
 
 function Descarga({ icono, d }: { icono: "pc" | "celular"; d: { nombre: string; detalle: string; url: string | null } }) {
   return (
@@ -31,35 +31,37 @@ function Descarga({ icono, d }: { icono: "pc" | "celular"; d: { nombre: string; 
   );
 }
 
+function Contenido({ sesion }: { sesion: Sesion }) {
+  const { plan: id } = usePlan(sesion.id);
+  const plan = planes.find((p) => p.id === id)!;
+  return (
+    <div className="space-y-6">
+      <div className="rounded-3xl border border-borde-crema bg-papel p-8">
+        <h2 className="text-2xl font-semibold">Tu licencia</h2>
+        <p className="mt-3 text-tenue-crema">
+          Sesión iniciada como <strong className="font-medium text-tinta-crema">{sesion.correo}</strong>.
+        </p>
+        <p className="mt-4 flex flex-wrap items-center gap-3">
+          <span className="rounded-full bg-crema-2 px-4 py-1 font-medium">Plan {plan.nombre}</span>
+          {id === "gratis" && (
+            <a href="/precios" className="text-cian-profundo underline underline-offset-2">
+              Pasar a Premium
+            </a>
+          )}
+        </p>
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        <Descarga icono="pc" d={descargas.windows} />
+        <Descarga icono="celular" d={descargas.android} />
+      </div>
+    </div>
+  );
+}
+
 export default function DescargasPanel() {
   return (
     <RequiereSesion motivo="Las descargas están ligadas a tu cuenta para activar tu licencia en la app.">
-      {(sesion) => {
-        const licencia = obtenerLicencia();
-        const plan = planes.find((p) => p.id === licencia.plan)!;
-        return (
-          <div className="space-y-6">
-            <div className="rounded-3xl border border-borde-crema bg-papel p-8">
-              <h2 className="text-2xl font-semibold">Tu licencia</h2>
-              <p className="mt-3 text-tenue-crema">
-                Sesión iniciada como <strong className="font-medium text-tinta-crema">{sesion.correo}</strong>.
-              </p>
-              <p className="mt-4 flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-crema-2 px-4 py-1 font-medium">Plan {plan.nombre}</span>
-                {licencia.plan === "gratis" && (
-                  <a href="/precios" className="text-cian-profundo underline underline-offset-2">
-                    Pasar a Premium
-                  </a>
-                )}
-              </p>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2">
-              <Descarga icono="pc" d={descargas.windows} />
-              <Descarga icono="celular" d={descargas.android} />
-            </div>
-          </div>
-        );
-      }}
+      {(sesion) => <Contenido sesion={sesion} />}
     </RequiereSesion>
   );
 }
