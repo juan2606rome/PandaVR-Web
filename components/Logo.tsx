@@ -4,36 +4,28 @@ import Link from "next/link";
 const FONDO_BALDOSA = "#1E2638";
 
 /**
- * Marca de PandaVR: orejas, visor con brillo de lente, nariz y boca en un solo color (currentColor).
- * `hueco` es el color de la superficie: separa las orejas del visor y dibuja el brillo, así que debe coincidir con el fondo.
+ * Marca de PandaVR: orejas, visor, nariz y boca en un solo color (currentColor).
+ * `hueco` es el color de la superficie: separa las orejas del visor, así que debe coincidir con el fondo.
  */
 export function PandaMarca({ className = "", hueco = "var(--color-hueco)" }: { className?: string; hueco?: string }) {
+  // Geometría oficial: public/marca/panda-icono.svg (sin detalles dentro del visor).
   return (
     <svg viewBox="0 0 120 120" fill="currentColor" aria-hidden="true" className={className}>
-      <circle cx="26" cy="28" r="18" />
-      <circle cx="94" cy="28" r="18" />
+      <circle cx="28" cy="30" r="15" />
+      <circle cx="92" cy="30" r="15" />
       <path
-        d="M31 46h58a20 20 0 0 1 0 40H72c-5 0-8-3-12-7-4 4-7 7-12 7H31a20 20 0 0 1 0-40Z"
+        d="M31 40h58a21 21 0 0 1 0 42H72c-5 0-8-3-12-7-4 4-7 7-12 7H31a21 21 0 0 1 0-42Z"
         stroke={hueco}
-        strokeWidth="8"
+        strokeWidth="5"
         paintOrder="stroke"
       />
+      <path d="M54.5 86.5h11a2 2 0 0 1 1.5 3.3l-5.5 5.4a2 2 0 0 1-3 0l-5.5-5.4a2 2 0 0 1 1.5-3.3Z" />
       <path
-        d="M36 61c3-5 8-7 13-7M69 61c3-5 8-7 13-7"
-        fill="none"
-        stroke={hueco}
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        opacity="0.7"
-      />
-      <path d="M52 90h16a3 3 0 0 1 2.2 5l-8 8a3 3 0 0 1-4.4 0l-8-8A3 3 0 0 1 52 90Z" />
-      <path
-        d="M60 102v4M60 106c0 4-3 7-7.5 7M60 106c0 4 3 7 7.5 7"
+        d="M60 95v3.5c0 4-3 6.5-6.5 6.5S48 102.5 48 99M60 98.5c0 4 3 6.5 6.5 6.5S72 102.5 72 99"
         fill="none"
         stroke="currentColor"
-        strokeWidth="4.4"
+        strokeWidth="3.2"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
     </svg>
   );
