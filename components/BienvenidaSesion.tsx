@@ -36,24 +36,24 @@ export default function BienvenidaSesion() {
 
   if (!visible) return null;
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-noche-950/70 p-6">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-tinta/35 p-6 backdrop-blur-sm">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="tit-bienvenida"
-        className="seccion-crema w-full max-w-md rounded-3xl border border-borde-crema bg-papel p-8 text-tinta-crema"
+        className="panel panel-fuerte w-full max-w-md p-8"
       >
-        <h2 id="tit-bienvenida" className="text-2xl font-semibold">
+        <h2 id="tit-bienvenida" className="t-tarjeta">
           Bienvenido a PandaVR
         </h2>
-        <p className="mt-3 text-tenue-crema">
+        <p className="mt-3 text-suave">
           Inicia sesión para ver tu plan, vincular tu PC y activar Premium. También puedes seguir sin cuenta.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/iniciar-sesion" onClick={cerrar} className={clasesBoton("oscuro")}>
+          <Link href="/iniciar-sesion" onClick={cerrar} className={clasesBoton("primario")}>
             Iniciar sesión
           </Link>
-          <Boton variante="contorno" onClick={cerrar}>
+          <Boton variante="secundario" onClick={cerrar}>
             Seguir sin cuenta
           </Boton>
         </div>

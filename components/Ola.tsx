@@ -1,40 +1,21 @@
 /**
- * Separador de sección en forma de ola.
- * `fondo`: clase bg-* de la sección de ARRIBA. `relleno`: clase fill-* del color de la sección de ABAJO.
- * El SVG mide el doble de ancho y se desplaza despacio (periodo exacto: sin salto).
+ * Transición ondulada entre una sección clara y una oscura (estática).
+ * "entra": la ola es el borde superior de la sección oscura; "sale": el borde inferior.
+ * El color coincide con el extremo del degradado `.fondo-oscuro`; el solapamiento de 1px evita costuras.
  */
-const PERIODO = 720;
-const CICLOS = 4;
-const ALTO = 96;
-const ANCHO = PERIODO * CICLOS;
-
-function trazo() {
-  let d = `M0 ${ALTO / 2}`;
-  d += ` Q${PERIODO / 4} 8 ${PERIODO / 2} ${ALTO / 2}`;
-  for (let i = 1; i < CICLOS * 2; i++) d += ` T${(PERIODO / 2) * (i + 1)} ${ALTO / 2}`;
-  return `${d} L${ANCHO} ${ALTO} L0 ${ALTO} Z`;
-}
-
-export default function Ola({
-  fondo,
-  relleno,
-  invertida = false,
-  velocidad = 40,
-}: {
-  fondo: string;
-  relleno: string;
-  invertida?: boolean;
-  velocidad?: number;
-}) {
+export default function Ola({ sentido }: { sentido: "entra" | "sale" }) {
+  const entra = sentido === "entra";
+  const color = entra ? "#1e3557" : "#0e1a2e";
   return (
-    <div className={`${fondo} overflow-hidden leading-[0] ${invertida ? "scale-y-[-1]" : ""}`} aria-hidden="true">
+    <div aria-hidden="true" className={`pointer-events-none relative z-10 h-16 md:h-24 ${entra ? "-mb-px" : "-mt-px"}`}>
       <svg
-        viewBox={`0 0 ${ANCHO} ${ALTO}`}
+        viewBox="0 0 1440 96"
         preserveAspectRatio="none"
-        className={`ola-svg block h-12 w-[200%] max-w-none md:h-20 ${relleno}`}
-        style={{ ["--vel" as string]: `${velocidad}s` }}
+        className={`absolute inset-0 block size-full overflow-visible ${entra ? "" : "-scale-y-100"}`}
+        fill={color}
       >
-        <path d={trazo()} />
+        <path opacity="0.3" d="M0 30C220 70 420 84 640 52C860 20 1080 8 1260 30C1350 42 1410 52 1440 48V98H0Z" />
+        <path d="M0 54C180 18 360 12 560 40C760 68 940 92 1140 66C1280 48 1380 30 1440 24V98H0Z" />
       </svg>
     </div>
   );

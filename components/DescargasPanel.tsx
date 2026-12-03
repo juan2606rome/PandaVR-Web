@@ -8,23 +8,23 @@ import { usePlan, type Sesion } from "@/lib/auth";
 
 function Descarga({ icono, d }: { icono: "pc" | "celular"; d: { nombre: string; detalle: string; url: string | null } }) {
   return (
-    <div className="flex flex-col rounded-3xl border border-borde-crema bg-papel p-8">
-      <Icono nombre={icono} tamaño={28} className="text-cian-profundo" />
-      <h3 className="mt-4 text-2xl font-semibold">{d.nombre}</h3>
-      <p className="mt-1 text-tenue-crema">{d.detalle}</p>
+    <div className="flex flex-col panel p-8">
+      <Icono nombre={icono} tamaño={24} className="text-acento-fuerte" />
+      <h3 className="t-tarjeta mt-4">{d.nombre}</h3>
+      <p className="mt-1 text-suave">{d.detalle}</p>
       <div className="mt-8 flex-1" />
       {d.url ? (
-        <a href={d.url} className={clasesBoton("oscuro")} download>
+        <a href={d.url} className={clasesBoton("primario")} download>
           <Icono nombre="descarga" />
           Descargar
         </a>
       ) : (
         <>
-          <button type="button" aria-disabled="true" className={clasesBoton("oscuro")}>
+          <button type="button" aria-disabled="true" className={clasesBoton("primario")}>
             <Icono nombre="descarga" />
             Descargar
           </button>
-          <p className="mt-3 text-sm text-tenue-crema">El instalador aún no está publicado. Te avisaremos aquí.</p>
+          <p className="mt-3 text-sm text-suave">El instalador aún no está publicado. Te avisaremos aquí.</p>
         </>
       )}
     </div>
@@ -36,15 +36,15 @@ function Contenido({ sesion }: { sesion: Sesion }) {
   const plan = planes.find((p) => p.id === id)!;
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-borde-crema bg-papel p-8">
-        <h2 className="text-2xl font-semibold">Tu licencia</h2>
-        <p className="mt-3 text-tenue-crema">
-          Sesión iniciada como <strong className="font-medium text-tinta-crema">{sesion.correo}</strong>.
+      <div className="panel p-8">
+        <h2 className="t-tarjeta">Tu licencia</h2>
+        <p className="mt-3 text-suave">
+          Sesión iniciada como <strong className="font-medium text-tinta">{sesion.correo}</strong>.
         </p>
         <p className="mt-4 flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-crema-2 px-4 py-1 font-medium">Plan {plan.nombre}</span>
+          <span className="rounded-full bg-hundido px-3 py-1 text-sm font-medium">Plan {plan.nombre}</span>
           {id === "gratis" && (
-            <a href="/precios" className="text-cian-profundo underline underline-offset-2">
+            <a href="/precios" className="enlace">
               Pasar a Premium
             </a>
           )}

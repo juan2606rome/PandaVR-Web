@@ -11,7 +11,7 @@ import { clienteNavegador } from "@/lib/supabase";
 import { useTelemetria } from "@/lib/telemetria";
 import { planes } from "@/lib/datos";
 
-const tarjeta = "rounded-3xl border border-borde-crema bg-papel p-8";
+const tarjeta = "panel p-8";
 
 function Telemetria() {
   const { cargando, activa, cambiar } = useTelemetria();
@@ -19,12 +19,12 @@ function Telemetria() {
     <div className={tarjeta}>
       <div className="flex items-start justify-between gap-6">
         <div>
-          <h2 id="tit-telemetria" className="text-2xl font-semibold">
+          <h2 id="tit-telemetria" className="t-tarjeta">
             Telemetría
           </h2>
-          <p id="desc-telemetria" className="mt-3 max-w-xl text-tenue-crema">
+          <p id="desc-telemetria" className="mt-3 max-w-xl text-suave">
             Enviar datos técnicos anónimos de uso (versión, tipo de dispositivo, errores) para mejorar PandaVR. Nunca incluye tu video ni tu cámara.{" "}
-            <Link href="/privacidad#telemetria" className="text-cian-profundo underline underline-offset-2">
+            <Link href="/privacidad#telemetria" className="enlace">
               Qué se recoge
             </Link>
           </p>
@@ -37,15 +37,15 @@ function Telemetria() {
           aria-describedby="desc-telemetria"
           disabled={cargando}
           onClick={() => cambiar(!activa)}
-          className={`relative h-8 w-14 shrink-0 rounded-full transition-colors duration-200 ${activa ? "bg-cian-profundo" : "bg-[#6f7c8f]"}`}
+          className={`relative h-8 w-14 shrink-0 cursor-pointer rounded-full transition-colors duration-200 disabled:cursor-not-allowed ${activa ? "bg-acento-fuerte" : "bg-[#8a93a6]"}`}
         >
           <span
-            className={`absolute left-1 top-1 size-6 rounded-full bg-white transition-transform duration-200 ${activa ? "translate-x-6" : ""}`}
+            className={`absolute left-1 top-1 size-6 rounded-full bg-white shadow-ventana transition-transform duration-200 ${activa ? "translate-x-6" : ""}`}
           />
           <span className="sr-only">{activa ? "Activada" : "Desactivada"}</span>
         </button>
       </div>
-      <p role="status" className="mt-4 text-sm text-tenue-crema">
+      <p role="status" className="mt-4 text-sm text-suave">
         {cargando ? "" : activa ? "La telemetría está activada." : "La telemetría está desactivada."}
       </p>
     </div>
@@ -111,11 +111,11 @@ function Contenido({ sesion }: { sesion: Sesion }) {
     <div className="space-y-6">
       <div className={`${tarjeta} flex flex-wrap items-center justify-between gap-4`}>
         <div>
-          <p className="text-tenue-crema">Cuenta</p>
+          <p className="text-suave">Cuenta</p>
           <p className="text-xl font-medium">{sesion.correo}</p>
         </div>
         <Boton
-          variante="contorno"
+          variante="secundario"
           onClick={async () => {
             await cerrarSesion();
             router.push("/");
@@ -126,9 +126,9 @@ function Contenido({ sesion }: { sesion: Sesion }) {
       </div>
 
       <div className={tarjeta}>
-        <h2 className="text-2xl font-semibold">Plan</h2>
+        <h2 className="t-tarjeta">Plan</h2>
         <p className="mt-3">
-          <span className="rounded-full bg-crema-2 px-4 py-1 font-medium">Plan {plan.nombre}</span>
+          <span className="rounded-full bg-hundido px-3 py-1 text-sm font-medium">Plan {plan.nombre}</span>
         </p>
         {(pago === "wompi" || aviso) && (
           <p role="status" className="mt-4">
@@ -137,9 +137,9 @@ function Contenido({ sesion }: { sesion: Sesion }) {
         )}
         {id === "gratis" && (
           <>
-            <p className="mt-4 text-tenue-crema">
+            <p className="mt-4 text-suave">
               Premium activa 2 mandos, seguimiento de posición, Guardián, pantallas y simulación con un pago único.{" "}
-              <Link href="/precios" className="text-cian-profundo underline underline-offset-2">
+              <Link href="/precios" className="enlace">
                 Ver precios
               </Link>
             </p>
@@ -151,19 +151,19 @@ function Contenido({ sesion }: { sesion: Sesion }) {
       </div>
 
       <div className={tarjeta}>
-        <h2 className="text-2xl font-semibold">Dispositivos</h2>
+        <h2 className="t-tarjeta">Dispositivos</h2>
         {dispositivos.length === 0 ? (
-          <p className="mt-3 text-tenue-crema">
+          <p className="mt-3 text-suave">
             Aún no hay dispositivos vinculados. Al iniciar sesión desde la app de escritorio aparecerán aquí.
           </p>
         ) : (
-          <ul className="mt-4 divide-y divide-borde-crema">
+          <ul className="mt-4 divide-y divide-linea">
             {dispositivos.map((d) => (
               <li key={d.id} className="flex h-14 items-center justify-between gap-4">
                 <span>{d.nombre || "Dispositivo sin nombre"}</span>
                 <span className="flex items-center gap-4">
-                  <span className="text-sm text-tenue-crema">{new Date(d.ultimo_uso).toLocaleDateString("es")}</span>
-                  <button type="button" onClick={() => revocar(d)} className="text-cian-profundo underline underline-offset-2">
+                  <span className="text-sm text-suave">{new Date(d.ultimo_uso).toLocaleDateString("es")}</span>
+                  <button type="button" onClick={() => revocar(d)} className="enlace">
                     Revocar
                   </button>
                 </span>
@@ -175,9 +175,9 @@ function Contenido({ sesion }: { sesion: Sesion }) {
 
       <Telemetria />
 
-      <p className="text-sm text-tenue-crema">
+      <p className="text-sm text-suave">
         ¿Quieres borrar tu cuenta y tus datos? Mira cómo en la{" "}
-        <Link href="/privacidad#borrado" className="text-cian-profundo underline underline-offset-2">
+        <Link href="/privacidad#borrado" className="enlace">
           política de privacidad
         </Link>
         .

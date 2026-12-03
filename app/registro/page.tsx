@@ -14,8 +14,8 @@ export default async function Registro({ searchParams }: PageProps<"/registro">)
   return (
     <>
       <EncabezadoPagina titulo="Crear cuenta" descripcion="Una cuenta gratis para descargar PandaVR y activar tu licencia." />
-      <section className="seccion-crema bg-crema pb-24 pt-4 text-tinta-crema">
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="pb-24 pt-4">
+        <div className="mx-auto max-w-6xl px-6 md:px-8">
           <FormAuth modo="registro" siguiente={siguiente} />
         </div>
       </section>

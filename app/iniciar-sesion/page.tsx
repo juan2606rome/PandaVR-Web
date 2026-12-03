@@ -14,8 +14,8 @@ export default async function IniciarSesion({ searchParams }: PageProps<"/inicia
   return (
     <>
       <EncabezadoPagina titulo="Iniciar sesión" descripcion="Entra para descargar PandaVR y gestionar tu licencia." />
-      <section className="seccion-crema bg-crema pb-24 pt-4 text-tinta-crema">
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="pb-24 pt-4">
+        <div className="mx-auto max-w-6xl px-6 md:px-8">
           <FormAuth modo="entrar" siguiente={siguiente} />
         </div>
       </section>

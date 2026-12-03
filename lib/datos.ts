@@ -59,21 +59,30 @@ export const planes: Plan[] = [
   },
 ];
 
+/** Tabla comparativa Gratis vs Premium. true = incluido, false = no incluido, texto = detalle. */
+export const comparacion: { fila: string; gratis: boolean | string; premium: boolean | string }[] = [
+  { fila: "Visor ALVR con preset de calidad y gran angular", gratis: true, premium: true },
+  { fila: "Manos con la cámara", gratis: true, premium: true },
+  { fila: "Mandos", gratis: "1, solo rotación", premium: "2" },
+  { fila: "Seguimiento de posición (pelotas de ping-pong y ARCore)", gratis: false, premium: true },
+  { fila: "Guardián", gratis: false, premium: true },
+  { fila: "Pantallas flotantes", gratis: false, premium: true },
+  { fila: "Simulación", gratis: false, premium: true },
+  { fila: "Actualizaciones futuras de la app", gratis: false, premium: true },
+];
+
 export const pasos = [
   {
-    titulo: "Instala PandaVR en tu PC y en tu celular",
-    texto:
-      "El instalador de Windows deja listo SteamVR y ALVR. En el celular instalas la app de Android. Inicias sesión en el PC y el celular hereda tu plan.",
+    titulo: "Instala en el PC y el celular",
+    texto: "El instalador de Windows deja listos SteamVR y ALVR. En el celular instalas la app de Android y heredas tu plan al iniciar sesión.",
   },
   {
     titulo: "Conecta por Wi-Fi",
-    texto:
-      "Abre PandaVR en el PC y en el celular. Los dos se encuentran en tu red y quedan emparejados con un toque.",
+    texto: "Abre PandaVR en los dos. Se encuentran en tu red y se emparejan con un toque.",
   },
   {
     titulo: "Ponte el visor y entra a SteamVR",
-    texto:
-      "Coloca el celular en un soporte para visor, toma tus mandos y abre el juego. Tu cabeza y tus manos se mueven en el espacio.",
+    texto: "Pon el celular en el soporte, toma tus mandos y abre el juego. Tu cabeza y tus manos se mueven en el espacio.",
   },
 ];
 
@@ -85,11 +94,7 @@ export const funciones = {
   },
   latencia: {
     titulo: "Baja latencia",
-    texto: "El video viaja por tu Wi-Fi con ALVR, afinado para que el movimiento responda a tiempo.",
-  },
-  steamvr: {
-    titulo: "SteamVR en tu PC",
-    texto: "Tus juegos corren en tu PC con SteamVR. El celular solo muestra la imagen y mide el movimiento.",
+    texto: "El video viaja del PC al celular por tu Wi-Fi con ALVR, afinado para que el movimiento responda a tiempo.",
   },
   mandos: {
     titulo: "Mandos con tu celular",
@@ -104,7 +109,10 @@ export const funciones = {
       "La webcam del PC ve las pelotas y da su posición: izquierda o derecha, arriba o abajo y a qué distancia.",
       "El celular da el giro. Posición de la cámara, giro del celular: juntos forman el mando.",
     ],
-    ayuda: "Arrastra las pelotas por el encuadre y cambia su distancia para ver qué lee la cámara.",
+  },
+  steamvr: {
+    titulo: "SteamVR en tu PC",
+    texto: "Tus juegos corren en tu PC con SteamVR. El celular solo muestra la imagen y mide el movimiento.",
   },
   privacidad: {
     titulo: "Tus datos, tu decisión",
@@ -112,9 +120,6 @@ export const funciones = {
       "La telemetría ayuda a mejorar PandaVR, viene activada y la apagas cuando quieras desde tu cuenta. Nunca enviamos tu video ni lo que ve tu cámara.",
   },
 };
-
-/** Vídeos opcionales de la página de inicio. Pon la ruta (p. ej. "/videos/6dof.mp4" en /public) para mostrarlos. */
-export const videos: { seisDof?: string } = {};
 
 export const requisitos = {
   pc: [

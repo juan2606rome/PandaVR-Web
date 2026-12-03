@@ -9,10 +9,10 @@ export default function Cuenta() {
   return (
     <>
       <EncabezadoPagina titulo="Mi cuenta" descripcion="Tu plan, tus dispositivos y tus ajustes de privacidad." />
-      <section className="seccion-crema bg-crema pb-24 pt-4 text-tinta-crema">
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="pb-24 pt-4">
+        <div className="mx-auto max-w-6xl px-6 md:px-8">
           <div className="max-w-3xl">
-            <Suspense fallback={<p className="text-tenue-crema">Cargando…</p>}>
+            <Suspense fallback={<p className="text-suave">Cargando…</p>}>
               <CuentaPanel />
             </Suspense>
           </div>

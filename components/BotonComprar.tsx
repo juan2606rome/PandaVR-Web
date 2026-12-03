@@ -8,7 +8,7 @@ import { clasesBoton } from "./Boton";
 type Proveedor = "wompi" | "paypal";
 
 /** Compra de Premium con Wompi (COP) o PayPal (USD). Sin sesión lleva a iniciar sesión. */
-export default function BotonComprar({ variante = "oscuro" }: { variante?: "oscuro" | "primario" }) {
+export default function BotonComprar({ variante = "primario" }: { variante?: "primario" | "secundario" }) {
   const router = useRouter();
   const { sesion } = useSesion();
   const [mensaje, setMensaje] = useState("");
@@ -43,7 +43,7 @@ export default function BotonComprar({ variante = "oscuro" }: { variante?: "oscu
       <button type="button" onClick={() => comprar("paypal")} disabled={ocupado} className={clasesBoton(variante, "w-full")}>
         Comprar con PayPal (USD)
       </button>
-      <p role="status" className="min-h-6 text-sm text-tenue-crema">
+      <p role="status" className="min-h-6 text-sm text-suave">
         {mensaje}
       </p>
     </div>

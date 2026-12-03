@@ -33,14 +33,14 @@ function Confirmar({ correo, token, inicial }: { correo: string; token: string; 
 
   if (estado === "aprobado" || estado === "rechazado") {
     return (
-      <div className="max-w-xl rounded-3xl border border-borde-crema bg-papel p-8" role="status">
-        <h2 className="text-2xl font-semibold">{estado === "aprobado" ? "Dispositivo vinculado" : "Solicitud rechazada"}</h2>
-        <p className="mt-3 text-tenue-crema">
+      <div className="max-w-xl panel p-8" role="status">
+        <h2 className="t-tarjeta">{estado === "aprobado" ? "Dispositivo vinculado" : "Solicitud rechazada"}</h2>
+        <p className="mt-3 text-suave">
           {estado === "aprobado"
             ? "Ya puedes volver a la app de PandaVR. Se iniciará sesión sola en unos segundos."
             : "No se vinculó ningún dispositivo. Puedes cerrar esta pestaña."}
         </p>
-        <Link href="/cuenta" className="mt-6 inline-block text-cian-profundo underline underline-offset-2">
+        <Link href="/cuenta" className="enlace mt-6 inline-block">
           Ir a mi cuenta
         </Link>
       </div>
@@ -48,12 +48,12 @@ function Confirmar({ correo, token, inicial }: { correo: string; token: string; 
   }
 
   return (
-    <div className="max-w-xl rounded-3xl border border-borde-crema bg-papel p-8">
-      <h2 className="text-2xl font-semibold">Confirma el código de tu app</h2>
-      <p className="mt-3 text-tenue-crema">
-        Vas a vincular la app de PandaVR con la cuenta <strong className="font-medium text-tinta-crema">{correo}</strong>. Confirma solo si el código coincide con el que ves en la app.
+    <div className="max-w-xl panel p-8">
+      <h2 className="t-tarjeta">Confirma el código de tu app</h2>
+      <p className="mt-3 text-suave">
+        Vas a vincular la app de PandaVR con la cuenta <strong className="font-medium text-tinta">{correo}</strong>. Confirma solo si el código coincide con el que ves en la app.
       </p>
-      <label htmlFor={id} className="mt-6 block font-medium">
+      <label htmlFor={id} className="mt-6 block text-sm text-suave">
         Código
       </label>
       <input
@@ -63,17 +63,17 @@ function Confirmar({ correo, token, inicial }: { correo: string; token: string; 
         placeholder="ABCD-1234"
         autoComplete="off"
         spellCheck={false}
-        className="mt-2 block h-14 w-full rounded-xl border border-borde-crema bg-white px-4 text-center font-display text-2xl tracking-widest text-tinta-crema"
+        className="campo mt-2 h-14 text-center text-2xl font-medium tabular-nums tracking-widest"
       />
-      <p role="alert" className="mt-3 min-h-6 text-sm text-[#a52a24]">
+      <p role="alert" className="mt-3 min-h-6 text-sm text-error">
         {estado === "error" && "Código no válido o no se pudo confirmar."}
         {estado === "expirado" && "El código expiró o ya se usó. Genera uno nuevo en la app."}
       </p>
       <div className="mt-2 flex flex-wrap gap-3">
-        <Boton variante="oscuro" onClick={() => enviar("aprobar")} disabled={ocupado || codigo.length < 8}>
+        <Boton variante="primario" onClick={() => enviar("aprobar")} disabled={ocupado || codigo.length < 8}>
           Confirmar
         </Boton>
-        <Boton variante="contorno" onClick={() => enviar("rechazar")} disabled={ocupado || codigo.length < 8}>
+        <Boton variante="secundario" onClick={() => enviar("rechazar")} disabled={ocupado || codigo.length < 8}>
           No fui yo
         </Boton>
       </div>

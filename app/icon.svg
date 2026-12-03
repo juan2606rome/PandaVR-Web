@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PandaVR">
+  <rect width="512" height="512" rx="112" fill="#1E2638"/>
+  <g transform="translate(76 74) scale(3)" fill="#FFFFFF">
+    <circle cx="26" cy="28" r="18"/><circle cx="94" cy="28" r="18"/>
+    <path d="M31 46h58a20 20 0 0 1 0 40H72c-5 0-8-3-12-7-4 4-7 7-12 7H31a20 20 0 0 1 0-40Z" stroke="#1E2638" stroke-width="8" paint-order="stroke"/>
+    <path d="M36 61c3-5 8-7 13-7M69 61c3-5 8-7 13-7" fill="none" stroke="#1E2638" stroke-width="3.4" stroke-linecap="round" opacity=".7"/>
+    <path d="M52 90h16a3 3 0 0 1 2.2 5l-8 8a3 3 0 0 1-4.4 0l-8-8A3 3 0 0 1 52 90Z"/>
+    <path d="M60 102v4M60 106c0 4-3 7-7.5 7M60 106c0 4 3 7 7.5 7" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

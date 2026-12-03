@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import EncabezadoPagina from "@/components/EncabezadoPagina";
-import Mascota from "@/components/Mascota";
 
 export const metadata: Metadata = { title: "Blog" };
 
@@ -11,22 +10,19 @@ export default function Blog() {
   return (
     <>
       <EncabezadoPagina titulo="Blog" descripcion="Novedades, guías y notas de desarrollo de PandaVR." />
-      <section className="seccion-crema bg-crema pb-24 pt-20 text-tinta-crema">
-        <div className="mx-auto max-w-6xl px-6">
+      <section className="pb-24 pt-4">
+        <div className="mx-auto max-w-6xl px-6 md:px-8">
           {entradas.length === 0 ? (
-            <div className="relative max-w-xl">
-              <Mascota pose="sentado" className="absolute -top-[98px] right-8 z-10 w-28" />
-              <div className="rounded-3xl border border-borde-crema bg-papel p-8">
-                <h2 className="text-2xl font-semibold">Aún no hay entradas</h2>
-                <p className="mt-3 text-tenue-crema">Publicaremos aquí las novedades y guías de uso.</p>
-              </div>
+            <div className="max-w-xl panel p-8">
+              <h2 className="t-tarjeta">Aún no hay entradas</h2>
+              <p className="mt-3 text-suave">Publicaremos aquí las novedades y guías de uso.</p>
             </div>
           ) : (
             <ul className="grid gap-6 md:grid-cols-2">
               {entradas.map((e) => (
-                <li key={e.slug} className="rounded-3xl border border-borde-crema bg-papel p-8">
-                  <h2 className="text-2xl font-semibold">{e.titulo}</h2>
-                  <p className="mt-2 text-tenue-crema">{e.resumen}</p>
+                <li key={e.slug} className="panel p-8">
+                  <h2 className="t-tarjeta">{e.titulo}</h2>
+                  <p className="mt-2 text-suave">{e.resumen}</p>
                 </li>
               ))}
             </ul>

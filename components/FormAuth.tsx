@@ -6,8 +6,7 @@ import { useRouter } from "next/navigation";
 import { iniciarConCorreo, iniciarConGoogle, registrar } from "@/lib/auth";
 import Boton from "./Boton";
 
-const campo =
-  "mt-2 block h-12 w-full rounded-xl border border-borde-crema bg-white px-4 text-tinta-crema placeholder:text-tenue-crema/70";
+const campo = "campo mt-2";
 
 function mensaje(e: unknown) {
   const m = e instanceof Error ? e.message : "";
@@ -57,15 +56,15 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
   }
 
   return (
-    <form onSubmit={enviar} className="max-w-md rounded-3xl border border-borde-crema bg-papel p-8">
+    <form onSubmit={enviar} className="panel max-w-md p-8">
       <div>
-        <label htmlFor={`${id}-correo`} className="font-medium">
+        <label htmlFor={`${id}-correo`} className="text-sm text-suave">
           Correo electrónico
         </label>
         <input id={`${id}-correo`} name="correo" type="email" required autoComplete="email" className={campo} />
       </div>
       <div className="mt-5">
-        <label htmlFor={`${id}-clave`} className="font-medium">
+        <label htmlFor={`${id}-clave`} className="text-sm text-suave">
           Contraseña
         </label>
         <input
@@ -77,25 +76,25 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
           autoComplete={esRegistro ? "new-password" : "current-password"}
           className={campo}
         />
-        {esRegistro && <p className="mt-2 text-sm text-tenue-crema">Mínimo 8 caracteres.</p>}
+        {esRegistro && <p className="mt-2 text-sm text-suave">Mínimo 8 caracteres.</p>}
       </div>
       {esRegistro && (
         <label className="mt-5 flex items-start gap-3 text-sm">
-          <input type="checkbox" name="terminos" required className="mt-1 size-4 accent-cian-profundo" />
+          <input type="checkbox" name="terminos" required className="mt-1 size-4 accent-acento-fuerte" />
           <span>
             Acepto los{" "}
-            <Link href="/terminos" className="text-cian-profundo underline underline-offset-2">
+            <Link href="/terminos" className="enlace">
               términos de uso
             </Link>{" "}
             y la{" "}
-            <Link href="/privacidad" className="text-cian-profundo underline underline-offset-2">
+            <Link href="/privacidad" className="enlace">
               política de privacidad
             </Link>
             .
           </span>
         </label>
       )}
-      <p role="alert" className="mt-4 min-h-6 text-sm text-[#a52a24]">
+      <p role="alert" className="mt-4 min-h-6 text-sm text-error">
         {error}
       </p>
       {aviso && (
@@ -103,24 +102,24 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
           {aviso}
         </p>
       )}
-      <Boton type="submit" variante="oscuro" className="mt-2 w-full" disabled={ocupado}>
+      <Boton type="submit" variante="primario" className="mt-2 w-full" disabled={ocupado}>
         {esRegistro ? "Crear cuenta" : "Iniciar sesión"}
       </Boton>
-      <Boton type="button" variante="contorno" className="mt-3 w-full" onClick={conGoogle}>
+      <Boton type="button" variante="secundario" className="mt-3 w-full" onClick={conGoogle}>
         Continuar con Google
       </Boton>
       <p className="mt-4">
         {esRegistro ? (
           <>
             ¿Ya tienes cuenta?{" "}
-            <Link href={`/iniciar-sesion?next=${encodeURIComponent(siguiente)}`} className="text-cian-profundo underline underline-offset-2">
+            <Link href={`/iniciar-sesion?next=${encodeURIComponent(siguiente)}`} className="enlace">
               Inicia sesión
             </Link>
           </>
         ) : (
           <>
             ¿Aún no tienes cuenta?{" "}
-            <Link href={`/registro?next=${encodeURIComponent(siguiente)}`} className="text-cian-profundo underline underline-offset-2">
+            <Link href={`/registro?next=${encodeURIComponent(siguiente)}`} className="enlace">
               Regístrate
             </Link>
           </>

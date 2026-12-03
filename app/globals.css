@@ -1,106 +1,197 @@
 @import "tailwindcss";
 
 /*
-  Paleta: sale de pandavr/tema.py (app de PC, tema oscuro): azul-petróleo con acento cian.
-  Las secciones claras usan crema; el cian se oscurece cuando va como texto sobre crema (AA).
+  Estilo "Spatial UI" (tipo visionOS): fondo claro con luz ambiental suave y paneles de vidrio esmerilado.
+  Texto casi negro. Acento: azul sistema (#0a84ff) para formas; para texto o botones con texto blanco
+  se usa el azul fuerte (#0062cc, 5.8:1 sobre blanco). Tres roles de texto: tinta, suave, tenue (todos >= 4.5:1 sobre el vidrio).
 */
 @theme {
-  --color-noche-950: #090e14;
-  --color-noche-900: #0d131b;
-  --color-noche-800: #111924;
-  --color-noche-700: #151e2a;
-  --color-noche-600: #1d2836;
-  --color-linea: #25324a;
-  --color-tinta: #e6edf6;
-  --color-tenue: #8a99ae;
-  --color-cian: #3fb4f0;
-  --color-cian-claro: #67c6f5;
-  --color-turquesa: #2fd4c0;
-  --color-menta: #3fd6a6;
-  --color-ambar: #f0b45a;
-  --color-coral: #f27d78;
-  --color-pelota: #f28a3c;
+  --color-fondo: #eaf0f8;
+  --color-hueco: #f7f9fd;
+  --color-tinta: #0b0d12;
+  --color-suave: #3b4252;
+  --color-tenue: #596273;
+  --color-acento: #0a84ff;
+  --color-acento-fuerte: #0062cc;
+  --color-marca: #1e3557;
+  --color-error: #b3261e;
 
-  --color-crema: #f5efe2;
-  --color-crema-2: #ebe3d0;
-  --color-papel: #fffaf0;
-  --color-borde-crema: #d6cbb2;
-  --color-tinta-crema: #16212e;
-  --color-tenue-crema: #4a586b;
-  --color-cian-profundo: #0a6a9e;
+  --color-linea: rgb(15 23 42 / 0.08);
+  --color-linea-fuerte: rgb(15 23 42 / 0.16);
+  --color-borde-campo: #7d8697;
+  --color-hundido: rgb(15 23 42 / 0.06);
+  --color-vidrio: rgb(255 255 255 / 0.72);
+  --color-vidrio-fuerte: rgb(255 255 255 / 0.9);
+  --color-borde-vidrio: rgb(255 255 255 / 0.85);
+  --color-acento-texto: #0062cc;
 
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --radius-panel: 1.75rem;
+  --shadow-panel:
+    inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(15 23 42 / 0.06), 0 1px 2px rgb(15 23 42 / 0.04),
+    0 18px 48px -14px rgb(30 53 87 / 0.2);
+  --shadow-panel-fuerte:
+    inset 0 1px 0 #fff, 0 0 0 1px rgb(10 132 255 / 0.28), 0 1px 2px rgb(15 23 42 / 0.04),
+    0 26px 60px -16px rgb(30 53 87 / 0.28);
+  --shadow-ventana: 0 0 0 1px rgb(15 23 42 / 0.06), 0 10px 28px -8px rgb(30 53 87 / 0.22);
+  --shadow-boton: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 8px 18px -6px rgb(0 98 204 / 0.45);
 
-  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: var(--font-interfaz), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: var(--color-noche-950);
-    color-scheme: dark;
+    background: var(--color-fondo);
+    color-scheme: light;
   }
 
   body {
-    background: var(--color-noche-900);
     color: var(--color-tinta);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
+  /* Luz ambiental: capa fija y estática (sin blur ni animación) detrás de todo el sitio */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 10% -8%, rgb(150 200 255 / 0.55), transparent 60%),
+      radial-gradient(50rem 36rem at 96% 6%, rgb(200 190 255 / 0.4), transparent 60%),
+      radial-gradient(60rem 42rem at 72% 108%, rgb(255 214 190 / 0.38), transparent 60%),
+      linear-gradient(180deg, #f3f7fd, #e6edf7);
+  }
+
   h1, h2, h3 {
-    font-family: var(--font-display);
+    font-weight: 600;
     text-wrap: balance;
-    letter-spacing: -0.02em;
-    line-height: 1.08;
   }
 
   p { text-wrap: pretty; }
 
-  ::selection { background: var(--color-cian); color: var(--color-noche-950); }
+  ::selection { background: rgb(10 132 255 / 0.3); }
 
-  /* Foco visible: cian sobre oscuro, cian profundo sobre crema */
   :focus-visible {
-    outline: 2px solid var(--anillo, var(--color-cian));
+    outline: 2px solid var(--color-acento-fuerte);
     outline-offset: 3px;
   }
-  .seccion-crema { --anillo: var(--color-cian-profundo); }
 
-  /* Barras de desplazamiento con la paleta */
-  * { scrollbar-color: var(--color-noche-600) var(--color-noche-950); }
+  * { scrollbar-color: rgb(15 23 42 / 0.28) transparent; }
 }
 
-/* Olas de separación: la ola avanza lentamente */
-@keyframes avanzar-ola {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.ola-svg { animation: avanzar-ola var(--vel, 40s) linear infinite; }
+@layer components {
+  /* Secciones oscuras (azul marino de la marca). Reasignan los tokens; el vidrio pasa a blanco 7-11 %. */
+  .fondo-oscuro {
+    background: linear-gradient(180deg, #1e3557, #0e1a2e);
+  }
+  .oscuro {
+    --color-tinta: #f4f7fc;
+    --color-suave: #c5cfe2;
+    --color-tenue: #9fb0cb;
+    --color-linea: rgb(255 255 255 / 0.12);
+    --color-linea-fuerte: rgb(255 255 255 / 0.24);
+    --color-hundido: rgb(255 255 255 / 0.08);
+    --color-vidrio: rgb(255 255 255 / 0.07);
+    --color-vidrio-fuerte: rgb(255 255 255 / 0.11);
+    --color-borde-vidrio: rgb(255 255 255 / 0.14);
+    --color-acento-texto: #7dbbff;
+    --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 0 0 1px rgb(255 255 255 / 0.04), 0 18px 48px -14px rgb(0 0 0 / 0.5);
+    --shadow-panel-fuerte: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 0 0 1px rgb(10 132 255 / 0.55), 0 26px 60px -16px rgb(0 0 0 / 0.55);
+    --shadow-ventana: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 28px -8px rgb(0 0 0 / 0.5);
+    color: var(--color-tinta);
+  }
+  /* Ventana clara dentro de una sección oscura: devuelve los tokens a su valor claro */
+  .claro {
+    --color-tinta: #0b0d12;
+    --color-suave: #3b4252;
+    --color-tenue: #596273;
+    --color-linea: rgb(15 23 42 / 0.08);
+    --color-linea-fuerte: rgb(15 23 42 / 0.16);
+    --color-hundido: rgb(15 23 42 / 0.06);
+    --color-vidrio: rgb(255 255 255 / 0.94);
+    --color-borde-vidrio: rgb(255 255 255 / 0.85);
+    --shadow-panel: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 0 0 1px rgb(15 23 42 / 0.06), 0 18px 48px -14px rgb(0 0 0 / 0.45);
+    color: var(--color-tinta);
+  }
 
-/* Escena del hero: ondas que se expanden y pelotas que orbitan la mascota (órbita en el plano x-z) */
-@keyframes onda-expandir {
-  from { transform: scale(0.55); opacity: 0.55; }
-  to { transform: scale(1.1); opacity: 0; }
+  /* Escala tipográfica: 12 / 14 / 16 / 18 / 20 / 32-40 / 40-60 */
+  .t-hero { font-size: 2.5rem; line-height: 1.05; letter-spacing: -0.03em; }
+  .t-seccion { font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; }
+  .t-pagina { font-size: 2rem; line-height: 1.15; letter-spacing: -0.015em; }
+  .t-tarjeta { font-size: 1.25rem; line-height: 1.3; }
+  .t-bloque { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
+  @media (min-width: 48rem) {
+    .t-hero { font-size: 3.75rem; }
+    .t-seccion { font-size: 2.5rem; letter-spacing: -0.02em; }
+    .t-pagina { font-size: 2.25rem; }
+    .t-bloque { font-size: 1.75rem; }
+  }
+
+  /* Panel de vidrio esmerilado: la pieza base del estilo. Fondo blanco al 72 % para que el texto cumpla 4.5:1. */
+  .panel {
+    background: var(--color-vidrio);
+    border: 1px solid var(--color-borde-vidrio);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-panel);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+  }
+  /* Variante más opaca: modal y plan destacado */
+  .panel-fuerte {
+    background: var(--color-vidrio-fuerte);
+    box-shadow: var(--shadow-panel-fuerte);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .panel { background: rgb(255 255 255 / 0.92); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .panel, .panel-fuerte {
+      background: #fff;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .oscuro .panel, .oscuro .panel-fuerte { background: #17263f; }
+    .claro.panel, .claro .panel { background: #fff; }
+  }
+
+  /* Enlace dentro de texto: azul fuerte con subrayado */
+  .enlace {
+    color: var(--color-acento-fuerte);
+    text-decoration: underline;
+    text-decoration-color: rgb(0 98 204 / 0.35);
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition: text-decoration-color 150ms var(--ease-salida);
+  }
+  .enlace:hover { text-decoration-color: var(--color-acento-fuerte); }
+
+  /* Campo de formulario */
+  .campo {
+    display: block;
+    width: 100%;
+    height: 3rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-borde-campo);
+    background: rgb(255 255 255 / 0.85);
+    padding-inline: 1rem;
+    color: var(--color-tinta);
+    transition: border-color 150ms var(--ease-salida), box-shadow 150ms var(--ease-salida);
+  }
+  .campo::placeholder { color: var(--color-tenue); }
+  .campo:hover { border-color: var(--color-tenue); }
+  .campo:focus { border-color: var(--color-acento-fuerte); box-shadow: 0 0 0 3px rgb(10 132 255 / 0.25); }
 }
-@keyframes orbita-x {
-  from { transform: translateX(calc(var(--r) * -1)); }
-  to { transform: translateX(var(--r)); }
-}
-@keyframes orbita-z {
-  from { transform: translateZ(-140px); }
-  to { transform: translateZ(140px); }
-}
-.onda { transform-origin: 50% 50%; animation: onda-expandir 4.5s ease-out infinite; }
-.orbita-x, .orbita-z { transform-style: preserve-3d; animation-duration: 2.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
-.orbita-x { animation-name: orbita-x; }
-.orbita-z { animation-name: orbita-z; animation-delay: -1.3s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ola-svg, .onda, .orbita-x, .orbita-z { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

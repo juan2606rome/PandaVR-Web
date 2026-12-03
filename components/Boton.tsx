@@ -1,21 +1,25 @@
 import Link from "next/link";
 
-type Variante = "primario" | "secundario" | "oscuro" | "contorno";
+type Variante = "primario" | "secundario";
+type Tamaño = "md" | "sm";
 
 const base =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50";
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition-[background-color,box-shadow,transform] duration-200 ease-salida hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:translate-y-0";
 
-const variantes: Record<Variante, string> = {
-  // Sobre fondo oscuro: blanco hueso con texto oscuro (como la app de PC)
-  primario: "bg-tinta text-noche-950 hover:bg-white active:bg-[#cfd9e6]",
-  secundario: "border border-linea text-tinta hover:bg-noche-600",
-  // Sobre crema
-  oscuro: "bg-tinta-crema text-papel hover:bg-noche-700 active:bg-noche-950",
-  contorno: "border border-borde-crema text-tinta-crema hover:bg-crema-2",
+const tamaños: Record<Tamaño, string> = {
+  md: "h-12 px-6",
+  sm: "h-10 px-4 text-sm",
 };
 
-export function clasesBoton(v: Variante = "primario", extra = "") {
-  return `${base} ${variantes[v]} ${extra}`;
+const variantes: Record<Variante, string> = {
+  // Azul sólido con texto blanco (5.8:1) y un brillo suave arriba
+  primario: "bg-acento-fuerte text-white shadow-boton hover:bg-[#0057b8]",
+  // Vidrio claro con texto casi negro
+  secundario: "border border-borde-vidrio bg-vidrio text-tinta shadow-ventana backdrop-blur-md hover:bg-vidrio-fuerte",
+};
+
+export function clasesBoton(v: Variante = "primario", extra = "", tam: Tamaño = "md") {
+  return `${base} ${tamaños[tam]} ${variantes[v]} ${extra}`;
 }
 
 type Props = {

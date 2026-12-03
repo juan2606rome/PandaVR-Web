@@ -31,19 +31,20 @@ const columnas = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-linea bg-noche-950">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+    <footer className="px-3 pb-3 md:px-6 md:pb-6">
+      <div className="panel mx-auto max-w-[1200px]">
+      <div className="grid gap-12 px-6 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)] md:px-10 md:py-14">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-tenue">{sitio.lema}.</p>
+          <p className="mt-4 max-w-xs text-sm text-suave">{sitio.lema}</p>
         </div>
         {columnas.map((c) => (
           <nav key={c.titulo} aria-label={c.titulo}>
-            <h2 className="font-sans text-base font-semibold tracking-normal">{c.titulo}</h2>
+            <h2 className="text-sm font-medium text-tenue">{c.titulo}</h2>
             <ul className="mt-4 space-y-2">
               {c.enlaces.map((e) => (
                 <li key={e.href}>
-                  <Link href={e.href} className="text-tenue transition-colors duration-150 hover:text-tinta">
+                  <Link href={e.href} className="inline-flex min-h-6 items-center text-sm text-suave transition-colors duration-200 hover:text-tinta">
                     {e.texto}
                   </Link>
                 </li>
@@ -53,13 +54,14 @@ export default function Footer() {
         ))}
       </div>
       <div className="border-t border-linea">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-6 text-sm text-tenue">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-5 text-sm text-tenue md:px-10">
           <p>© 2026 PandaVR</p>
           <p className="flex gap-6">
-            <Link href="/terminos" className="transition-colors duration-150 hover:text-tinta">Términos</Link>
-            <Link href="/privacidad" className="transition-colors duration-150 hover:text-tinta">Privacidad</Link>
+            <Link href="/terminos" className="transition-colors duration-200 hover:text-tinta">Términos</Link>
+            <Link href="/privacidad" className="transition-colors duration-200 hover:text-tinta">Privacidad</Link>
           </p>
         </div>
+      </div>
       </div>
     </footer>
   );

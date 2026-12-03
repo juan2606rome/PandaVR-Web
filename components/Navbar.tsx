@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "./Logo";
+import Icono from "./Icono";
+import { clasesBoton } from "./Boton";
 import { useSesion } from "@/lib/auth";
 
 const enlaces = [
@@ -15,12 +17,13 @@ const enlaces = [
 
 export default function Navbar() {
   const [abierto, setAbierto] = useState(false);
-  const [desplazado, setDesplazado] = useState(false);
+  const [bajado, setBajado] = useState(false);
   const ruta = usePathname();
   const { sesion } = useSesion();
 
   useEffect(() => {
-    const alDesplazar = () => setDesplazado(window.scrollY > 8);
+    const alDesplazar = () => setBajado(window.scrollY > 24);
+    alDesplazar();
     window.addEventListener("scroll", alDesplazar, { passive: true });
     return () => window.removeEventListener("scroll", alDesplazar);
   }, []);
@@ -34,25 +37,23 @@ export default function Navbar() {
 
   const cuenta = { href: sesion ? "/cuenta" : "/iniciar-sesion", texto: sesion ? "Mi cuenta" : "Iniciar sesión" };
 
-  // Todos los enlaces comparten alto (40) y padding; el activo lleva fondo y subrayado cian.
-  const claseEnlace = (href: string, alto = "h-10") =>
-    `inline-flex ${alto} items-center rounded-full px-4 text-[0.9375rem] transition-colors duration-150 ${
-      ruta === href ? "bg-white/10 text-tinta" : "text-[#b7c3d4] hover:bg-white/[0.06] hover:text-tinta"
+  const claseEnlace = (href: string) =>
+    `inline-flex h-10 items-center rounded-full px-4 text-sm transition-colors duration-200 ${
+      ruta === href ? "bg-hundido font-medium text-tinta" : "text-suave hover:bg-hundido hover:text-tinta"
     }`;
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4">
+    <header className="fixed inset-x-0 top-3 z-50 px-3">
       <nav
         aria-label="Principal"
-        className={`mx-auto max-w-5xl rounded-[28px] border backdrop-blur-sm transition-colors duration-200 ${
-          abierto || desplazado
-            ? `border-white/[0.14] ${abierto ? "bg-noche-800" : "bg-noche-800/95"} shadow-[0_8px_24px_-12px_rgba(0,0,0,0.7)]`
-            : "border-white/10 bg-noche-800/85"
-        }`}
+        className={`panel mx-auto px-3 transition-[background-color] duration-300 lg:px-4 ${
+          abierto ? "w-full max-w-sm lg:w-fit lg:max-w-[860px]" : "w-fit max-w-[860px]"
+        } ${bajado || abierto ? "bg-white/70" : "bg-white/45"}`}
+        style={{ borderRadius: abierto ? "1.75rem" : "2rem" }}
       >
-        <div className="flex h-14 items-center gap-2 px-2">
-          <Logo className="pl-2" />
-          <ul className="hidden flex-1 items-center justify-center gap-1 lg:flex">
+        <div className="flex h-14 items-center gap-4 pl-1 lg:gap-5">
+          <Logo />
+          <ul className="hidden items-center gap-1 lg:flex">
             {enlaces.map((e) => (
               <li key={e.href}>
                 <Link href={e.href} className={claseEnlace(e.href)} aria-current={ruta === e.href ? "page" : undefined}>
@@ -61,51 +62,42 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <div className="ml-auto hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             <Link href={cuenta.href} className={claseEnlace(cuenta.href)} aria-current={ruta === cuenta.href ? "page" : undefined}>
               {cuenta.texto}
             </Link>
-            <Link
-              href="/descargar"
-              className="inline-flex h-10 items-center rounded-full bg-tinta px-5 text-[0.9375rem] font-medium text-noche-950 transition-colors duration-150 hover:bg-white active:bg-[#cfd9e6]"
-            >
+            <Link href="/descargar" className={clasesBoton("primario", "", "sm")}>
               Descargar
             </Link>
           </div>
           <button
             type="button"
-            className="ml-auto inline-flex size-10 items-center justify-center rounded-full text-tinta transition-colors duration-150 hover:bg-white/10 lg:hidden"
+            className="ml-auto inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-tinta transition-colors duration-200 hover:bg-hundido lg:hidden"
             aria-expanded={abierto}
             aria-controls="menu-movil"
             aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
             onClick={() => setAbierto((v) => !v)}
           >
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
-              {abierto ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
-            </svg>
+            <Icono nombre={abierto ? "cerrar" : "menu"} tamaño={20} />
           </button>
         </div>
         {abierto && (
-          <div id="menu-movil" className="max-h-[calc(100dvh-6.5rem)] overflow-y-auto border-t border-white/10 p-2 lg:hidden">
-            <ul className="flex flex-col gap-1">
+          <div id="menu-movil" className="max-h-[calc(100dvh-6rem)] overflow-y-auto px-2 pb-4 lg:hidden">
+            <ul className="flex flex-col">
               {[...enlaces, cuenta].map((e) => (
-                <li key={e.href}>
+                <li key={e.href} className="border-t border-linea first:border-t-0">
                   <Link
                     href={e.href}
                     onClick={() => setAbierto(false)}
                     aria-current={ruta === e.href ? "page" : undefined}
-                    className={`${claseEnlace(e.href, "h-12")} w-full`}
+                    className={`flex h-12 items-center text-base ${ruta === e.href ? "font-medium text-tinta" : "text-suave"}`}
                   >
                     {e.texto}
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link
-              href="/descargar"
-              onClick={() => setAbierto(false)}
-              className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full bg-tinta font-medium text-noche-950 transition-colors duration-150 hover:bg-white active:bg-[#cfd9e6]"
-            >
+            <Link href="/descargar" onClick={() => setAbierto(false)} className={clasesBoton("primario", "mt-3 w-full")}>
               Descargar
             </Link>
           </div>

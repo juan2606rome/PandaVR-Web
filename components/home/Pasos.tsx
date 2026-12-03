@@ -1,27 +1,42 @@
-import Mascota from "../Mascota";
 import Revelar from "../Revelar";
+import { IlustracionCelular, IlustracionInstalador, IlustracionVisor } from "./PasosIlustraciones";
 import { pasos } from "@/lib/datos";
+
+const ilustraciones = [IlustracionInstalador, IlustracionCelular, IlustracionVisor];
 
 export default function Pasos() {
   return (
-    <section id="como-funciona" className="seccion-crema scroll-mt-24 bg-crema py-20 text-tinta-crema md:py-28">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="como-funciona" className="scroll-mt-24 py-14 md:py-20">
+      <div className="mx-auto max-w-[1200px] px-6 md:px-8">
         <Revelar>
-          <h2 className="max-w-2xl text-3xl font-semibold md:text-5xl">Cómo funciona, en tres pasos</h2>
+          <h2 className="t-seccion max-w-2xl">Cómo funciona, en tres pasos</h2>
         </Revelar>
-        <ol className="mt-28 grid gap-x-6 gap-y-24 md:mt-32 md:grid-cols-3">
-          {pasos.map((p, i) => (
-            <Revelar key={p.titulo} retraso={i * 0.1} className="relative">
-              {i === 1 && <Mascota pose="sentado" className="absolute -top-[98px] right-6 z-10 w-28" />}
-              <li className="h-full rounded-3xl border border-borde-crema bg-papel p-8">
-                <span className="font-display text-6xl font-semibold tabular-nums text-cian-profundo" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <h3 className="mt-6 text-2xl font-semibold">{p.titulo}</h3>
-                <p className="mt-3 text-tenue-crema">{p.texto}</p>
+        <ol className="mt-10 md:grid md:grid-cols-3 md:gap-8">
+          {pasos.map((p, i) => {
+            const Ilustracion = ilustraciones[i];
+            return (
+              <li key={p.titulo} className="relative pb-16 last:pb-0 md:flex md:flex-col md:pb-0">
+                {i < pasos.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-4 top-4 w-px bg-linea-fuerte md:bottom-auto md:h-px md:w-[calc(100%+2rem)]"
+                  />
+                )}
+                <Revelar retraso={i * 0.06} className="md:flex md:flex-1 md:flex-col">
+                  <div className="relative flex size-8 items-center justify-center rounded-full bg-white text-sm font-semibold text-acento-fuerte shadow-ventana tabular-nums">
+                    {i + 1}
+                  </div>
+                  <div className="ml-12 -mt-[1.85rem] md:ml-0 md:mt-5 md:flex md:flex-1 md:flex-col">
+                    <h3 className="t-tarjeta">{p.titulo}</h3>
+                    <p className="mt-3 text-suave">{p.texto}</p>
+                    <div className="mt-6 md:mt-auto md:pt-6">
+                      <Ilustracion />
+                    </div>
+                  </div>
+                </Revelar>
               </li>
-            </Revelar>
-          ))}
+            );
+          })}
         </ol>
       </div>
     </section>

@@ -24,7 +24,7 @@ Copia `.env.example` a `.env.local`. Sin variables el sitio compila y las cuenta
 |---|---|
 | `app/` | Páginas: inicio, precios, descargar, iniciar sesión, registro, cuenta, términos, privacidad, blog |
 | `app/auth/dispositivo` + `app/api/auth/dispositivo` | Inicio de sesión desde la app de PC o del celular (código de dispositivo) |
-| `components/` | Barra, olas, cintas, mascota, secciones de la portada |
+| `components/` | Barra, logo, secciones de la portada y escenas animadas |
 | `lib/datos.ts` | **Textos editables**: planes, precios, pasos, funciones, FAQ, enlaces de descarga |
 | `lib/auth.ts`, `lib/supabase*.ts`, `lib/pase.ts`, `lib/pagos.ts` | Cuentas (Supabase), pase de licencia firmado y pagos |
 | `supabase/migrations/` | Esquema SQL de cuentas, licencias, dispositivos y pagos |
@@ -32,7 +32,7 @@ Copia `.env.example` a `.env.local`. Sin variables el sitio compila y las cuenta
 ## Estado
 - Portada y páginas listas.
 - Cuentas, pagos y pase de licencia implementados; hace falta configurar los servicios (sección siguiente). Las descargas siguen sin binarios publicados.
-- Logo y mascota son provisionales hasta tener el arte final en SVG.
+- El logo vive en `components/Logo.tsx` (SVG en línea); los archivos de marca están en `public/marca/`.
 - Los textos legales son un borrador y hay que revisarlos antes de vender.
 
 ## Configuración de servicios
