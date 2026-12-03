@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/*
+  Paleta: sale de pandavr/tema.py (app de PC, tema oscuro): azul-petróleo con acento cian.
+  Las secciones claras usan crema; el cian se oscurece cuando va como texto sobre crema (AA).
+*/
+@theme {
+  --color-noche-950: #090e14;
+  --color-noche-900: #0d131b;
+  --color-noche-800: #111924;
+  --color-noche-700: #151e2a;
+  --color-noche-600: #1d2836;
+  --color-linea: #25324a;
+  --color-tinta: #e6edf6;
+  --color-tenue: #8a99ae;
+  --color-cian: #3fb4f0;
+  --color-cian-claro: #67c6f5;
+  --color-turquesa: #2fd4c0;
+  --color-menta: #3fd6a6;
+  --color-ambar: #f0b45a;
+  --color-coral: #f27d78;
+  --color-pelota: #f28a3c;
+
+  --color-crema: #f5efe2;
+  --color-crema-2: #ebe3d0;
+  --color-papel: #fffaf0;
+  --color-borde-crema: #d6cbb2;
+  --color-tinta-crema: #16212e;
+  --color-tenue-crema: #4a586b;
+  --color-cian-profundo: #0a6a9e;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-noche-950);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-noche-900);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection { background: var(--color-cian); color: var(--color-noche-950); }
+
+  /* Foco visible: cian sobre oscuro, cian profundo sobre crema */
+  :focus-visible {
+    outline: 2px solid var(--anillo, var(--color-cian));
+    outline-offset: 3px;
+  }
+  .seccion-crema { --anillo: var(--color-cian-profundo); }
+
+  /* Barras de desplazamiento con la paleta */
+  * { scrollbar-color: var(--color-noche-600) var(--color-noche-950); }
+}
+
+/* Cintas de texto ondulado */
+@keyframes desplazar {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes ondular {
+  0%, 100% { transform: translateY(-0.16em); }
+  50% { transform: translateY(0.16em); }
+}
+.cinta-pista { animation: desplazar var(--vel, 36s) linear infinite; animation-direction: var(--dir, normal); }
+.cinta-letra { display: inline-block; animation: ondular 2.4s ease-in-out infinite; }
+
+/* Olas de separación: la ola avanza lentamente */
+@keyframes avanzar-ola {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ola-svg { animation: avanzar-ola var(--vel, 40s) linear infinite; }
+
+/* Línea de conexión PC a celular */
+@keyframes flujo { to { stroke-dashoffset: -24; } }
+.flujo { animation: flujo 1.4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cinta-pista, .cinta-letra, .ola-svg, .flujo { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
