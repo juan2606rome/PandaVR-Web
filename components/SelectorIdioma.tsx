@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Icono from "./Icono";
 import { useSesion } from "@/lib/auth";
@@ -23,6 +23,8 @@ export default function SelectorIdioma() {
   const { sesion } = useSesion();
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
+  const [pendiente, empezar] = useTransition();
+  const activo = useRef(false);
   const caja = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
 
@@ -42,12 +44,31 @@ export default function SelectorIdioma() {
     };
   }, [abierto]);
 
+  // Quita el desvanecido cuando el refresco termina (o si el selector se desmonta).
+  useEffect(() => {
+    if (pendiente || !activo.current) return;
+    activo.current = false;
+    document.documentElement.classList.remove("cambiando-idioma");
+  }, [pendiente]);
+  useEffect(() => () => document.documentElement.classList.remove("cambiando-idioma"), []);
+
   function elegir(nuevo: Idioma) {
     setAbierto(false);
     if (nuevo === idioma) return;
-    guardarCookie(nuevo);
-    if (sesion) clienteNavegador()?.auth.updateUser({ data: { idioma: nuevo } }).catch(() => {});
-    router.refresh();
+    const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.add("cambiando-idioma");
+    // Espera al desvanecido para que no se vea el contenido viejo cambiando.
+    setTimeout(
+      () => {
+        empezar(() => {
+          guardarCookie(nuevo);
+          if (sesion) clienteNavegador()?.auth.updateUser({ data: { idioma: nuevo } }).catch(() => {});
+          router.refresh();
+        });
+        activo.current = true;
+      },
+      reducido ? 0 : 150,
+    );
   }
 
   return (

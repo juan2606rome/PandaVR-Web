@@ -195,3 +195,15 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* Cambio de idioma: el contenido se desvanece mientras llega el nuevo (ver SelectorIdioma). */
+@media (prefers-reduced-motion: no-preference) {
+  #contenido,
+  footer {
+    transition: opacity 150ms ease;
+  }
+  html.cambiando-idioma #contenido,
+  html.cambiando-idioma footer {
+    opacity: 0;
+  }
+}
