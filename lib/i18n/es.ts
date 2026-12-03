@@ -198,7 +198,7 @@ export const es = {
   privacidadHome: {
     titulo: "Tus datos, tu decisión",
     texto:
-      "La telemetría ayuda a mejorar PandaVR, viene activada y la apagas cuando quieras desde tu cuenta. Nunca enviamos tu video ni lo que ve tu cámara.",
+      "La telemetría ayuda a mejorar PandaVR, viene activada y la apagas cuando quieras en los ajustes de cada app. Nunca enviamos tu video ni lo que ve tu cámara.",
     enlace: "Qué datos se recogen",
   },
   requisitos: {
@@ -263,7 +263,7 @@ export const es = {
       },
       {
         p: "¿Qué datos recogen?",
-        r: "Datos técnicos de uso para mejorar la app, como versión, tipo de dispositivo y errores. Puedes desactivarlos desde tu cuenta. El detalle está en la política de privacidad.",
+        r: "Datos técnicos de uso para mejorar la app, como versión, tipo de dispositivo y errores. Puedes desactivarlos en los ajustes de cada app. El detalle está en la política de privacidad.",
       },
     ],
   },
@@ -330,12 +330,8 @@ export const es = {
     revocar: "Revocar",
     telemetria: "Telemetría",
     telemetriaTexto:
-      "Enviar datos técnicos anónimos de uso (versión, tipo de dispositivo, errores) para mejorar PandaVR. Nunca incluye tu video ni tu cámara.",
+      "Enviamos datos técnicos de uso (versión, dispositivo, errores) para mejorar PandaVR; nunca tu video ni tu cámara. La telemetría se activa o desactiva en los ajustes de cada app: en el PC, en Ajustes; en el celular, en la pantalla de cuenta.",
     queSeRecoge: "Qué se recoge",
-    activada: "Activada",
-    desactivada: "Desactivada",
-    telemetriaOn: "La telemetría está activada.",
-    telemetriaOff: "La telemetría está desactivada.",
     borrar: "¿Quieres borrar tu cuenta y tus datos? Mira cómo en la",
     politica: "política de privacidad",
   },
@@ -383,12 +379,12 @@ export const es = {
       telemetriaH: "Telemetría",
       telemetriaA: "La telemetría está",
       telemetriaB: "activada por defecto",
-      telemetriaC: "y sirve para corregir errores y mejorar el rendimiento. Puedes desactivarla en cualquier momento desde",
+      telemetriaC: "y sirve para corregir errores y mejorar el rendimiento. Puedes desactivarla en cualquier momento en los ajustes de las apps.",
       queSeRecoge: "Lo que se recoge:",
       recoge: [
         "Versión de la app y del sistema operativo.",
-        "Modelo del celular y características generales del equipo (por ejemplo, si tiene giroscopio).",
-        "Métricas técnicas de la sesión: duración, estado de la conexión y valores de latencia y fotogramas.",
+        "Modelo del celular o tarjeta gráfica (GPU) del PC.",
+        "Métricas de rendimiento: estado de la conexión, latencia y fotogramas.",
         "Informes de errores y fallos de la app.",
       ],
       queNoSeRecoge: "Lo que no se recoge:",
@@ -399,6 +395,8 @@ export const es = {
       ],
       desactivar:
         "Si desactivas la telemetría, las apps dejan de enviar estos datos. Los datos ya enviados se eliminan al pedir el borrado (ver más abajo).",
+      vinculo:
+        "Cada instalación tiene un identificador aleatorio. Solo en el PC, y únicamente si has iniciado sesión, estos datos se asocian a tu cuenta; en el celular no. No guardamos tu dirección IP con estos datos.",
       pagosH: "Pagos",
       pagos:
         "Los pagos los procesa un proveedor externo. No vemos ni guardamos los datos de tu tarjeta; solo recibimos la confirmación de la compra para activar tu licencia.",

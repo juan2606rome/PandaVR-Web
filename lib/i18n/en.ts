@@ -195,7 +195,7 @@ export const en: Diccionario = {
   privacidadHome: {
     titulo: "Your data, your choice",
     texto:
-      "Telemetry helps improve PandaVR. It is on by default and you can turn it off any time from your account. We never send your video or what your camera sees.",
+      "Telemetry helps improve PandaVR. It is on by default and you can turn it off any time in each app's settings. We never send your video or what your camera sees.",
     enlace: "What data is collected",
   },
   requisitos: {
@@ -260,7 +260,7 @@ export const en: Diccionario = {
       },
       {
         p: "What data do you collect?",
-        r: "Technical usage data to improve the app, such as version, device type and errors. You can turn it off from your account. The details are in the privacy policy.",
+        r: "Technical usage data to improve the app, such as version, device type and errors. You can turn it off in each app's settings. The details are in the privacy policy.",
       },
     ],
   },
@@ -327,12 +327,8 @@ export const en: Diccionario = {
     revocar: "Revoke",
     telemetria: "Telemetry",
     telemetriaTexto:
-      "Send anonymous technical usage data (version, device type, errors) to help improve PandaVR. It never includes your video or your camera.",
+      "We send technical usage data (version, device, errors) to help improve PandaVR, never your video or camera. Telemetry is turned on or off in each app's settings: on the PC, under Settings; on the phone, on the account screen.",
     queSeRecoge: "What is collected",
-    activada: "On",
-    desactivada: "Off",
-    telemetriaOn: "Telemetry is on.",
-    telemetriaOff: "Telemetry is off.",
     borrar: "Want to delete your account and data? See how in the",
     politica: "privacy policy",
   },
@@ -380,12 +376,12 @@ export const en: Diccionario = {
       telemetriaH: "Telemetry",
       telemetriaA: "Telemetry is",
       telemetriaB: "on by default",
-      telemetriaC: "and is used to fix errors and improve performance. You can turn it off at any time from",
+      telemetriaC: "and is used to fix errors and improve performance. You can turn it off at any time in the apps' settings.",
       queSeRecoge: "What is collected:",
       recoge: [
         "App and operating system version.",
-        "Phone model and general device features (for example, whether it has a gyroscope).",
-        "Technical session metrics: duration, connection status, and latency and frame values.",
+        "Phone model or the PC's graphics card (GPU).",
+        "Performance metrics: connection status, latency and frame values.",
         "Error and crash reports from the app.",
       ],
       queNoSeRecoge: "What is not collected:",
@@ -396,6 +392,8 @@ export const en: Diccionario = {
       ],
       desactivar:
         "If you turn telemetry off, the apps stop sending this data. Data already sent is deleted when you request deletion (see below).",
+      vinculo:
+        "Each installation has a random identifier. Only on the PC, and only if you are signed in, this data is linked to your account; on the phone it is not. We do not store your IP address with this data.",
       pagosH: "Payments",
       pagos:
         "Payments are processed by an external provider. We do not see or store your card details; we only receive the purchase confirmation to activate your license.",

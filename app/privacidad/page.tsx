@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Legal from "@/components/Legal";
 import { sitio } from "@/lib/datos";
 import { obtenerIdioma } from "@/lib/i18n";
@@ -20,8 +19,7 @@ export default async function Privacidad() {
 
       <h2 id="telemetria">{p.telemetriaH}</h2>
       <p>
-        {p.telemetriaA} <strong>{p.telemetriaB}</strong> {p.telemetriaC}{" "}
-        <Link href="/cuenta">{t.comun.miCuenta}</Link>.
+        {p.telemetriaA} <strong>{p.telemetriaB}</strong> {p.telemetriaC}
       </p>
       <p>{p.queSeRecoge}</p>
       <ul>
@@ -36,6 +34,7 @@ export default async function Privacidad() {
         ))}
       </ul>
       <p>{p.desactivar}</p>
+      <p>{p.vinculo}</p>
 
       <h2>{p.pagosH}</h2>
       <p>{p.pagos}</p>

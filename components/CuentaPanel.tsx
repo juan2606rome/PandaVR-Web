@@ -8,7 +8,6 @@ import Boton from "./Boton";
 import BotonComprar from "./BotonComprar";
 import { cerrarSesion, usePlan, type Sesion } from "@/lib/auth";
 import { clienteNavegador } from "@/lib/supabase";
-import { useTelemetria } from "@/lib/telemetria";
 import { useIdioma } from "@/lib/i18n/cliente";
 
 const tarjeta = "panel p-8";
@@ -16,39 +15,14 @@ const tarjeta = "panel p-8";
 function Telemetria() {
   const { t } = useIdioma();
   const c = t.cuenta;
-  const { cargando, activa, cambiar } = useTelemetria();
   return (
     <div className={tarjeta}>
-      <div className="flex items-start justify-between gap-6">
-        <div>
-          <h2 id="tit-telemetria" className="t-tarjeta">
-            {c.telemetria}
-          </h2>
-          <p id="desc-telemetria" className="mt-3 max-w-xl text-suave">
-            {c.telemetriaTexto}{" "}
-            <Link href="/privacidad#telemetria" className="enlace">
-              {c.queSeRecoge}
-            </Link>
-          </p>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={activa}
-          aria-labelledby="tit-telemetria"
-          aria-describedby="desc-telemetria"
-          disabled={cargando}
-          onClick={() => cambiar(!activa)}
-          className={`relative h-8 w-14 shrink-0 cursor-pointer rounded-full transition-colors duration-200 disabled:cursor-not-allowed ${activa ? "bg-acento-fuerte" : "bg-[#8a93a6]"}`}
-        >
-          <span
-            className={`absolute left-1 top-1 size-6 rounded-full bg-white shadow-ventana transition-transform duration-200 ${activa ? "translate-x-6" : ""}`}
-          />
-          <span className="sr-only">{activa ? c.activada : c.desactivada}</span>
-        </button>
-      </div>
-      <p role="status" className="mt-4 text-sm text-suave">
-        {cargando ? "" : activa ? c.telemetriaOn : c.telemetriaOff}
+      <h2 className="t-tarjeta">{c.telemetria}</h2>
+      <p className="mt-3 max-w-xl text-suave">
+        {c.telemetriaTexto}{" "}
+        <Link href="/privacidad#telemetria" className="enlace">
+          {c.queSeRecoge}
+        </Link>
       </p>
     </div>
   );

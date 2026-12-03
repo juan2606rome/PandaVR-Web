@@ -196,14 +196,27 @@
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
-/* Cambio de idioma: el contenido se desvanece mientras llega el nuevo (ver SelectorIdioma). */
+/* Cambio de idioma (ver SelectorIdioma): el contenido viejo sale a la izquierda y el nuevo entra desde la derecha. */
 @media (prefers-reduced-motion: no-preference) {
-  #contenido,
-  footer {
-    transition: opacity 150ms ease;
+  html.idioma-sale,
+  html.idioma-entra {
+    overflow-x: clip;
   }
-  html.cambiando-idioma #contenido,
-  html.cambiando-idioma footer {
+  html.idioma-sale #contenido,
+  html.idioma-sale footer {
     opacity: 0;
+    transform: translateX(-32px);
+    transition: opacity 150ms ease-in, transform 150ms ease-in;
+  }
+  html.idioma-entra #contenido,
+  html.idioma-entra footer {
+    animation: idioma-entra 300ms ease-out;
+  }
+}
+
+@keyframes idioma-entra {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
   }
 }

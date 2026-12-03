@@ -24,7 +24,9 @@ export default function SelectorIdioma() {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
   const [pendiente, empezar] = useTransition();
+  const [cargando, setCargando] = useState(false);
   const activo = useRef(false);
+  const fin = useRef<ReturnType<typeof setTimeout>>(undefined);
   const caja = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
 
@@ -44,20 +46,32 @@ export default function SelectorIdioma() {
     };
   }, [abierto]);
 
-  // Quita el desvanecido cuando el refresco termina (o si el selector se desmonta).
+  // Al terminar el refresco el contenido nuevo entra desde la derecha; luego se oculta el spinner.
   useEffect(() => {
     if (pendiente || !activo.current) return;
     activo.current = false;
-    document.documentElement.classList.remove("cambiando-idioma");
+    const html = document.documentElement.classList;
+    html.replace("idioma-sale", "idioma-entra");
+    fin.current = setTimeout(() => {
+      html.remove("idioma-entra");
+      setCargando(false);
+    }, 300);
   }, [pendiente]);
-  useEffect(() => () => document.documentElement.classList.remove("cambiando-idioma"), []);
+  useEffect(
+    () => () => {
+      clearTimeout(fin.current);
+      document.documentElement.classList.remove("idioma-sale", "idioma-entra");
+    },
+    [],
+  );
 
   function elegir(nuevo: Idioma) {
     setAbierto(false);
     if (nuevo === idioma) return;
     const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.documentElement.classList.add("cambiando-idioma");
-    // Espera al desvanecido para que no se vea el contenido viejo cambiando.
+    setCargando(true);
+    document.documentElement.classList.add("idioma-sale");
+    // Espera a que el contenido viejo salga para que no se vea cambiar de idioma.
     setTimeout(
       () => {
         empezar(() => {
@@ -84,6 +98,17 @@ export default function SelectorIdioma() {
       >
         <Icono nombre="idioma" tamaño={20} />
       </button>
+      {cargando && (
+        <>
+          <span
+            aria-hidden="true"
+            className="absolute right-full top-1/2 size-3.5 -translate-y-1/2 animate-spin rounded-full border-[1.5px] border-acento-fuerte/25 border-t-acento-fuerte motion-reduce:animate-none"
+          />
+          <span role="status" className="sr-only">
+            {t.comun.cargando}
+          </span>
+        </>
+      )}
       {abierto && (
         <ul className="panel panel-fuerte absolute right-0 top-12 z-10 w-36 p-1.5">
           {opciones.map((o) => (
