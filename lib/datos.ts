@@ -94,7 +94,14 @@ export const funciones = {
   },
   pelotas: {
     titulo: "Pelotas de ping-pong",
-    texto: "Dos pelotas en tus manos funcionan como mandos. Una cámara las sigue en el espacio.",
+    texto:
+      "Dos pelotas en tus manos funcionan como mandos. La webcam de tu PC las sigue y tu celular aporta el giro.",
+    puntos: [
+      "Cada mando tiene su color: la pelota roja es la mano derecha y la verde, la izquierda.",
+      "La webcam del PC ve las pelotas y da su posición: izquierda o derecha, arriba o abajo y a qué distancia.",
+      "El celular da el giro. Posición de la cámara, giro del celular: juntos forman el mando.",
+    ],
+    ayuda: "Arrastra las pelotas por el encuadre y cambia su distancia para ver qué lee la cámara.",
   },
   privacidad: {
     titulo: "Tus datos, tu decisión",
@@ -102,6 +109,9 @@ export const funciones = {
       "La telemetría ayuda a mejorar PandaVR, viene activada y la apagas cuando quieras desde tu cuenta. Nunca enviamos tu video ni lo que ve tu cámara.",
   },
 };
+
+/** Vídeos opcionales de la página de inicio. Pon la ruta (p. ej. "/videos/6dof.mp4" en /public) para mostrarlos. */
+export const videos: { seisDof?: string } = {};
 
 export const requisitos = {
   pc: [

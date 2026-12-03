@@ -74,18 +74,6 @@
   * { scrollbar-color: var(--color-noche-600) var(--color-noche-950); }
 }
 
-/* Cintas de texto ondulado */
-@keyframes desplazar {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes ondular {
-  0%, 100% { transform: translateY(-0.16em); }
-  50% { transform: translateY(0.16em); }
-}
-.cinta-pista { animation: desplazar var(--vel, 36s) linear infinite; animation-direction: var(--dir, normal); }
-.cinta-letra { display: inline-block; animation: ondular 2.4s ease-in-out infinite; }
-
 /* Olas de separación: la ola avanza lentamente */
 @keyframes avanzar-ola {
   from { transform: translateX(0); }
@@ -93,12 +81,26 @@
 }
 .ola-svg { animation: avanzar-ola var(--vel, 40s) linear infinite; }
 
-/* Línea de conexión PC a celular */
-@keyframes flujo { to { stroke-dashoffset: -24; } }
-.flujo { animation: flujo 1.4s linear infinite; }
+/* Escena del hero: ondas que se expanden y pelotas que orbitan la mascota (órbita en el plano x-z) */
+@keyframes onda-expandir {
+  from { transform: scale(0.55); opacity: 0.55; }
+  to { transform: scale(1.1); opacity: 0; }
+}
+@keyframes orbita-x {
+  from { transform: translateX(calc(var(--r) * -1)); }
+  to { transform: translateX(var(--r)); }
+}
+@keyframes orbita-z {
+  from { transform: translateZ(-140px); }
+  to { transform: translateZ(140px); }
+}
+.onda { transform-origin: 50% 50%; animation: onda-expandir 4.5s ease-out infinite; }
+.orbita-x, .orbita-z { transform-style: preserve-3d; animation-duration: 2.6s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+.orbita-x { animation-name: orbita-x; }
+.orbita-z { animation-name: orbita-z; animation-delay: -1.3s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cinta-pista, .cinta-letra, .ola-svg, .flujo { animation: none !important; }
+  .ola-svg, .onda, .orbita-x, .orbita-z { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

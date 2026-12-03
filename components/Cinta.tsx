@@ -1,70 +1,100 @@
-type Color = "cian" | "crema" | "coral" | "ambar" | "menta";
+"use client";
 
-const colores: Record<Color, string> = {
-  cian: "bg-cian text-noche-950",
-  crema: "bg-crema text-tinta-crema",
-  coral: "bg-coral text-noche-950",
-  ambar: "bg-ambar text-noche-950",
-  menta: "bg-menta text-noche-950",
+import { useEffect, useId, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
+
+type Color = "cian" | "ambar" | "coral" | "menta";
+
+const colores: Record<Color, { banda: string; texto: string }> = {
+  cian: { banda: "stroke-cian", texto: "fill-noche-950" },
+  ambar: { banda: "stroke-ambar", texto: "fill-noche-950" },
+  coral: { banda: "stroke-coral", texto: "fill-noche-950" },
+  menta: { banda: "stroke-menta", texto: "fill-noche-950" },
 };
 
-function Fila({ texto }: { texto: string }) {
-  let n = 0;
+export type Banda = {
+  texto: string;
+  color: Color;
+  /** Píxeles por segundo (en unidades del dibujo). */
+  velocidad?: number;
+  reversa?: boolean;
+};
+
+// Geometría: la curva es una onda de periodo 720 que se extiende más allá del encuadre.
+// Dos bandas usan fases opuestas y se cruzan cada 360 unidades; el centro (x = 720) es un cruce.
+const ANCHO = 1440;
+const ALTO = 160;
+const X0 = -1080;
+const MEDIO = 360;
+const AMPLITUD = 24;
+const GROSOR = 52;
+const LARGO_APROX = 4400;
+
+function curva(signo: 1 | -1) {
+  let d = `M${X0} ${ALTO / 2} Q${X0 + MEDIO / 2} ${ALTO / 2 - signo * 2 * AMPLITUD} ${X0 + MEDIO} ${ALTO / 2}`;
+  for (let i = 2; i <= 10; i++) d += ` T${X0 + MEDIO * i} ${ALTO / 2}`;
+  return d;
+}
+
+function TextoBanda({ banda, signo }: { banda: Banda; signo: 1 | -1 }) {
+  const id = useId().replace(/:/g, "");
+  const medida = useRef<SVGTextElement>(null);
+  const reducido = useReducedMotion();
+  const [unidad, setUnidad] = useState(0);
+  const { texto, color, velocidad = 60, reversa = false } = banda;
+  const patron = `${texto}  •  `;
+
+  // Mide un ciclo de texto para que el desplazamiento sea exactamente un ciclo (bucle sin salto).
+  useEffect(() => {
+    const medir = () => medida.current && setUnidad(medida.current.getComputedTextLength());
+    medir();
+    document.fonts?.ready.then(medir);
+  }, [patron]);
+
+  const repeticiones = unidad > 0 ? Math.ceil(LARGO_APROX / unidad) + 2 : 16;
+  const mover = !reducido && unidad > 0;
+
   return (
-    <div className="flex shrink-0 items-center">
-      {Array.from({ length: 4 }, (_, k) => (
-        <span key={k} className="flex items-center whitespace-nowrap px-6">
-          {Array.from(texto).map((c, i) => {
-            const idx = n++;
-            return (
-              <span
-                key={i}
-                className="cinta-letra"
-                style={{ animationDelay: `${idx * -0.14}s` }}
-              >
-                {c === " " ? " " : c}
-              </span>
-            );
-          })}
-          <span className="mx-6 inline-block size-3 rounded-full bg-current opacity-70" />
-        </span>
-      ))}
-    </div>
+    <>
+      <path id={id} d={curva(signo)} fill="none" className={colores[color].banda} strokeWidth={GROSOR} strokeLinecap="butt" />
+      <text ref={medida} visibility="hidden" className="font-display" fontSize="30" fontWeight="600">
+        {patron}
+      </text>
+      <text className={`font-display ${colores[color].texto}`} fontSize="30" fontWeight="600" dy="0.35em">
+        <textPath href={`#${id}`} startOffset={reversa ? -unidad : 0}>
+          {mover && (
+            <animate
+              attributeName="startOffset"
+              from={reversa ? -unidad : 0}
+              to={reversa ? 0 : -unidad}
+              dur={`${unidad / velocidad}s`}
+              repeatCount="indefinite"
+            />
+          )}
+          {patron.repeat(repeticiones)}
+        </textPath>
+      </text>
+    </>
   );
 }
 
 /**
- * Cinta de texto ondulado que se desplaza. Decorativa (aria-hidden).
- * La onda viaja por las letras y toda la cinta avanza; se detiene con prefers-reduced-motion.
+ * Cintas decorativas (aria-hidden). Cada BANDA es una curva ondulada SVG y su texto
+ * sigue esa misma trayectoria con <textPath>; el texto avanza animando startOffset
+ * (sin ondular letra por letra). Con dos bandas, las curvas están en contrafase y se cruzan.
+ * Con prefers-reduced-motion el texto queda quieto.
  */
-export default function Cinta({
-  texto,
-  color = "cian",
-  inclinacion = 0,
-  velocidad = 36,
-  reversa = false,
-  className = "",
-}: {
-  texto: string;
-  color?: Color;
-  inclinacion?: number;
-  velocidad?: number;
-  reversa?: boolean;
-  className?: string;
-}) {
+export default function Cintas({ bandas, className = "" }: { bandas: Banda[]; className?: string }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`${colores[color]} overflow-hidden py-3 font-display text-2xl font-semibold leading-none shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)] md:text-3xl ${className}`}
-      style={{ transform: `rotate(${inclinacion}deg)` }}
-    >
-      <div
-        className="cinta-pista flex w-max"
-        style={{ ["--vel" as string]: `${velocidad}s`, ["--dir" as string]: reversa ? "reverse" : "normal" }}
+    <div aria-hidden="true" className={`pointer-events-none relative h-[7.5rem] md:h-40 ${className}`}>
+      <svg
+        viewBox={`0 0 ${ANCHO} ${ALTO}`}
+        className="absolute left-1/2 top-0 h-full w-auto min-w-[1100px] -translate-x-1/2 overflow-visible"
       >
-        <Fila texto={texto} />
-        <Fila texto={texto} />
-      </div>
+        {bandas.map((b, i) => (
+          <TextoBanda key={b.texto} banda={b} signo={i % 2 === 0 ? 1 : -1} />
+        ))}
+      </svg>
     </div>
   );
 }

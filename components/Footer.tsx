@@ -35,7 +35,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-tenue">{sitio.lema}. Tu PC corre SteamVR, tu celular pone la pantalla.</p>
+          <p className="mt-4 max-w-xs text-tenue">{sitio.lema}.</p>
         </div>
         {columnas.map((c) => (
           <nav key={c.titulo} aria-label={c.titulo}>
@@ -53,9 +53,13 @@ export default function Footer() {
         ))}
       </div>
       <div className="border-t border-linea">
-        <p className="mx-auto max-w-6xl px-6 py-6 text-sm text-tenue">
-          © 2026 PandaVR. SteamVR es marca de Valve; PandaVR no está afiliado a Valve.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-6 text-sm text-tenue">
+          <p>© 2026 PandaVR</p>
+          <p className="flex gap-6">
+            <Link href="/terminos" className="transition-colors duration-150 hover:text-tinta">Términos</Link>
+            <Link href="/privacidad" className="transition-colors duration-150 hover:text-tinta">Privacidad</Link>
+          </p>
+        </div>
       </div>
     </footer>
   );

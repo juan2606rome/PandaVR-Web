@@ -1,4 +1,4 @@
-import Cinta from "@/components/Cinta";
+import Cintas from "@/components/Cinta";
 import Ola from "@/components/Ola";
 import Hero from "@/components/home/Hero";
 import Pasos from "@/components/home/Pasos";
@@ -15,10 +15,13 @@ export default function Inicio() {
       {/* Dos cintas cruzadas sobre la ola entre el hero y la sección crema */}
       <div className="relative overflow-x-clip">
         <Ola fondo="bg-noche-900" relleno="fill-crema" />
-        <div className="pointer-events-none absolute inset-x-0 -top-12 h-24 md:-top-16">
-          <Cinta texto="Tu celular es tu visor VR" color="cian" inclinacion={-2} velocidad={40} className="absolute inset-x-[-5%] top-2" />
-          <Cinta texto="6DoF · SteamVR · ALVR · ping-pong" color="ambar" inclinacion={2} velocidad={46} reversa className="absolute inset-x-[-5%] top-6 md:top-8" />
-        </div>
+        <Cintas
+          className="absolute inset-x-0 top-1/2 -translate-y-1/2"
+          bandas={[
+            { texto: "Tu celular es tu visor VR", color: "cian", velocidad: 56 },
+            { texto: "6DoF · SteamVR · ALVR · ping-pong", color: "ambar", velocidad: 64, reversa: true },
+          ]}
+        />
       </div>
       <Pasos />
       <Ola fondo="bg-crema" relleno="fill-noche-900" />
@@ -33,7 +36,10 @@ export default function Inicio() {
       <Faq />
       <div className="relative overflow-x-clip">
         <Ola fondo="bg-crema" relleno="fill-noche-900" />
-        <Cinta texto="Ponte el visor que ya tienes" color="coral" inclinacion={-1.5} velocidad={44} className="pointer-events-none absolute inset-x-[-5%] -top-6 md:-top-8" />
+        <Cintas
+          className="absolute inset-x-0 top-1/2 -translate-y-1/2"
+          bandas={[{ texto: "Ponte el visor que ya tienes", color: "coral", velocidad: 60 }]}
+        />
       </div>
       <Cta />
     </>
