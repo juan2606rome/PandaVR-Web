@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { iniciarConCorreo, iniciarConGoogle, registrar } from "@/lib/auth";
+import { iniciarConCorreo, iniciarConGoogle, registrar, reenviarCodigo, verificarCodigo } from "@/lib/auth";
 import Boton from "./Boton";
 import { useIdioma } from "@/lib/i18n/cliente";
 
@@ -21,6 +21,59 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
   const [aviso, setAviso] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const esRegistro = modo === "registro";
+  // Correo pendiente de verificar (null = formulario normal) y segundos para poder reenviar.
+  const [verificando, setVerificando] = useState<string | null>(null);
+  const [codigo, setCodigo] = useState("");
+  const [espera, setEspera] = useState(0);
+
+  useEffect(() => {
+    if (espera <= 0) return;
+    const id = setTimeout(() => setEspera((s) => s - 1), 1000);
+    return () => clearTimeout(id);
+  }, [espera]);
+
+  const esLimite = (e: unknown) => {
+    const x = e as { code?: string; status?: number };
+    return x?.code === "over_email_send_rate_limit" || x?.status === 429;
+  };
+
+  async function verificar(e: React.FormEvent) {
+    e.preventDefault();
+    if (!verificando || codigo.length !== 8) return;
+    setError("");
+    setOcupado(true);
+    try {
+      await verificarCodigo(verificando, codigo);
+      router.push(siguiente);
+      router.refresh();
+    } catch (err) {
+      setError(esLimite(err) ? a.limiteEnvios : err instanceof Error && err.message.startsWith("Cuentas no disponibles") ? t.comun.cuentasNoDisponibles : a.codigoError);
+      setOcupado(false);
+    }
+  }
+
+  async function reenviar() {
+    if (!verificando) return;
+    setError("");
+    setAviso("");
+    setOcupado(true);
+    try {
+      await reenviarCodigo(verificando, siguiente);
+      setAviso(a.reenviado);
+      setEspera(60);
+    } catch (err) {
+      setError(esLimite(err) ? a.limiteEnvios : mensaje(err));
+    }
+    setOcupado(false);
+  }
+
+  function volver() {
+    setVerificando(null);
+    setCodigo("");
+    setError("");
+    setAviso("");
+    setEspera(0);
+  }
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -35,14 +88,20 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
     setOcupado(true);
     try {
       if (esRegistro && !(await registrar(correo, clave, siguiente))) {
-        setAviso(a.confirmar);
+        setVerificando(correo);
+        setEspera(60);
         setOcupado(false);
         return;
       }
       if (!esRegistro) await iniciarConCorreo(correo, clave);
       router.push(siguiente);
     } catch (e) {
-      setError(mensaje(e));
+      if (!esRegistro && (e as { code?: string })?.code === "email_not_confirmed") {
+        // El correo se reenvía de forma automática; si falla, el usuario puede pedirlo desde la pantalla de verificación.
+        await reenviarCodigo(correo, siguiente).catch(() => {});
+        setVerificando(correo);
+        setEspera(60);
+      } else setError(mensaje(e));
       setOcupado(false);
     }
   }
@@ -54,6 +113,45 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
     } catch (e) {
       setError(mensaje(e));
     }
+  }
+
+  if (verificando) {
+    return (
+      <form onSubmit={verificar} className="panel max-w-md p-8">
+        <p>{a.verificarTexto.replace("{correo}", verificando)}</p>
+        <label htmlFor={`${id}-codigo`} className="mt-5 block text-sm text-suave">
+          {a.codigo}
+        </label>
+        <input
+          id={`${id}-codigo`}
+          value={codigo}
+          onChange={(e) => setCodigo(e.target.value.replace(/\D/g, "").slice(0, 8))}
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={8}
+          pattern="[0-9]{8}"
+          required
+          className={`${campo} tracking-widest tabular-nums`}
+        />
+        <p role="alert" className="mt-4 min-h-6 text-sm text-error">
+          {error}
+        </p>
+        {aviso && (
+          <p role="status" className="text-sm">
+            {aviso}
+          </p>
+        )}
+        <Boton type="submit" variante="primario" className="mt-2 w-full" disabled={ocupado || codigo.length !== 8}>
+          {a.verificar}
+        </Boton>
+        <Boton type="button" variante="secundario" className="mt-3 w-full" disabled={ocupado || espera > 0} onClick={reenviar}>
+          {espera > 0 ? a.reenviarEn.replace("{s}", String(espera)) : a.reenviar}
+        </Boton>
+        <button type="button" onClick={volver} className="enlace mt-4 inline-block">
+          {a.cambiarCorreo}
+        </button>
+      </form>
+    );
   }
 
   return (

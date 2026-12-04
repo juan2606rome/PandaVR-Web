@@ -43,6 +43,21 @@ export async function registrar(email: string, password: string, siguiente = "/c
   return Boolean(data.session);
 }
 
+/** Confirma el correo con el código de 8 dígitos; deja la sesión iniciada. */
+export async function verificarCodigo(email: string, token: string): Promise<void> {
+  const { error } = await cliente().auth.verifyOtp({ email, token, type: "email" });
+  if (error) throw error;
+}
+
+export async function reenviarCodigo(email: string, siguiente = "/cuenta"): Promise<void> {
+  const { error } = await cliente().auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(destino(siguiente))}` },
+  });
+  if (error) throw error;
+}
+
 /** Envía el correo de recuperación. El enlace vuelve por /auth/callback y lleva a /restablecer. */
 export async function recuperar(email: string) {
   const { error } = await cliente().auth.resetPasswordForEmail(email, {

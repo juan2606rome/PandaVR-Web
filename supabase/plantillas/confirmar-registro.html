@@ -1,0 +1,17 @@
+<!-- Supabase → Authentication → Emails → Confirm signup. Asunto: "Confirma tu cuenta de PandaVR / Confirm your PandaVR account" -->
+<div style="font-family:Segoe UI,Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1E2638">
+  <p style="text-align:center;margin:0 0 16px">
+    <img src="https://raw.githubusercontent.com/juan2606rome/PandaVR/main/assets/panda.png" alt="PandaVR" width="72" height="72">
+  </p>
+  <h2 style="text-align:center;margin:0 0 16px">Confirma tu cuenta de PandaVR</h2>
+  <p>Pulsa el botón para activar tu cuenta e iniciar sesión:</p>
+  <p style="text-align:center;margin:24px 0">
+    <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/cuenta"
+       style="background:#1E2638;color:#F7F8FB;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600">Confirmar mi cuenta</a>
+  </p>
+  <p>Si el botón no funciona, escribe este código en la página de PandaVR:</p>
+  <p style="text-align:center;font-size:30px;font-weight:700;letter-spacing:6px;margin:16px 0">{{ .Token }}</p>
+  <p style="color:#5B6478;font-size:13px">El enlace y el código vencen en 10 minutos. Si no creaste una cuenta en PandaVR, ignora este correo.</p>
+  <hr style="border:none;border-top:1px solid #E3E6EE;margin:24px 0">
+  <p style="color:#5B6478;font-size:13px">Confirm your PandaVR account with the button above, or enter the code on the PandaVR page. Both expire in 10 minutes. If you did not sign up, ignore this email.</p>
+</div>

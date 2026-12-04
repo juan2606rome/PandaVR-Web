@@ -6,6 +6,7 @@ const trazos = {
   mas: "M12 5v14M5 12h14",
   menu: "M4 8h16M4 16h16",
   cerrar: "M6 6l12 12M18 6L6 18",
+  escudo: "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",
   idioma: "M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20M2 12h20M12 2a14.5 14.5 0 0 0 0 20a14.5 14.5 0 0 0 0-20",
 } as const;
 

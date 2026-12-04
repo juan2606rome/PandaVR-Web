@@ -13,7 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
 const ORIGENES = ["pc", "celular"] as const;
 const TIPOS = ["inicio", "error", "rendimiento"] as const;
 const POR_PAGINA = 25;
-const haceUnaSemana = () => new Date(Date.now() - 7 * 864e5).toISOString();
+const DIAS = [1, 7, 30, 90, 0] as const; // 0 = todo el historial
+const haceDias = (d: number) => new Date(Date.now() - d * 864e5).toISOString();
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ANONIMO = ["anonimo", "anónimo", "anonymous"];
 const th = "py-2 pr-4 font-medium text-tenue";
 const td = "py-2 pr-4 align-top";
 
@@ -33,22 +36,42 @@ export default async function Telemetria({ searchParams }: PageProps<"/admin/tel
   const origen = ORIGENES.find((o) => o === sp.origen);
   const tipo = TIPOS.find((x) => x === sp.tipo);
   const pagina = Math.max(1, Math.floor(Number(sp.pagina)) || 1);
-  const desde = haceUnaSemana();
+  const dias = sp.dias === "todo" ? 0 : (DIAS.find((d) => String(d) === sp.dias) ?? 7);
+  const desde = dias ? haceDias(dias) : null;
+  // Se quitan los comodines de LIKE y las comas/paréntesis de la sintaxis del filtro.
+  const q = String(sp.q ?? "").trim().replace(/[%_,()\\]/g, "").slice(0, 100);
+  const rango = dias === 0 ? a.todoHistorial : dias === 1 ? a.ultimoDia : a.ultimosN.replace("{n}", String(dias));
+
+  // shortcut: solo se leen los primeros 1000 usuarios (igual que la página de usuarios).
+  const { data: lu } = await admin.auth.admin.listUsers({ perPage: 1000 });
+  const correos = new Map((lu?.users ?? []).map((u) => [u.id, u.email ?? ""]));
 
   let lista = admin
     .from("telemetria")
-    .select("id,creado,origen,tipo,version,so,dispositivo,datos", { count: "exact" })
+    .select("id,creado,user_id,origen,tipo,version,so,dispositivo,datos", { count: "exact" })
     .order("creado", { ascending: false })
     .range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1);
   if (origen) lista = lista.eq("origen", origen);
   if (tipo) lista = lista.eq("tipo", tipo);
+  if (desde) lista = lista.gte("creado", desde);
+  if (q) {
+    const ql = q.toLowerCase();
+    const ids = [...correos].filter(([, c]) => c.toLowerCase().includes(ql)).map(([id]) => id);
+    const cond = [`version.ilike.%${q}%`, `dispositivo.ilike.%${q}%`, `so.ilike.%${q}%`];
+    if (UUID.test(q)) cond.push(`instalacion.eq.${q}`);
+    if (ids.length) cond.push(`user_id.in.(${ids.join(",")})`);
+    if (ANONIMO.includes(ql)) cond.push("user_id.is.null");
+    lista = lista.or(cond.join(","));
+  }
 
   // shortcut: los conteos leen hasta 10.000 filas de la semana; con más volumen, pasar a una vista SQL.
-  const [semana, errores, eventos] = await Promise.all([
-    admin.from("telemetria").select("origen,tipo,instalacion").gte("creado", desde).limit(10000),
-    admin.from("telemetria").select("datos").eq("tipo", "error").gte("creado", desde).limit(5000),
-    lista,
-  ]);
+  let consSemana = admin.from("telemetria").select("origen,tipo,instalacion").limit(10000);
+  let consErrores = admin.from("telemetria").select("datos").eq("tipo", "error").limit(5000);
+  if (desde) {
+    consSemana = consSemana.gte("creado", desde);
+    consErrores = consErrores.gte("creado", desde);
+  }
+  const [semana, errores, eventos] = await Promise.all([consSemana, consErrores, lista]);
 
   const filas = semana.data ?? [];
   const cuenta = (o: string, x: string) => filas.filter((f) => f.origen === o && f.tipo === x).length;
@@ -61,7 +84,7 @@ export default async function Telemetria({ searchParams }: PageProps<"/admin/tel
   const ordenados = [...grupos].sort((x, y) => y[1] - x[1]).slice(0, 20);
   const hayMas = (eventos.count ?? 0) > pagina * POR_PAGINA;
   const enlace = (p: number) => {
-    const qs = new URLSearchParams({ ...(origen && { origen }), ...(tipo && { tipo }), pagina: String(p) });
+    const qs = new URLSearchParams({ ...(origen && { origen }), ...(tipo && { tipo }), ...(q && { q }), dias: dias ? String(dias) : "todo", pagina: String(p) });
     return `/admin/telemetria?${qs}`;
   };
 
@@ -73,7 +96,7 @@ export default async function Telemetria({ searchParams }: PageProps<"/admin/tel
           <AdminNav actual="telemetria" />
 
           <div className="panel overflow-x-auto p-8">
-            <h2 className="t-tarjeta">{a.ultimos7}</h2>
+            <h2 className="t-tarjeta">{rango}</h2>
             <table className="mt-4 w-full text-left text-sm">
               <thead>
                 <tr>
@@ -126,6 +149,20 @@ export default async function Telemetria({ searchParams }: PageProps<"/admin/tel
                   {TIPOS.map((x) => <option key={x} value={x}>{x}</option>)}
                 </select>
               </label>
+              <label className="text-sm text-suave">
+                {a.rango}
+                <select name="dias" defaultValue={dias ? String(dias) : "todo"} className="campo mt-1">
+                  {DIAS.map((d) => (
+                    <option key={d} value={d || "todo"}>
+                      {d === 0 ? a.todoHistorial : d === 1 ? a.ultimoDia : a.ultimosN.replace("{n}", String(d))}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="min-w-64 flex-1 text-sm text-suave">
+                {a.buscarTel}
+                <input name="q" defaultValue={q} placeholder={a.buscarTel} className="campo mt-1" />
+              </label>
               <Boton type="submit">{a.filtrar}</Boton>
             </form>
             {(eventos.data ?? []).length === 0 ? (
@@ -136,7 +173,7 @@ export default async function Telemetria({ searchParams }: PageProps<"/admin/tel
                   <li key={e.id}>
                     <details className="group py-2">
                       <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                        <span className="text-tenue">{new Date(e.creado).toLocaleString(idioma)}</span> · {e.origen} · <strong className="font-medium">{e.tipo}</strong> · {e.version ?? "—"} · {e.so ?? "—"} · {e.dispositivo ?? "—"}
+                        <span className="text-tenue">{new Date(e.creado).toLocaleString(idioma)}</span> · {e.origen} · <strong className="font-medium">{e.tipo}</strong> · {e.version ?? "—"} · {e.so ?? "—"} · {e.dispositivo ?? "—"} · {a.cuenta}: {e.user_id ? (correos.get(e.user_id) || e.user_id) : a.anonimo}
                       </summary>
                       <pre className="mt-2 max-h-80 overflow-auto rounded-xl bg-hundido p-3 text-xs">{JSON.stringify(e.datos, null, 2)}</pre>
                     </details>

@@ -51,7 +51,7 @@ export default function Navbar({ admin = false }: { admin?: boolean }) {
       <nav
         aria-label={t.nav.principal}
         className={`panel mx-auto px-3 transition-[background-color] duration-300 lg:px-4 ${
-          abierto ? "w-full max-w-sm lg:w-fit lg:max-w-[860px]" : "w-fit max-w-[860px]"
+          abierto ? "w-full max-w-sm lg:w-fit lg:max-w-[960px]" : "w-fit max-w-[960px]"
         } ${bajado || abierto ? "bg-white/70" : "bg-white/45"}`}
         style={{ borderRadius: abierto ? "1.75rem" : "2rem" }}
       >
@@ -68,11 +68,17 @@ export default function Navbar({ admin = false }: { admin?: boolean }) {
           </ul>
           <div className="hidden items-center gap-1 lg:flex">
             <SelectorIdioma />
-            {enlaceAdmin.map((e) => (
-              <Link key={e.href} href={e.href} className={claseEnlace(e.href)} aria-current={ruta === e.href ? "page" : undefined}>
-                {e.texto}
+            {admin && (
+              <Link
+                href="/admin"
+                aria-label={t.nav.adminPanel}
+                title={t.nav.adminPanel}
+                aria-current={ruta === "/admin" ? "page" : undefined}
+                className={`inline-flex size-10 items-center justify-center rounded-full text-tinta transition-colors duration-200 hover:bg-hundido ${ruta === "/admin" ? "bg-hundido" : ""}`}
+              >
+                <Icono nombre="escudo" tamaño={20} />
               </Link>
-            ))}
+            )}
             <Link href={cuenta.href} className={claseEnlace(cuenta.href)} aria-current={ruta === cuenta.href ? "page" : undefined}>
               {cuenta.texto}
             </Link>

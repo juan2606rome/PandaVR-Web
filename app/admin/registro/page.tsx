@@ -39,7 +39,7 @@ export default async function Registro({ searchParams }: PageProps<"/admin/regis
     .order("creado", { ascending: false })
     .range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1);
   if (tipo) consulta = consulta.eq("tipo", tipo);
-  if (q) consulta = consulta.ilike("email", `%${q}%`);
+  if (q) consulta = consulta.or(`email.ilike.%${q}%,tipo.ilike.%${q}%,actor.ilike.%${q}%`);
   const { data, count } = await consulta;
   const hayMas = (count ?? 0) > pagina * POR_PAGINA;
   const enlace = (p: number) => {
@@ -63,8 +63,8 @@ export default async function Registro({ searchParams }: PageProps<"/admin/regis
                 </select>
               </label>
               <label className="text-sm text-suave">
-                {a.buscar}
-                <input name="q" defaultValue={q} className="campo mt-1" />
+                {a.buscarRegistro}
+                <input name="q" defaultValue={q} placeholder={a.buscarRegistro} className="campo mt-1" />
               </label>
               <Boton type="submit">{a.filtrar}</Boton>
             </form>
