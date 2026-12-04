@@ -1,0 +1,15 @@
+<!-- Supabase → Authentication → Emails → Reset Password. Asunto: "Restablece tu contraseña de PandaVR / Reset your PandaVR password" -->
+<div style="font-family:Segoe UI,Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1E2638">
+  <p style="text-align:center;margin:0 0 16px">
+    <img src="https://raw.githubusercontent.com/juan2606rome/PandaVR/main/assets/panda.png" alt="PandaVR" width="72" height="72">
+  </p>
+  <h2 style="text-align:center;margin:0 0 16px">Restablece tu contraseña</h2>
+  <p>Pediste crear o cambiar la contraseña de tu cuenta de PandaVR. Pulsa el botón para elegir una nueva:</p>
+  <p style="text-align:center;margin:24px 0">
+    <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/restablecer"
+       style="background:#1E2638;color:#F7F8FB;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600">Elegir contraseña nueva</a>
+  </p>
+  <p style="color:#5B6478;font-size:13px">El enlace vence en 10 minutos y solo sirve una vez. Si no lo pediste, ignora este correo: tu contraseña no cambia.</p>
+  <hr style="border:none;border-top:1px solid #E3E6EE;margin:24px 0">
+  <p style="color:#5B6478;font-size:13px">You asked to set or reset your PandaVR password. Use the button above to choose a new one. The link expires in 10 minutes and works once. If you did not ask for this, ignore this email: your password stays the same.</p>
+</div>
