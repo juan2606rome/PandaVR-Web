@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import { crearPase } from "@/lib/pase";
+import { crearPase, hayClaveFirma } from "@/lib/pase";
 import { registrar } from "@/lib/registro";
 import { clienteAdmin, noConfigurado, urlSitio, usuarioDeBearer } from "@/lib/supabase-servidor";
 
@@ -13,6 +13,11 @@ export const dynamic = "force-dynamic";
 
 const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const EXPIRA_S = 600;
+const CONCESION_S = 120;
+const RETO = /^[A-Za-z0-9_-]{43}$/;
+const VERIFICADOR = /^[A-Za-z0-9._~-]{43,128}$/;
+const sinClave = () =>
+  NextResponse.json({ error: "sin_clave_firma", mensaje: "Servidor sin clave de firma" }, { status: 503 });
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 const cadena = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const error = (e: string, status: number) => NextResponse.json({ error: e }, { status });
@@ -62,6 +67,72 @@ export async function POST(req: Request) {
     return error("no_se_pudo_crear", 500);
   }
 
+  // Inicio de sesión por loopback (ADR-009): no usa código ni la normalización de abajo.
+  if (accion === "conceder") {
+    const usuario = await usuarioDeBearer(req);
+    if (!usuario) return error("no_autenticado", 401);
+    const reto = cadena(cuerpo?.reto, 64);
+    if (!RETO.test(reto)) return error("reto_invalido", 400);
+    if (!hayClaveFirma()) return sinClave();
+    const concesion = randomBytes(32).toString("base64url");
+    const { error: e } = await admin.from("concesiones_pc").insert({
+      concesion_hash: sha256(concesion),
+      reto,
+      user_id: usuario.id,
+      email: usuario.email,
+      expira: new Date(Date.now() + CONCESION_S * 1000).toISOString(),
+    });
+    if (e) return error("no_se_pudo_crear", 500);
+    return NextResponse.json({ concesion, expira_en: CONCESION_S });
+  }
+
+  if (accion === "canjear") {
+    const concesion = cadena(cuerpo?.concesion, 128);
+    const verificador = cadena(cuerpo?.verificador, 128);
+    const dispositivo_id = cadena(cuerpo?.dispositivo_id, 64);
+    const nombre = cadena(cuerpo?.nombre, 64) || null;
+    if (!concesion || !dispositivo_id || !VERIFICADOR.test(verificador)) return error("peticion_invalida", 400);
+    const hash = sha256(concesion);
+    const { data: fila } = await admin.from("concesiones_pc").select("*").eq("concesion_hash", hash).maybeSingle();
+    if (!fila || fila.usada) return error("concesion_invalida", 400);
+    if (Date.now() > new Date(fila.expira).getTime()) return error("concesion_expirada", 410);
+    const a = Buffer.from(createHash("sha256").update(verificador).digest("base64url"));
+    const b = Buffer.from(fila.reto);
+    if (a.length !== b.length || !timingSafeEqual(a, b)) return error("concesion_invalida", 400);
+
+    let pase: string;
+    try {
+      pase = await crearPase(admin, fila.user_id, dispositivo_id);
+    } catch {
+      return sinClave();
+    }
+    const { data: consumida } = await admin
+      .from("concesiones_pc")
+      .update({ usada: true })
+      .eq("concesion_hash", hash)
+      .eq("usada", false)
+      .select("concesion_hash");
+    if (!consumida?.length) return error("concesion_invalida", 400);
+    await admin.from("dispositivos").upsert(
+      {
+        user_id: fila.user_id,
+        dispositivo_id,
+        nombre,
+        plataforma: "pc",
+        ultimo_uso: new Date().toISOString(),
+        revocado: false,
+      },
+      { onConflict: "user_id,dispositivo_id" },
+    );
+    await registrar("dispositivo_vinculado", {
+      userId: fila.user_id,
+      email: fila.email,
+      actor: "usuario",
+      detalle: { dispositivo_id, nombre, plataforma: "pc", via: "loopback" },
+    });
+    return NextResponse.json({ pase });
+  }
+
   const codigo = normalizar(cuerpo?.codigo);
   if (!codigo) return error("codigo_invalido", 400);
   const { data: fila } = await admin.from("codigos_dispositivo").select("*").eq("codigo", codigo).maybeSingle();
@@ -100,7 +171,7 @@ export async function POST(req: Request) {
     try {
       pase = await crearPase(admin, fila.user_id, fila.dispositivo_id);
     } catch {
-      return noConfigurado();
+      return sinClave();
     }
     // Consumir primero: si otra petición ya lo hizo, no se entrega dos veces.
     const { data: consumido } = await admin

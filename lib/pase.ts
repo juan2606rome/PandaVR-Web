@@ -23,6 +23,16 @@ function clavePrivada(): KeyObject {
   return createPrivateKey(pem.replace(/\\n/g, "\n"));
 }
 
+/** true si hay una clave privada válida para firmar. */
+export function hayClaveFirma(): boolean {
+  try {
+    clavePrivada();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Firma un pase. Lanza si no hay clave privada. */
 export function firmarPase(claims: Omit<ClaimsPase, "iss" | "iat" | "exp" | "v">): string {
   const iat = Math.floor(Date.now() / 1000);

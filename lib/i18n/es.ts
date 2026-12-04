@@ -505,6 +505,18 @@ export const es = {
     confirmar: "Confirmar",
     noFuiYo: "No fui yo",
   },
+  pc: {
+    titulo: "Iniciar sesión en PandaVR",
+    descripcion: "Conecta la app de escritorio con tu cuenta.",
+    motivo: "Inicia sesión para conectar la app de PandaVR de este PC.",
+    volviendo: "Listo. Volviendo a PandaVR…",
+    continuarComo: "Continuar como",
+    otraCuenta: "Usar otra cuenta",
+    enlaceInvalido: "Enlace no válido o incompleto. Vuelve a pulsar «Iniciar sesión» en PandaVR.",
+    otroEquipo: "Abre este enlace en el PC donde está PandaVR. Si quieres usar otro dispositivo, elige «Usar un código» en la app.",
+    sinClave: "El servidor no tiene configurada la clave de firma. Inténtalo más tarde.",
+    error: "No se pudo conectar la app. Vuelve a intentarlo desde PandaVR.",
+  },
   requiereSesion: {
     cuentasNoDisponibles: "Cuentas no disponibles todavía.",
   },

@@ -502,6 +502,18 @@ export const en: Diccionario = {
     confirmar: "Confirm",
     noFuiYo: "It wasn't me",
   },
+  pc: {
+    titulo: "Sign in to PandaVR",
+    descripcion: "Connect the desktop app to your account.",
+    motivo: "Sign in to connect the PandaVR app on this PC.",
+    volviendo: "Done. Returning to PandaVR…",
+    continuarComo: "Continue as",
+    otraCuenta: "Use another account",
+    enlaceInvalido: "Invalid or incomplete link. Click \"Sign in\" in PandaVR again.",
+    otroEquipo: "Open this link on the PC running PandaVR. To use another device, choose \"Use a code\" in the app.",
+    sinClave: "The server has no signing key configured. Try again later.",
+    error: "Could not connect the app. Try again from PandaVR.",
+  },
   requiereSesion: {
     cuentasNoDisponibles: "Accounts are not available yet.",
   },
