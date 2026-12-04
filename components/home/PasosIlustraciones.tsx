@@ -64,7 +64,7 @@ export async function IlustracionCelular() {
         </div>
         <div className="mt-5 flex items-center justify-between rounded-xl bg-hundido px-2 py-2 text-xs">
           <span>{t.pasos.pcSala}</span>
-          <span className="text-tenue">5 GHz</span>
+          <span className="text-tenue">Wi-Fi</span>
         </div>
       </div>
     </div>

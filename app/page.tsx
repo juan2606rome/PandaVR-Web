@@ -24,9 +24,7 @@ export default async function Inicio({ searchParams }: PageProps<"/">) {
       )}
       <Hero />
       <Pasos />
-      <Ola sentido="entra" />
       <Funciones />
-      <Ola sentido="sale" />
       <PanelPc />
       <Privacidad />
       <Requisitos />

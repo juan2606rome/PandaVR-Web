@@ -103,12 +103,6 @@ export default function HeroVisual() {
         aria-label={h.aria}
         className="relative -ml-[10%] aspect-[640/520] w-[120%] md:ml-0 md:w-full"
       >
-        {/* Luz ambiental detrás del visor */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-[6%] rounded-full"
-          style={{ background: "radial-gradient(closest-side, rgb(10 132 255 / 0.22), transparent)" }}
-        />
         <svg viewBox="0 0 640 520" className="absolute inset-0 size-full" aria-hidden="true">
           <defs>
             <linearGradient id="hv-cuerpo" x1="0" y1="0" x2="0" y2="1">

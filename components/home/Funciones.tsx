@@ -1,88 +1,36 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, useInView, useMotionValueEvent, useScroll } from "motion/react";
 import Revelar from "../Revelar";
-import Punto from "../Punto";
-import { escenas } from "./EscenasFunciones";
+import Icono from "../Icono";
 import { useIdioma } from "@/lib/i18n/cliente";
 
-/** En móvil cada bloque lleva su escena debajo; se anima al entrar en pantalla. */
-function EscenaMovil({ indice }: { indice: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const dentro = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
-  const Escena = escenas[indice];
-  return (
-    <div ref={ref} className="mt-8 lg:hidden">
-      <Escena activa={dentro} />
-    </div>
-  );
-}
+const iconos = ["movimiento", "rayo", "mando", "pelota", "pc"] as const;
 
 export default function Funciones() {
   const { t } = useIdioma();
-  const bloques = t.funciones.bloques;
-  const columna = useRef<HTMLDivElement>(null);
-  const [activo, setActivo] = useState(0);
-  const visible = useInView(columna, { margin: "-20% 0px -20% 0px" });
-  const { scrollYProgress } = useScroll({ target: columna, offset: ["start center", "end center"] });
-
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActivo(Math.min(bloques.length - 1, Math.max(0, Math.floor(v * bloques.length))));
-  });
 
   return (
-    <section id="funciones" className="oscuro fondo-oscuro scroll-mt-24 py-14 md:py-20">
+    <section id="funciones" className="scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-[1200px] px-6 md:px-8">
         <Revelar>
           <h2 className="t-seccion max-w-2xl">{t.funciones.titulo}</h2>
         </Revelar>
 
-        <div className="mt-10 lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-          <div ref={columna} className="space-y-16 lg:space-y-0">
-            {bloques.map((b, i) => (
-              <article
-                key={b.titulo}
-                className={`transition-opacity duration-300 lg:flex lg:min-h-[62vh] lg:items-center ${activo === i ? "" : "lg:opacity-75"}`}
-              >
-                <div className={`max-w-md transition-colors duration-300 lg:border-l-2 lg:pl-8 ${activo === i ? "lg:border-acento" : "lg:border-transparent"}`}>
-                  <h3 className="t-bloque">{b.titulo}</h3>
-                  <p className="mt-4 text-lg text-suave">{b.texto}</p>
-                  {b.puntos && (
-                    <ul className="mt-6 space-y-3">
-                      {b.puntos.map((t) => (
-                        <li key={t} className="flex gap-3 text-suave">
-                          <Punto className="mt-2" />
-                          <span>{t}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <EscenaMovil indice={i} />
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="relative hidden lg:block">
-            <div className="sticky top-28">
-              <div className="relative aspect-[400/340]">
-                {escenas.map((Escena, i) => (
-                  <motion.div
-                    key={i}
-                    className="absolute inset-0"
-                    initial={{ opacity: i === 0 ? 1 : 0 }}
-                    animate={{ opacity: activo === i ? 1 : 0 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    aria-hidden={activo !== i}
-                  >
-                    <Escena activa={visible && activo === i} />
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+          {t.funciones.bloques.map((b, i) => (
+            <li key={b.titulo} className={i < 3 ? "lg:col-span-2" : i === 4 ? "md:col-span-2 lg:col-span-3" : "lg:col-span-3"}>
+              <Revelar retraso={i * 0.08} className="h-full">
+                <article className="h-full rounded-3xl border border-linea bg-white p-7 shadow-ventana">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-acento/10 text-acento-fuerte">
+                    <Icono nombre={iconos[i]} tamaño={24} />
+                  </span>
+                  <h3 className="t-tarjeta mt-5">{b.titulo}</h3>
+                  <p className="mt-2 text-suave">{b.texto}</p>
+                </article>
+              </Revelar>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

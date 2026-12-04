@@ -92,7 +92,7 @@ export const en: Diccionario = {
     funcionaCon: "Works with",
     aria: "A phone slides into the headset slot, the screen lights up and shows a game library connected to SteamVR",
     mandos: "Controllers: 2 connected",
-    wifi: "Wi-Fi 5 GHz · strong signal",
+    wifi: "Wi-Fi · strong signal",
     guardian: "Guardian on",
     biblioteca: "Library",
     conectado: "Connected to SteamVR",
@@ -129,9 +129,8 @@ export const en: Diccionario = {
     titulo: "What your phone does inside virtual reality",
     bloques: [
       {
-        titulo: "Six degrees of freedom, with just your phone",
-        texto:
-          "You turn your head and you also move: forward, back, up and sideways. Your phone tracks its own motion and sends it to the PC.",
+        titulo: "Six degrees of freedom",
+        texto: "You turn your head and you also move: forward, back, up and sideways. Your phone tracks its motion and sends it to the PC.",
       },
       {
         titulo: "Low latency",
@@ -140,43 +139,13 @@ export const en: Diccionario = {
       { titulo: "Controllers with your phone", texto: "Use another phone as a controller, no need to buy any." },
       {
         titulo: "Ping-pong balls",
-        texto: "Two balls in your hands work as controllers. Your PC webcam tracks them and your phone adds the rotation.",
-        puntos: [
-          "Each controller has its own color: the red ball is your right hand and the green one is your left.",
-          "The PC webcam sees the balls and gives their position: left or right, up or down, and how far away.",
-          "The phone gives the rotation. Camera position plus phone rotation together make the controller.",
-        ],
+        texto: "Two balls in your hands are your controllers: the PC webcam tracks them and your phone adds the rotation.",
       },
       {
         titulo: "SteamVR on your PC",
-        texto: "Your games run on your PC with SteamVR. The phone only shows the image and measures your motion.",
+        texto: "Your games run on the PC with SteamVR. The phone only shows the image and measures your motion.",
       },
     ],
-    escenas: {
-      seisAria: "A headset moves and rotates along three axes: sideways, up and forward",
-      lados: "sideways",
-      arriba: "up",
-      adelante: "forward",
-      giro: "rotation",
-      giroEjes: "pitch · yaw · roll",
-      posicion: "position",
-      posicionEjes: "sideways · up · forward",
-      latenciaAria: "Video packets travel over Wi-Fi from the PC to the phone",
-      pc: "PC",
-      celular: "phone",
-      wifi: "Wi-Fi 5 GHz",
-      mandosAria: "A phone used as a controller points a ray at a menu button",
-      jugar: "Play",
-      celularMando: "phone as controller",
-      pelotasAria: "The PC webcam tracks two ping-pong balls, one green and one red, with tracking boxes",
-      webcam: "PC webcam",
-      izquierda: "left hand",
-      derecha: "right hand",
-      camaraGiro: "The camera gives position, the phone gives rotation",
-      steamAria: "SteamVR runs on the PC and the phone shows the image",
-      conectado: "Connected to SteamVR",
-      pcJuego: "The PC runs the game, the phone shows the image",
-    },
   },
   panel: {
     titulo: "The PandaVR panel on your PC",
@@ -186,7 +155,7 @@ export const en: Diccionario = {
     aria: "Mockup of the PandaVR panel on Windows: sidebar with Home, Connection, Controllers, Guardian, Screens, Settings and Account, and the Home screen showing the connected phone and the switches for Controllers, Guardian and Position tracking",
     menu: ["Home", "Connection", "Controllers", "Guardian", "Screens", "Settings", "Account"],
     celularConectado: "Phone connected",
-    androidWifi: "Android · Wi-Fi 5 GHz",
+    androidWifi: "Android · Wi-Fi",
     listo: "Ready",
     etiquetaPremium: "Premium",
     interruptores: [
@@ -210,7 +179,7 @@ export const en: Diccionario = {
       "64-bit Windows 10 or 11",
       "SteamVR installed (the PandaVR installer sets it up)",
       "A graphics card that can run VR games",
-      "5 GHz Wi-Fi, or a PC wired to the router",
+      "A PC wired to the router, or on the same Wi-Fi network as your phone",
       "A camera if you use ping-pong ball controllers",
     ],
     celular: [
@@ -569,7 +538,7 @@ export const en: Diccionario = {
         "You are responsible for keeping your account secure and for everything that happens with it. You must give us a valid email address.",
       licenciaH: "License and plans",
       licencia:
-        "The Free plan has limited features (one controller, rotation only). The Premium plan is paid once and activates the license on your account. The license is personal and non-transferable. Refund conditions will be shown at checkout.",
+        "The Free plan has limited features (one controller, rotation only). The Premium plan is paid once and activates the license on your account. The license is personal and non-transferable. Refund conditions will be shown at checkout. The app works offline for up to 30 days and renews itself when you open PandaVR with internet.",
       usoH: "Acceptable use",
       uso: [
         "Do not copy, sell or redistribute the app or your license.",

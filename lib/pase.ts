@@ -14,7 +14,7 @@ export type ClaimsPase = {
   v: 1;
 };
 
-const DIAS_PASE = 365 * 24 * 3600;
+const DIAS_PASE = 30 * 24 * 3600;
 const b64 = (b: Buffer | string) => Buffer.from(b).toString("base64url");
 
 function clavePrivada(): KeyObject {
@@ -45,8 +45,11 @@ export function firmarPase(claims: Omit<ClaimsPase, "iss" | "iat" | "exp" | "v">
   return `${datos}.${b64(sign(null, Buffer.from(datos), clavePrivada()))}`;
 }
 
+/** Con `permitirCaducado`, acepta un pase vencido hace menos de este tiempo (solo para renovar). */
+const GRACIA_RENOVAR = 365 * 24 * 3600;
+
 /** Devuelve los claims si la firma es válida y no ha caducado; si no, null. */
-export function verificarPase(jwt: string): ClaimsPase | null {
+export function verificarPase(jwt: string, opciones?: { permitirCaducado?: boolean }): ClaimsPase | null {
   try {
     const [h, p, s, resto] = jwt.split(".");
     if (!h || !p || !s || resto !== undefined) return null;
@@ -54,7 +57,8 @@ export function verificarPase(jwt: string): ClaimsPase | null {
     const publica = createPublicKey(clavePrivada());
     if (!verify(null, Buffer.from(`${h}.${p}`), publica, Buffer.from(s, "base64url"))) return null;
     const c = JSON.parse(Buffer.from(p, "base64url").toString()) as ClaimsPase;
-    return c.iss === "pandavr" && c.exp > Date.now() / 1000 ? c : null;
+    const limite = Date.now() / 1000 - (opciones?.permitirCaducado ? GRACIA_RENOVAR : 0);
+    return c.iss === "pandavr" && c.sub && c.did && c.exp > limite ? c : null;
   } catch {
     return null;
   }

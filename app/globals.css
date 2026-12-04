@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /*
-  Estilo "Spatial UI" (tipo visionOS): fondo claro con luz ambiental suave y paneles de vidrio esmerilado.
+  Estilo "Spatial UI" (tipo visionOS): fondo claro liso con retícula de puntos tenue y paneles de vidrio esmerilado.
   Texto casi negro. Acento: azul sistema (#0a84ff) para formas; para texto o botones con texto blanco
   se usa el azul fuerte (#0062cc, 5.8:1 sobre blanco). Tres roles de texto: tinta, suave, tenue (todos >= 4.5:1 sobre el vidrio).
 */
 @theme {
-  --color-fondo: #eaf0f8;
+  --color-fondo: #f4f7fb;
   --color-hueco: #f7f9fd;
   --color-tinta: #0b0d12;
   --color-suave: #3b4252;
@@ -43,7 +43,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: var(--color-fondo);
+    background: linear-gradient(180deg, #fff, var(--color-fondo) 32rem), var(--color-fondo);
     color-scheme: light;
   }
 
@@ -57,18 +57,18 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Luz ambiental: capa fija y estática (sin blur ni animación) detrás de todo el sitio */
+  /* Fondo calmo: blanco casi liso y una retícula de puntos muy tenue que se desvanece hacia abajo (sin manchas) */
   body::before {
     content: "";
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 40rem;
     z-index: -1;
     pointer-events: none;
-    background:
-      radial-gradient(60rem 40rem at 10% -8%, rgb(150 200 255 / 0.55), transparent 60%),
-      radial-gradient(50rem 36rem at 96% 6%, rgb(200 190 255 / 0.4), transparent 60%),
-      radial-gradient(60rem 42rem at 72% 108%, rgb(255 214 190 / 0.38), transparent 60%),
-      linear-gradient(180deg, #f3f7fd, #e6edf7);
+    background-image: radial-gradient(rgb(15 23 42 / 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+    mask-image: linear-gradient(180deg, #000, transparent);
   }
 
   h1, h2, h3 {

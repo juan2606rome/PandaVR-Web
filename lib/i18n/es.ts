@@ -1,6 +1,6 @@
 import type { Fila, Plan } from "../datos";
 
-type Bloque = { titulo: string; texto: string; puntos?: string[] };
+type Bloque = { titulo: string; texto: string };
 
 const planes: Plan[] = [
   {
@@ -47,9 +47,8 @@ const comparacion: Fila[] = [
 
 const bloques: Bloque[] = [
   {
-    titulo: "Seis grados de libertad, solo con tu celular",
-    texto:
-      "Giras la cabeza y también te desplazas: adelante, atrás, arriba y a los lados. Tu celular sigue su propio movimiento y lo envía al PC.",
+    titulo: "Seis grados de libertad",
+    texto: "Giras la cabeza y también te desplazas: adelante, atrás, arriba y a los lados. Tu celular sigue su movimiento y lo envía al PC.",
   },
   {
     titulo: "Baja latencia",
@@ -58,16 +57,11 @@ const bloques: Bloque[] = [
   { titulo: "Mandos con tu celular", texto: "Usa otro celular como mando, sin comprar controles." },
   {
     titulo: "Pelotas de ping-pong",
-    texto: "Dos pelotas en tus manos funcionan como mandos. La webcam de tu PC las sigue y tu celular aporta el giro.",
-    puntos: [
-      "Cada mando tiene su color: la pelota roja es la mano derecha y la verde, la izquierda.",
-      "La webcam del PC ve las pelotas y da su posición: izquierda o derecha, arriba o abajo y a qué distancia.",
-      "El celular da el giro. Posición de la cámara, giro del celular: juntos forman el mando.",
-    ],
+    texto: "Dos pelotas en tus manos son tus mandos: la webcam del PC las sigue y el celular aporta el giro.",
   },
   {
     titulo: "SteamVR en tu PC",
-    texto: "Tus juegos corren en tu PC con SteamVR. El celular solo muestra la imagen y mide el movimiento.",
+    texto: "Tus juegos corren en el PC con SteamVR. El celular solo muestra la imagen y mide el movimiento.",
   },
 ];
 
@@ -119,7 +113,7 @@ export const es = {
     funcionaCon: "Funciona con",
     aria: "Un celular entra en la ranura del visor, la pantalla se enciende y muestra una biblioteca de juegos conectada a SteamVR",
     mandos: "Mandos: 2 conectados",
-    wifi: "Wi-Fi 5 GHz · señal buena",
+    wifi: "Wi-Fi · señal buena",
     guardian: "Guardián activo",
     biblioteca: "Biblioteca",
     conectado: "Conectado a SteamVR",
@@ -156,31 +150,6 @@ export const es = {
   funciones: {
     titulo: "Lo que hace tu celular dentro de la realidad virtual",
     bloques,
-    escenas: {
-      seisAria: "Un visor se desplaza y gira sobre tres ejes: lados, arriba y adelante",
-      lados: "lados",
-      arriba: "arriba",
-      adelante: "adelante",
-      giro: "giro",
-      giroEjes: "cabeceo · guiñada · alabeo",
-      posicion: "posición",
-      posicionEjes: "lados · arriba · adelante",
-      latenciaAria: "Paquetes de vídeo viajan por Wi-Fi del PC al celular",
-      pc: "PC",
-      celular: "celular",
-      wifi: "Wi-Fi 5 GHz",
-      mandosAria: "Un celular usado como mando apunta con un rayo a un botón del menú",
-      jugar: "Jugar",
-      celularMando: "celular como mando",
-      pelotasAria: "La webcam del PC sigue dos pelotas de ping-pong, una verde y una roja, con recuadros de seguimiento",
-      webcam: "webcam del PC",
-      izquierda: "mano izquierda",
-      derecha: "mano derecha",
-      camaraGiro: "La cámara da la posición, el celular da el giro",
-      steamAria: "SteamVR corre en el PC y el celular muestra la imagen",
-      conectado: "Conectado a SteamVR",
-      pcJuego: "El PC corre el juego, el celular muestra la imagen",
-    },
   },
   panel: {
     titulo: "El panel de PandaVR en tu PC",
@@ -189,7 +158,7 @@ export const es = {
     aria: "Maqueta del panel de PandaVR en Windows: barra lateral con Inicio, Conexión, Mandos, Guardián, Pantallas, Ajustes y Cuenta, y la pantalla de Inicio con el celular conectado y los interruptores de Mandos, Guardián y Seguimiento de posición",
     menu: ["Inicio", "Conexión", "Mandos", "Guardián", "Pantallas", "Ajustes", "Cuenta"],
     celularConectado: "Celular conectado",
-    androidWifi: "Android · Wi-Fi 5 GHz",
+    androidWifi: "Android · Wi-Fi",
     listo: "Listo",
     etiquetaPremium: "Premium",
     interruptores: [
@@ -213,7 +182,7 @@ export const es = {
       "Windows 10 u 11 de 64 bits",
       "SteamVR instalado (el instalador de PandaVR lo prepara)",
       "Tarjeta gráfica capaz de mover juegos VR",
-      "Wi-Fi de 5 GHz, o PC por cable al router",
+      "PC por cable al router, o en la misma red Wi-Fi que el celular",
       "Una cámara si usas mandos con pelotas de ping-pong",
     ],
     celular: [
@@ -572,7 +541,7 @@ export const es = {
         "Eres responsable de mantener segura tu cuenta y de lo que ocurra con ella. Debes darnos un correo válido.",
       licenciaH: "Licencia y planes",
       licencia:
-        "El plan Gratis tiene funciones limitadas (un mando, solo rotación). El plan Premium se paga una sola vez y activa la licencia en tu cuenta. La licencia es personal e intransferible. Las condiciones de reembolso se mostrarán en la compra.",
+        "El plan Gratis tiene funciones limitadas (un mando, solo rotación). El plan Premium se paga una sola vez y activa la licencia en tu cuenta. La licencia es personal e intransferible. Las condiciones de reembolso se mostrarán en la compra. La app funciona sin conexión hasta 30 días y se renueva sola al abrir PandaVR con internet.",
       usoH: "Uso aceptable",
       uso: [
         "No copies, vendas ni redistribuyas la app ni tu licencia.",
