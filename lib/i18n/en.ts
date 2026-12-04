@@ -71,6 +71,7 @@ export const en: Diccionario = {
     precios: "Pricing",
     blog: "Blog",
     soporte: "Support",
+    admin: "Admin",
   },
   footer: {
     producto: "Product",

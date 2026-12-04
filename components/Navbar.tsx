@@ -10,7 +10,7 @@ import SelectorIdioma from "./SelectorIdioma";
 import { useSesion } from "@/lib/auth";
 import { useIdioma } from "@/lib/i18n/cliente";
 
-export default function Navbar() {
+export default function Navbar({ admin = false }: { admin?: boolean }) {
   const [abierto, setAbierto] = useState(false);
   const [bajado, setBajado] = useState(false);
   const ruta = usePathname();
@@ -39,6 +39,8 @@ export default function Navbar() {
 
   const cuenta = { href: sesion ? "/cuenta" : "/iniciar-sesion", texto: sesion ? t.comun.miCuenta : t.comun.iniciarSesion };
 
+  const enlaceAdmin = admin ? [{ href: "/admin", texto: t.nav.admin }] : [];
+
   const claseEnlace = (href: string) =>
     `inline-flex h-10 items-center whitespace-nowrap rounded-full px-4 text-sm transition-colors duration-200 ${
       ruta === href ? "bg-hundido font-medium text-tinta" : "text-suave hover:bg-hundido hover:text-tinta"
@@ -66,6 +68,11 @@ export default function Navbar() {
           </ul>
           <div className="hidden items-center gap-1 lg:flex">
             <SelectorIdioma />
+            {enlaceAdmin.map((e) => (
+              <Link key={e.href} href={e.href} className={claseEnlace(e.href)} aria-current={ruta === e.href ? "page" : undefined}>
+                {e.texto}
+              </Link>
+            ))}
             <Link href={cuenta.href} className={claseEnlace(cuenta.href)} aria-current={ruta === cuenta.href ? "page" : undefined}>
               {cuenta.texto}
             </Link>
@@ -90,7 +97,7 @@ export default function Navbar() {
         {abierto && (
           <div id="menu-movil" className="max-h-[calc(100dvh-6rem)] overflow-y-auto px-2 pb-4 lg:hidden">
             <ul className="flex flex-col">
-              {[...enlaces, { href: "/soporte", texto: t.nav.soporte }, cuenta].map((e) => (
+              {[...enlaces, { href: "/soporte", texto: t.nav.soporte }, ...enlaceAdmin, cuenta].map((e) => (
                 <li key={e.href} className="border-t border-linea first:border-t-0">
                   <Link
                     href={e.href}

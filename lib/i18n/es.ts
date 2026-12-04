@@ -98,6 +98,7 @@ export const es = {
     precios: "Precios",
     blog: "Blog",
     soporte: "Soporte",
+    admin: "Admin",
   },
   footer: {
     producto: "Producto",

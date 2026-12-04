@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Proveedores from "@/components/Proveedores";
 import { obtenerIdioma } from "@/lib/i18n";
+import { datosAdmin } from "@/lib/admin";
 
 // Tipografía única: Inter (la del sistema espacial), pesos 400 / 500 / 600.
 const interfaz = Inter({
@@ -22,6 +23,7 @@ export const viewport: Viewport = { themeColor: "#eaf0f8" };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const valor = await obtenerIdioma();
+  const esAdmin = Boolean(await datosAdmin());
   return (
     <html lang={valor.idioma} className={interfaz.variable}>
       <body className="flex min-h-screen flex-col">
@@ -32,7 +34,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {valor.t.nav.saltar}
         </a>
         <Proveedores valor={valor}>
-          <Navbar />
+          <Navbar admin={esAdmin} />
           <main id="contenido" className="flex-1">
             {children}
           </main>
