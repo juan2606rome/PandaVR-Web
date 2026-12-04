@@ -7,7 +7,7 @@ import { descargas } from "@/lib/datos";
 import { useIdioma } from "@/lib/i18n/cliente";
 import { usePlan, type Sesion } from "@/lib/auth";
 
-function Descarga({ icono, d }: { icono: "pc" | "celular"; d: { nombre: string; detalle: string; url: string | null } }) {
+function Descarga({ icono, d, nota }: { icono: "pc" | "celular"; d: { nombre: string; detalle: string; url: string }; nota?: string }) {
   const { t } = useIdioma();
   return (
     <div className="flex flex-col panel p-8">
@@ -15,20 +15,11 @@ function Descarga({ icono, d }: { icono: "pc" | "celular"; d: { nombre: string; 
       <h3 className="t-tarjeta mt-4">{d.nombre}</h3>
       <p className="mt-1 text-suave">{d.detalle}</p>
       <div className="mt-8 flex-1" />
-      {d.url ? (
-        <a href={d.url} className={clasesBoton("primario")} download>
-          <Icono nombre="descarga" />
-          {t.comun.descargar}
-        </a>
-      ) : (
-        <>
-          <button type="button" aria-disabled="true" className={clasesBoton("primario")}>
-            <Icono nombre="descarga" />
-            {t.comun.descargar}
-          </button>
-          <p className="mt-3 text-sm text-suave">{t.descargas.noPublicado}</p>
-        </>
-      )}
+      <a href={d.url} className={clasesBoton("primario")} download>
+        <Icono nombre="descarga" />
+        {t.comun.descargar}
+      </a>
+      {nota && <p className="mt-3 text-sm text-suave">{nota}</p>}
     </div>
   );
 }
@@ -54,7 +45,7 @@ function Contenido({ sesion }: { sesion: Sesion }) {
         </p>
       </div>
       <div className="grid gap-6 md:grid-cols-2">
-        <Descarga icono="pc" d={{ ...t.descargas.windows, ...descargas.windows }} />
+        <Descarga icono="pc" d={{ ...t.descargas.windows, ...descargas.windows }} nota={t.descargas.smartscreen} />
         <Descarga icono="celular" d={{ ...t.descargas.android, ...descargas.android }} />
       </div>
     </div>

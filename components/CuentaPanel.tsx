@@ -38,6 +38,7 @@ function Contenido({ sesion }: { sesion: Sesion }) {
   const params = useSearchParams();
   const pago = params.get("pago");
   const orden = params.get("token");
+  const claveOk = params.get("clave") === "ok";
   const { plan: id, recargar } = usePlan(sesion.id);
   const plan = t.planes.lista.find((p) => p.id === id)!;
   const [dispositivos, setDispositivos] = useState<Disp[]>([]);
@@ -88,6 +89,11 @@ function Contenido({ sesion }: { sesion: Sesion }) {
 
   return (
     <div className="space-y-6">
+      {claveOk && (
+        <p role="status" className={tarjeta}>
+          {c.claveOk}
+        </p>
+      )}
       <div className={`${tarjeta} flex flex-wrap items-center justify-between gap-4`}>
         <div>
           <p className="text-suave">{c.cuenta}</p>

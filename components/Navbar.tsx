@@ -90,7 +90,7 @@ export default function Navbar() {
         {abierto && (
           <div id="menu-movil" className="max-h-[calc(100dvh-6rem)] overflow-y-auto px-2 pb-4 lg:hidden">
             <ul className="flex flex-col">
-              {[...enlaces, cuenta].map((e) => (
+              {[...enlaces, { href: "/soporte", texto: t.nav.soporte }, cuenta].map((e) => (
                 <li key={e.href} className="border-t border-linea first:border-t-0">
                   <Link
                     href={e.href}

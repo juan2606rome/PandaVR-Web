@@ -27,12 +27,8 @@ export type Fila = { fila: string; gratis: boolean | string; premium: boolean | 
 export const PRECIO_COP_CENTAVOS = 1200000;
 export const PRECIO_USD = "3.00";
 
-/**
- * Enlaces de descarga. null = aún no publicado: la página muestra el botón
- * deshabilitado. Cuando existan los binarios, pon aquí la URL (idealmente
- * URL firmada generada en servidor para usuarios con sesión).
- */
+/** Enlaces de descarga: último lanzamiento del repositorio público de releases. */
 export const descargas = {
-  windows: { url: null as string | null },
-  android: { url: null as string | null },
+  windows: { url: "https://github.com/juan2606rome/PandaVR/releases/latest/download/PandaVR-Setup.exe" },
+  android: { url: "https://github.com/juan2606rome/PandaVR/releases/latest/download/PandaVR.apk" },
 };

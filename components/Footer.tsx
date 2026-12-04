@@ -27,6 +27,7 @@ export default async function Footer() {
       enlaces: [
         { href: "/terminos", texto: t.footer.terminos },
         { href: "/privacidad", texto: t.footer.privacidad },
+        { href: "/soporte", texto: t.nav.soporte },
       ],
     },
   ];

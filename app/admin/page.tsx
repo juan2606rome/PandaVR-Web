@@ -5,7 +5,9 @@ import Boton from "@/components/Boton";
 import EliminarDialogo from "@/components/EliminarDialogo";
 import { exigirAdmin } from "@/lib/admin";
 import { obtenerIdioma } from "@/lib/i18n";
-import { cambiarPlan, eliminarUsuario, revocarDispositivo } from "./acciones";
+import { cambiarPlan, eliminarUsuario, restaurarPremium, revocarDispositivo } from "./acciones";
+
+type Eliminada = { creado: string; email: string | null; detalle: { plan?: string; referencias?: { referencia: string; estado: string }[] } | null };
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await obtenerIdioma()).t.admin.titulo, robots: { index: false } };
@@ -27,6 +29,11 @@ export default async function Usuarios({ searchParams }: PageProps<"/admin">) {
     .filter((u) => !q || u.email?.toLowerCase().includes(q))
     .sort((x, y) => y.created_at.localeCompare(x.created_at))
     .slice(0, 10);
+  // Cuentas eliminadas que coinciden con la búsqueda y tenían Premium (pagado o dado): aviso y restauración.
+  const buscada = q.replace(/[%_,()\\]/g, "");
+  const eliminadas: Eliminada[] = buscada
+    ? ((await admin.from("registro").select("creado,email,detalle").eq("tipo", "cuenta_eliminada").ilike("email", `%${buscada}%`).order("creado", { ascending: false }).limit(5)).data ?? [])
+    : [];
   const ids = usuarios.map((u) => u.id);
   const [lic, disp, pagos, tel] = ids.length
     ? await Promise.all([
@@ -61,7 +68,27 @@ export default async function Usuarios({ searchParams }: PageProps<"/admin">) {
             <input name="q" defaultValue={q} placeholder={a.buscar} aria-label={a.buscar} className="campo" />
             <Boton type="submit">{a.buscarBoton}</Boton>
           </form>
-          {usuarios.length === 0 && <p className="text-suave">{a.sinResultados}</p>}
+          {eliminadas.map((e) => {
+            const pagadas = (e.detalle?.referencias ?? []).filter((r) => r.estado === "aprobado");
+            if (!pagadas.length && e.detalle?.plan !== "premium") return null;
+            const aviso = (pagadas.length ? a.eliminadaPagado : a.eliminadaPremium)
+              .replace("{fecha}", fecha(e.creado))
+              .replace("{ref}", pagadas.map((r) => r.referencia).join(", "));
+            const actual = usuarios.find((u) => u.email?.toLowerCase() === e.email?.toLowerCase());
+            return (
+              <div key={e.creado + e.email} role="status" className="panel mb-6 flex flex-wrap items-center justify-between gap-4 border border-error/40 p-6">
+                <p className="break-words">
+                  <strong className="font-medium">{e.email}</strong>: {aviso}
+                </p>
+                {actual && (
+                  <form action={restaurarPremium.bind(null, actual.id)}>
+                    <Boton type="submit">{a.restaurarPremium}</Boton>
+                  </form>
+                )}
+              </div>
+            );
+          })}
+          {usuarios.length === 0 && eliminadas.length === 0 && <p className="text-suave">{a.sinResultados}</p>}
           <div className="space-y-6">
             {usuarios.map((u, i) => {
               const plan = lic?.data?.find((l) => l.user_id === u.id)?.plan ?? "gratis";

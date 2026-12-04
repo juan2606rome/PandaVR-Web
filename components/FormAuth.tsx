@@ -77,7 +77,13 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
           autoComplete={esRegistro ? "new-password" : "current-password"}
           className={campo}
         />
-        {esRegistro && <p className="mt-2 text-sm text-suave">{a.minimo}</p>}
+        {esRegistro ? (
+          <p className="mt-2 text-sm text-suave">{a.minimo}</p>
+        ) : (
+          <Link href="/recuperar" className="enlace mt-2 inline-block text-sm">
+            {a.olvidaste}
+          </Link>
+        )}
       </div>
       {esRegistro && (
         <label className="mt-5 flex items-start gap-3 text-sm">

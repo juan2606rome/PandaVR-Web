@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PRECIO_COP_CENTAVOS, PRECIO_USD } from "./datos";
+import { registrar } from "./registro";
 
 /** Pagos (solo servidor): Wompi (COP) y PayPal Orders v2 (USD). */
 
@@ -53,6 +54,11 @@ export async function marcarPremium(
     .select("id");
   if (!cambiadas?.length) return false;
   await admin.from("licencias").upsert({ user_id: pago.user_id, plan: "premium", origen: proveedor, actualizado: ahora });
+  await registrar("premium_comprado", {
+    userId: pago.user_id,
+    actor: "sistema",
+    detalle: { proveedor, referencia, monto_centavos: montoCentavos, moneda },
+  });
   return true;
 }
 

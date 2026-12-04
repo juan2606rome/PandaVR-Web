@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { crearPase } from "@/lib/pase";
+import { registrar } from "@/lib/registro";
 import { clienteAdmin, noConfigurado, urlSitio, usuarioDeBearer } from "@/lib/supabase-servidor";
 
 export const dynamic = "force-dynamic";
@@ -75,6 +76,14 @@ export async function POST(req: Request) {
       .update({ estado: accion === "aprobar" ? "aprobado" : "rechazado", user_id: usuario.id })
       .eq("codigo", codigo)
       .eq("estado", "pendiente");
+    if (accion === "aprobar") {
+      await registrar("dispositivo_vinculado", {
+        userId: usuario.id,
+        email: usuario.email,
+        actor: "usuario",
+        detalle: { dispositivo_id: fila.dispositivo_id, nombre: fila.nombre, plataforma: fila.plataforma },
+      });
+    }
     return NextResponse.json({ ok: true });
   }
 

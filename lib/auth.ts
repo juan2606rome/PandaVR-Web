@@ -43,6 +43,19 @@ export async function registrar(email: string, password: string, siguiente = "/c
   return Boolean(data.session);
 }
 
+/** Envía el correo de recuperación. El enlace vuelve por /auth/callback y lleva a /restablecer. */
+export async function recuperar(email: string) {
+  const { error } = await cliente().auth.resetPasswordForEmail(email, {
+    redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent("/restablecer")}`,
+  });
+  if (error) throw error;
+}
+
+export async function cambiarClave(password: string) {
+  const { error } = await cliente().auth.updateUser({ password });
+  if (error) throw error;
+}
+
 export async function cerrarSesion() {
   await cliente().auth.signOut();
 }
