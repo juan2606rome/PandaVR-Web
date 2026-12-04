@@ -4,7 +4,7 @@ type Variante = "primario" | "secundario";
 type Tamaño = "md" | "sm";
 
 const base =
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition-[background-color,box-shadow,transform] duration-200 ease-salida hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:translate-y-0";
+  "inline-flex cursor-pointer whitespace-nowrap items-center justify-center gap-2 rounded-full font-medium transition-[background-color,box-shadow,transform] duration-200 ease-salida hover:-translate-y-px active:translate-y-0 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:translate-y-0";
 
 const tamaños: Record<Tamaño, string> = {
   md: "h-12 px-6",

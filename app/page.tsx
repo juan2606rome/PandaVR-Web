@@ -8,10 +8,20 @@ import Planes from "@/components/home/Planes";
 import Faq from "@/components/home/Faq";
 import Ola from "@/components/Ola";
 import Cta from "@/components/home/Cta";
+import { obtenerIdioma } from "@/lib/i18n";
 
-export default function Inicio() {
+export default async function Inicio({ searchParams }: PageProps<"/">) {
+  const eliminada = (await searchParams).cuenta === "eliminada";
+  const { t } = await obtenerIdioma();
   return (
     <>
+      {eliminada && (
+        <div className="px-6 pt-24">
+          <p role="status" className="panel mx-auto max-w-xl p-4 text-center">
+            {t.eliminar.hecho}
+          </p>
+        </div>
+      )}
       <Hero />
       <Pasos />
       <Ola sentido="entra" />

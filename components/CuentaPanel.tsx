@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import RequiereSesion from "./RequiereSesion";
 import Boton from "./Boton";
 import BotonComprar from "./BotonComprar";
+import EliminarDialogo from "./EliminarDialogo";
 import { cerrarSesion, usePlan, type Sesion } from "@/lib/auth";
 import { clienteNavegador } from "@/lib/supabase";
 import { useIdioma } from "@/lib/i18n/cliente";
@@ -153,13 +154,21 @@ function Contenido({ sesion }: { sesion: Sesion }) {
 
       <Telemetria />
 
-      <p className="text-sm text-suave">
-        {c.borrar}{" "}
-        <Link href="/privacidad#borrado" className="enlace">
-          {c.politica}
-        </Link>
-        .
-      </p>
+      <div className={`${tarjeta} border border-error/40`}>
+        <h2 className="t-tarjeta text-error">{t.eliminar.titulo}</h2>
+        <p className="mt-3 max-w-xl text-suave">{t.eliminar.texto}</p>
+        <div className="mt-6">
+          <EliminarDialogo
+            boton={t.eliminar.boton}
+            alConfirmar={async () => {
+              const r = await fetch("/api/cuenta/eliminar", { method: "POST" });
+              if (!r.ok) throw new Error();
+              await cerrarSesion().catch(() => {});
+              router.push("/?cuenta=eliminada");
+            }}
+          />
+        </div>
+      </div>
     </div>
   );
 }

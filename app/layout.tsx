@@ -4,7 +4,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Proveedores from "@/components/Proveedores";
-import BienvenidaSesion from "@/components/BienvenidaSesion";
 import { obtenerIdioma } from "@/lib/i18n";
 
 // Tipografía única: Inter (la del sistema espacial), pesos 400 / 500 / 600.
@@ -38,7 +37,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
-          <BienvenidaSesion />
         </Proveedores>
       </body>
     </html>

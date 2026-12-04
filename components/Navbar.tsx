@@ -40,7 +40,7 @@ export default function Navbar() {
   const cuenta = { href: sesion ? "/cuenta" : "/iniciar-sesion", texto: sesion ? t.comun.miCuenta : t.comun.iniciarSesion };
 
   const claseEnlace = (href: string) =>
-    `inline-flex h-10 items-center rounded-full px-4 text-sm transition-colors duration-200 ${
+    `inline-flex h-10 items-center whitespace-nowrap rounded-full px-4 text-sm transition-colors duration-200 ${
       ruta === href ? "bg-hundido font-medium text-tinta" : "text-suave hover:bg-hundido hover:text-tinta"
     }`;
 
@@ -96,7 +96,7 @@ export default function Navbar() {
                     href={e.href}
                     onClick={() => setAbierto(false)}
                     aria-current={ruta === e.href ? "page" : undefined}
-                    className={`flex h-12 items-center text-base ${ruta === e.href ? "font-medium text-tinta" : "text-suave"}`}
+                    className={`flex h-12 items-center whitespace-nowrap text-base ${ruta === e.href ? "font-medium text-tinta" : "text-suave"}`}
                   >
                     {e.texto}
                   </Link>
