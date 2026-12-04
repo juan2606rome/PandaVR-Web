@@ -20,7 +20,11 @@ const b64 = (b: Buffer | string) => Buffer.from(b).toString("base64url");
 function clavePrivada(): KeyObject {
   const pem = process.env.PANDAVR_PASE_CLAVE_PRIVADA;
   if (!pem) throw new Error("Falta PANDAVR_PASE_CLAVE_PRIVADA");
-  return createPrivateKey(pem.replace(/\\n/g, "\n"));
+  const texto = pem.replace(/\\n/g, "\n").trim().replace(/^["']|["']$/g, "");
+  if (texto.includes("-----BEGIN")) return createPrivateKey(texto);
+  // Se aceptó también solo el contenido (sin las líneas BEGIN/END): se envuelve como PKCS8.
+  const cuerpo = texto.replace(/\s+/g, "").match(/.{1,64}/g)?.join("\n") ?? "";
+  return createPrivateKey(`-----BEGIN PRIVATE KEY-----\n${cuerpo}\n-----END PRIVATE KEY-----\n`);
 }
 
 /** true si hay una clave privada válida para firmar. */
