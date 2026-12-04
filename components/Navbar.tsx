@@ -10,11 +10,13 @@ import SelectorIdioma from "./SelectorIdioma";
 import { useSesion } from "@/lib/auth";
 import { useIdioma } from "@/lib/i18n/cliente";
 
-export default function Navbar({ admin = false }: { admin?: boolean }) {
+export default function Navbar({ admin: adminServidor = false }: { admin?: boolean }) {
   const [abierto, setAbierto] = useState(false);
   const [bajado, setBajado] = useState(false);
   const ruta = usePathname();
-  const { sesion } = useSesion();
+  const { cargando, sesion } = useSesion();
+  // El servidor decide quién es admin; al cerrar sesión se oculta al instante sin esperar a recargar.
+  const admin = adminServidor && (cargando || !!sesion);
   const { t } = useIdioma();
   const enlaces = [
     { href: "/#como-funciona", texto: t.nav.comoFunciona },

@@ -104,6 +104,7 @@ function Contenido({ sesion }: { sesion: Sesion }) {
           onClick={async () => {
             await cerrarSesion();
             router.push("/");
+            router.refresh();
           }}
         >
           {c.cerrarSesion}
