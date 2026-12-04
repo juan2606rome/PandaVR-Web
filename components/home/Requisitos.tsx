@@ -33,10 +33,10 @@ export default async function Requisitos() {
           <p className="mt-4 max-w-xl text-lg text-suave">{requisitos.texto}</p>
         </Revelar>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Revelar className="h-full">
+          <Revelar desde="izquierda" className="h-full">
             <Lista titulo={requisitos.enPc} icono="pc" items={requisitos.pc} />
           </Revelar>
-          <Revelar retraso={0.06} className="h-full">
+          <Revelar desde="derecha" retraso={0.1} className="h-full">
             <Lista titulo={requisitos.enCelular} icono="celular" items={requisitos.celular} />
           </Revelar>
         </div>

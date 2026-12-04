@@ -7,10 +7,10 @@ export default async function Faq() {
   return (
     <section id="faq" className="scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto grid max-w-[1200px] gap-12 px-6 md:px-8 lg:grid-cols-[1fr_1.6fr]">
-        <Revelar>
+        <Revelar desde="izquierda">
           <h2 className="t-seccion">{t.faq.titulo}</h2>
         </Revelar>
-        <Revelar retraso={0.06}>
+        <Revelar desde="derecha" retraso={0.1}>
           <div className="panel divide-y divide-linea px-6">
             {t.faq.lista.map((q) => (
               <details key={q.p} className="group">

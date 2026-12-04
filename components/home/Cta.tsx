@@ -7,7 +7,7 @@ export default async function Cta() {
   return (
     <section className="pb-16 md:pb-24">
       <div className="mx-auto max-w-[1200px] px-6 md:px-8">
-        <Revelar>
+        <Revelar desde="escala">
           <div className="panel panel-fuerte flex flex-col gap-8 p-8 md:flex-row md:items-center md:justify-between md:p-12">
             <div className="max-w-xl">
               <h2 className="t-seccion">{t.cta.titulo}</h2>

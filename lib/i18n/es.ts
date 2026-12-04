@@ -286,6 +286,7 @@ export const es = {
     descripcion: "Novedades, guías y notas de desarrollo de PandaVR.",
     vacioTitulo: "Aún no hay entradas",
     vacioTexto: "Publicaremos aquí las novedades y guías de uso.",
+    volver: "← Volver al blog",
   },
   auth: {
     entrarTitulo: "Iniciar sesión",

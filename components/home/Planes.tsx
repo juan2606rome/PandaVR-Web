@@ -15,7 +15,7 @@ export default async function Planes({ titulo }: { titulo?: string }) {
       </Revelar>
       <div className="mt-10 grid gap-6 md:grid-cols-2 md:items-stretch">
         {planes.map((p, i) => (
-          <Revelar key={p.id} retraso={i * 0.06} className="h-full">
+          <Revelar key={p.id} desde={i ? "derecha" : "izquierda"} retraso={i * 0.1} className="h-full">
             <article
               className={`panel flex h-full flex-col p-7 ${p.destacado ? "panel-fuerte" : ""}`}
             >

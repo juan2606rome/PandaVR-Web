@@ -24,7 +24,7 @@ export default async function Pasos() {
                     className="absolute bottom-0 left-4 top-4 w-px bg-linea-fuerte md:bottom-auto md:h-px md:w-[calc(100%+2rem)]"
                   />
                 )}
-                <Revelar retraso={i * 0.06} className="md:flex md:flex-1 md:flex-col">
+                <Revelar desde={(["izquierda", "escala", "derecha"] as const)[i]} retraso={i * 0.1} className="md:flex md:flex-1 md:flex-col">
                   <div className="relative flex size-8 items-center justify-center rounded-full bg-white text-sm font-semibold text-acento-fuerte shadow-ventana tabular-nums">
                     {i + 1}
                   </div>

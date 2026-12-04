@@ -283,6 +283,7 @@ export const en: Diccionario = {
     descripcion: "News, guides and development notes from PandaVR.",
     vacioTitulo: "No posts yet",
     vacioTexto: "We will publish news and how-to guides here.",
+    volver: "← Back to blog",
   },
   auth: {
     entrarTitulo: "Sign in",

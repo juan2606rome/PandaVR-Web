@@ -83,14 +83,14 @@ export default async function PanelPc() {
   return (
     <section id="panel" className="scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-6 md:px-8 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
-        <Revelar>
+        <Revelar desde="izquierda">
           <h2 className="t-seccion">{t.panel.titulo}</h2>
           <p className="mt-4 text-lg text-suave">
             {t.panel.texto}
           </p>
           <p className="mt-4 text-suave">{t.panel.premium}</p>
         </Revelar>
-        <Revelar retraso={0.06}>
+        <Revelar desde="derecha" retraso={0.1}>
           <Ventana p={t.panel} />
         </Revelar>
       </div>

@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import EncabezadoPagina from "@/components/EncabezadoPagina";
+import Revelar from "@/components/Revelar";
+import { listarEntradas } from "@/lib/blog";
+import { fechaLarga } from "@/lib/fecha";
 import { obtenerIdioma } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await obtenerIdioma()).t.blog.titulo };
 }
 
-// Cuando haya entradas: llenar este arreglo (o leerlas de MDX / Supabase).
-const entradas: { slug: string; titulo: string; resumen: string; fecha: string }[] = [];
-
 export default async function Blog() {
-  const { t } = await obtenerIdioma();
+  const { idioma, t } = await obtenerIdioma();
+  const entradas = listarEntradas(idioma);
   return (
     <>
       <EncabezadoPagina titulo={t.blog.titulo} descripcion={t.blog.descripcion} />
@@ -23,10 +25,17 @@ export default async function Blog() {
             </div>
           ) : (
             <ul className="grid gap-6 md:grid-cols-2">
-              {entradas.map((e) => (
-                <li key={e.slug} className="panel p-8">
-                  <h2 className="t-tarjeta">{e.titulo}</h2>
-                  <p className="mt-2 text-suave">{e.resumen}</p>
+              {entradas.map((e, i) => (
+                <li key={e.slug}>
+                  <Revelar desde={i % 2 ? "derecha" : "izquierda"} retraso={i * 0.1} className="h-full">
+                    <Link href={`/blog/${e.slug}`} className="panel block h-full p-8">
+                      <time dateTime={e.fecha} className="text-sm text-tenue">
+                        {fechaLarga(e.fecha, idioma)}
+                      </time>
+                      <h2 className="t-tarjeta mt-2">{e.titulo}</h2>
+                      <p className="mt-2 text-suave">{e.resumen}</p>
+                    </Link>
+                  </Revelar>
                 </li>
               ))}
             </ul>
