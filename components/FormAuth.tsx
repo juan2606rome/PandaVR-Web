@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { iniciarConCorreo, iniciarConGoogle, registrar, reenviarCodigo, verificarCodigo } from "@/lib/auth";
+import { clienteNavegador } from "@/lib/supabase";
+import { mostrarAviso } from "@/lib/aviso";
 import Boton from "./Boton";
 import { useIdioma } from "@/lib/i18n/cliente";
 
@@ -32,6 +34,34 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
     return () => clearTimeout(id);
   }, [espera]);
 
+  // Confirmación (código aquí o enlace en otra pestaña): se avisa y se navega una sola vez.
+  const listo = useRef(false);
+  const confirmada = useCallback(() => {
+    if (listo.current) return;
+    listo.current = true;
+    mostrarAviso(t.aviso.confirmada);
+    router.push(siguiente);
+    router.refresh();
+  }, [router, siguiente, t.aviso.confirmada]);
+
+  // Si el enlace se abre en otra pestaña, esta se entera al aparecer la sesión.
+  useEffect(() => {
+    const c = clienteNavegador();
+    if (!verificando || !c) return;
+    const comprobar = () => void c.auth.getSession().then(({ data }) => data.session && confirmada());
+    const visible = () => document.visibilityState === "visible" && comprobar();
+    const intervalo = setInterval(comprobar, 3000);
+    document.addEventListener("visibilitychange", visible);
+    window.addEventListener("focus", comprobar);
+    const { data } = c.auth.onAuthStateChange((_e, s) => s && confirmada());
+    return () => {
+      clearInterval(intervalo);
+      document.removeEventListener("visibilitychange", visible);
+      window.removeEventListener("focus", comprobar);
+      data.subscription.unsubscribe();
+    };
+  }, [verificando, confirmada]);
+
   const esLimite = (e: unknown) => {
     const x = e as { code?: string; status?: number };
     return x?.code === "over_email_send_rate_limit" || x?.status === 429;
@@ -44,8 +74,7 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
     setOcupado(true);
     try {
       await verificarCodigo(verificando, codigo);
-      router.push(siguiente);
-      router.refresh();
+      confirmada();
     } catch (err) {
       setError(esLimite(err) ? a.limiteEnvios : err instanceof Error && err.message.startsWith("Cuentas no disponibles") ? t.comun.cuentasNoDisponibles : a.codigoError);
       setOcupado(false);
@@ -118,7 +147,12 @@ export default function FormAuth({ modo, siguiente = "/cuenta" }: { modo: "entra
   if (verificando) {
     return (
       <form onSubmit={verificar} className="panel max-w-md p-8">
-        <p>{a.verificarTexto.replace("{correo}", verificando)}</p>
+        <p>
+          {a.verificarTexto
+            .replace("{correo}", verificando)
+            .split("**")
+            .map((s, i) => (i % 2 ? <strong key={i}>{s}</strong> : s))}
+        </p>
         <label htmlFor={`${id}-codigo`} className="mt-5 block text-sm text-suave">
           {a.codigo}
         </label>

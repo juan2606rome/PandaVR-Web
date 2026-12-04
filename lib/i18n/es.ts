@@ -306,7 +306,7 @@ export const es = {
     registrate: "Regístrate",
     errorClave: "La contraseña debe tener al menos 8 caracteres.",
     errorGeneral: "No pudimos completar la solicitud. Revisa tus datos e inténtalo de nuevo.",
-    verificarTexto: "Te enviamos un correo a {correo} con un enlace y un código de 8 dígitos. Abre el enlace o escribe el código aquí. Vencen en 10 minutos.",
+    verificarTexto: "Te enviamos un correo a {correo}. Abre el enlace **o escribe aquí el código de 8 dígitos**. Vencen en 10 minutos.",
     codigo: "Código de 8 dígitos",
     verificar: "Verificar",
     codigoError: "Código incorrecto o vencido. Revisa el último correo o pide uno nuevo.",
@@ -332,7 +332,7 @@ export const es = {
     confirmar: "Repite la contraseña",
     boton: "Cambiar contraseña",
     noCoinciden: "Las contraseñas no coinciden.",
-    expirado: "El enlace no es válido o ya expiró. Pide uno nuevo.",
+    expirado: "El enlace venció o ya se usó. Pide uno nuevo.",
     pedirOtro: "Pedir otro enlace",
   },
   soporte: {
@@ -352,6 +352,11 @@ export const es = {
     enviar: "Enviar",
     enviado: "Recibimos tu mensaje. Te responderemos por correo.",
     error: "No pudimos enviar tu mensaje. Revisa los datos e inténtalo de nuevo.",
+  },
+  aviso: {
+    clave: "Contraseña cambiada",
+    confirmada: "Cuenta confirmada",
+    sesionCerrada: "Sesión cerrada",
   },
   eliminar: {
     titulo: "Eliminar mi cuenta",
@@ -458,7 +463,6 @@ export const es = {
     procesando: "Procesando el pago, se actualizará en unos segundos.",
     pagoOk: "Pago recibido. Ya tienes Premium.",
     pagoError: "No pudimos confirmar el pago de PayPal. Si te cobraron, escríbenos.",
-    claveOk: "Contraseña actualizada.",
     premiumActiva:
       "Premium activa 2 mandos, seguimiento de posición, Guardián, pantallas y simulación con un pago único.",
     verPrecios: "Ver precios",

@@ -3,12 +3,13 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { cambiarClave, recuperar, useSesion } from "@/lib/auth";
+import { cambiarClave, recuperar, restablecerClave, useSesion } from "@/lib/auth";
+import { mostrarAviso } from "@/lib/aviso";
 import { useIdioma } from "@/lib/i18n/cliente";
 import Boton from "./Boton";
 
-/** `recuperar`: pide el enlace por correo. `restablecer`: elige la clave nueva con la sesión de recuperación. */
-export default function FormClave({ modo }: { modo: "recuperar" | "restablecer" }) {
+/** `recuperar`: pide el enlace por correo. `restablecer`: clave nueva; con `tokenHash` (del correo) se canjea al enviar, sin él exige sesión. */
+export default function FormClave({ modo, tokenHash }: { modo: "recuperar" | "restablecer"; tokenHash?: string }) {
   const id = useId();
   const router = useRouter();
   const { t } = useIdioma();
@@ -16,6 +17,7 @@ export default function FormClave({ modo }: { modo: "recuperar" | "restablecer" 
   const [error, setError] = useState("");
   const [enviado, setEnviado] = useState(false);
   const [ocupado, setOcupado] = useState(false);
+  const [vencido, setVencido] = useState(false);
   const r = t.restablecer;
 
   async function enviar(e: React.FormEvent<HTMLFormElement>) {
@@ -43,15 +45,19 @@ export default function FormClave({ modo }: { modo: "recuperar" | "restablecer" 
     if (clave !== datos.get("repite")) return setError(r.noCoinciden);
     setOcupado(true);
     try {
-      await cambiarClave(clave);
-      router.push("/cuenta?clave=ok");
-    } catch {
-      setError(t.auth.errorGeneral);
+      if (tokenHash) await restablecerClave(tokenHash, clave);
+      else await cambiarClave(clave);
+      mostrarAviso(t.aviso.clave);
+      router.push("/cuenta");
+      router.refresh();
+    } catch (err) {
+      if (err instanceof Error && err.message === "enlace") setVencido(true);
+      else setError(t.auth.errorGeneral);
       setOcupado(false);
     }
   }
 
-  if (modo === "restablecer" && !cargando && !sesion) {
+  if (modo === "restablecer" && (vencido || (!tokenHash && !cargando && !sesion))) {
     return (
       <div className="max-w-md panel p-8">
         <p role="alert" className="text-error">{r.expirado}</p>
@@ -89,7 +95,7 @@ export default function FormClave({ modo }: { modo: "recuperar" | "restablecer" 
         </>
       )}
       <p role="alert" className="mt-4 min-h-6 text-sm text-error">{error}</p>
-      <Boton type="submit" className="mt-2 w-full" disabled={ocupado || (modo === "restablecer" && cargando)}>
+      <Boton type="submit" className="mt-2 w-full" disabled={ocupado || (modo === "restablecer" && !tokenHash && cargando)}>
         {modo === "recuperar" ? t.recuperar.boton : r.boton}
       </Boton>
     </form>

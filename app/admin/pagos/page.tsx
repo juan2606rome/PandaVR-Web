@@ -1,3 +1,4 @@
+import { fechaHora } from "@/lib/fecha";
 import type { Metadata } from "next";
 import EncabezadoPagina from "@/components/EncabezadoPagina";
 import AdminNav from "@/components/AdminNav";
@@ -40,7 +41,7 @@ export default async function Pagos() {
                 <tbody className="divide-y divide-linea">
                   {data!.map((p) => (
                     <tr key={`${p.proveedor}${p.referencia}`}>
-                      <td className={`${td} whitespace-nowrap`}>{new Date(p.creado).toLocaleString(idioma)}</td>
+                      <td className={`${td} whitespace-nowrap`}>{fechaHora(p.creado, idioma)}</td>
                       <td className={td}>{p.proveedor}</td>
                       <td className={`${td} break-all`}>{p.referencia}</td>
                       <td className={`${td} whitespace-nowrap`}>{(p.monto_centavos / 100).toFixed(2)} {p.moneda}</td>

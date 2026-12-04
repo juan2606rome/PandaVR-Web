@@ -4,6 +4,8 @@ const trazos = {
   pc: "M4 5h16v11H4zM9 20h6M12 16v4",
   celular: "M8 3h8a1 1 0 011 1v16a1 1 0 01-1 1H8a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h2",
   mas: "M12 5v14M5 12h14",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  alerta: "M12 8v5M12 16.5v.01M12 3l9.5 17h-19z",
   menu: "M4 8h16M4 16h16",
   cerrar: "M6 6l12 12M18 6L6 18",
   escudo: "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z",

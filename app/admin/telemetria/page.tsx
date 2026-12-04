@@ -1,3 +1,4 @@
+import { fechaHora } from "@/lib/fecha";
 import type { Metadata } from "next";
 import Link from "next/link";
 import EncabezadoPagina from "@/components/EncabezadoPagina";
@@ -173,7 +174,7 @@ export default async function Telemetria({ searchParams }: PageProps<"/admin/tel
                   <li key={e.id}>
                     <details className="group py-2">
                       <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                        <span className="text-tenue">{new Date(e.creado).toLocaleString(idioma)}</span> · {e.origen} · <strong className="font-medium">{e.tipo}</strong> · {e.version ?? "—"} · {e.so ?? "—"} · {e.dispositivo ?? "—"} · {a.cuenta}: {e.user_id ? (correos.get(e.user_id) || e.user_id) : a.anonimo}
+                        <span className="text-tenue">{fechaHora(e.creado, idioma)}</span> · {e.origen} · <strong className="font-medium">{e.tipo}</strong> · {e.version ?? "—"} · {e.so ?? "—"} · {e.dispositivo ?? "—"} · {a.cuenta}: {e.user_id ? (correos.get(e.user_id) || e.user_id) : a.anonimo}
                       </summary>
                       <pre className="mt-2 max-h-80 overflow-auto rounded-xl bg-hundido p-3 text-xs">{JSON.stringify(e.datos, null, 2)}</pre>
                     </details>

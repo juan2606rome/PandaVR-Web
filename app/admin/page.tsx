@@ -1,3 +1,4 @@
+import { fechaHora } from "@/lib/fecha";
 import type { Metadata } from "next";
 import EncabezadoPagina from "@/components/EncabezadoPagina";
 import AdminNav from "@/components/AdminNav";
@@ -21,7 +22,7 @@ export default async function Usuarios({ searchParams }: PageProps<"/admin">) {
   const { idioma, t } = await obtenerIdioma();
   const a = t.admin;
   const q = String((await searchParams).q ?? "").trim().toLowerCase();
-  const fecha = (v: string | null) => (v ? new Date(v).toLocaleString(idioma) : "—");
+  const fecha = (v: string | null) => (v ? fechaHora(v, idioma) : "—");
 
   // shortcut: solo se leen los primeros 1000 usuarios; con más, buscar con una función SQL.
   const { data } = await admin.auth.admin.listUsers({ perPage: 1000 });

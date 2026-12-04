@@ -58,12 +58,24 @@ export async function reenviarCodigo(email: string, siguiente = "/cuenta"): Prom
   if (error) throw error;
 }
 
-/** Envía el correo de recuperación. El enlace vuelve por /auth/callback y lleva a /restablecer. */
+/** Envía el correo de recuperación. El enlace lleva a /restablecer?token_hash=…; la sesión solo se crea al enviar la clave nueva. */
 export async function recuperar(email: string) {
   const { error } = await cliente().auth.resetPasswordForEmail(email, {
-    redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent("/restablecer")}`,
+    redirectTo: `${location.origin}/restablecer`,
   });
   if (error) throw error;
+}
+
+/** Canjea el token del correo y fija la clave nueva. Lanza "enlace" si el token venció o ya se usó. */
+export async function restablecerClave(tokenHash: string, password: string) {
+  const c = cliente();
+  const { error: e1 } = await c.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" });
+  if (e1) throw new Error("enlace");
+  const { error } = await c.auth.updateUser({ password });
+  if (error) {
+    await c.auth.signOut().catch(() => {});
+    throw error;
+  }
 }
 
 export async function cambiarClave(password: string) {

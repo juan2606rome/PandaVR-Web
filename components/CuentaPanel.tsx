@@ -7,6 +7,7 @@ import RequiereSesion from "./RequiereSesion";
 import Boton from "./Boton";
 import BotonComprar from "./BotonComprar";
 import EliminarDialogo from "./EliminarDialogo";
+import { mostrarAviso } from "@/lib/aviso";
 import { cerrarSesion, usePlan, type Sesion } from "@/lib/auth";
 import { clienteNavegador } from "@/lib/supabase";
 import { useIdioma } from "@/lib/i18n/cliente";
@@ -38,7 +39,6 @@ function Contenido({ sesion }: { sesion: Sesion }) {
   const params = useSearchParams();
   const pago = params.get("pago");
   const orden = params.get("token");
-  const claveOk = params.get("clave") === "ok";
   const { plan: id, recargar } = usePlan(sesion.id);
   const plan = t.planes.lista.find((p) => p.id === id)!;
   const [dispositivos, setDispositivos] = useState<Disp[]>([]);
@@ -89,11 +89,6 @@ function Contenido({ sesion }: { sesion: Sesion }) {
 
   return (
     <div className="space-y-6">
-      {claveOk && (
-        <p role="status" className={tarjeta}>
-          {c.claveOk}
-        </p>
-      )}
       <div className={`${tarjeta} flex flex-wrap items-center justify-between gap-4`}>
         <div>
           <p className="text-suave">{c.cuenta}</p>
@@ -103,6 +98,7 @@ function Contenido({ sesion }: { sesion: Sesion }) {
           variante="secundario"
           onClick={async () => {
             await cerrarSesion();
+            mostrarAviso(t.aviso.sesionCerrada);
             router.push("/");
             router.refresh();
           }}
@@ -171,6 +167,7 @@ function Contenido({ sesion }: { sesion: Sesion }) {
               const r = await fetch("/api/cuenta/eliminar", { method: "POST" });
               if (!r.ok) throw new Error();
               await cerrarSesion().catch(() => {});
+              mostrarAviso(t.eliminar.hecho);
               router.push("/?cuenta=eliminada");
             }}
           />

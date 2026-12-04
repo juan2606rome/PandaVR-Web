@@ -220,3 +220,26 @@
     transform: translateX(32px);
   }
 }
+
+/* Revelar: la clase `revelar` la pone JS (sin JS el contenido se ve); `revelar-visto` la anima. */
+@media (prefers-reduced-motion: no-preference) {
+  .revelar {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 550ms ease-out, transform 550ms ease-out;
+  }
+  .revelar.revelar-visto {
+    opacity: 1;
+    transform: none;
+  }
+  .aviso-entra {
+    animation: aviso-entra 250ms ease-out;
+  }
+}
+
+@keyframes aviso-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}

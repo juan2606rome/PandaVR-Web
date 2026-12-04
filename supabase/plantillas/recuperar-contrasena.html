@@ -6,7 +6,7 @@
   <h2 style="text-align:center;margin:0 0 16px">Restablece tu contraseña</h2>
   <p>Pediste crear o cambiar la contraseña de tu cuenta de PandaVR. Pulsa el botón para elegir una nueva:</p>
   <p style="text-align:center;margin:24px 0">
-    <a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=recovery&next=/restablecer"
+    <a href="{{ .SiteURL }}/restablecer?token_hash={{ .TokenHash }}"
        style="background:#1E2638;color:#F7F8FB;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600">Elegir contraseña nueva</a>
   </p>
   <p style="color:#5B6478;font-size:13px">El enlace vence en 10 minutos y solo sirve una vez. Si no lo pediste, ignora este correo: tu contraseña no cambia.</p>

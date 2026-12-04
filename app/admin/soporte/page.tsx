@@ -1,3 +1,4 @@
+import { fechaHora } from "@/lib/fecha";
 import type { Metadata } from "next";
 import Link from "next/link";
 import EncabezadoPagina from "@/components/EncabezadoPagina";
@@ -41,7 +42,7 @@ export default async function Soporte({ searchParams }: PageProps<"/admin/soport
               <li key={s.id} className="panel p-6">
                 <details>
                   <summary className="cursor-pointer list-none text-sm [&::-webkit-details-marker]:hidden">
-                    <span className="text-tenue">{new Date(s.creado).toLocaleString(idioma)}</span> · <strong className="font-medium">{s.nombre}</strong> · {s.email} · {categorias[s.categoria] ?? s.categoria}
+                    <span className="text-tenue">{fechaHora(s.creado, idioma)}</span> · <strong className="font-medium">{s.nombre}</strong> · {s.email} · {categorias[s.categoria] ?? s.categoria}
                   </summary>
                   <p className="mt-4 whitespace-pre-wrap break-words">{s.mensaje}</p>
                   <form action={notaSoporte.bind(null, s.id)} className="mt-4">

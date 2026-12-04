@@ -303,7 +303,7 @@ export const en: Diccionario = {
     registrate: "Sign up",
     errorClave: "The password must be at least 8 characters long.",
     errorGeneral: "We could not complete the request. Check your details and try again.",
-    verificarTexto: "We sent an email to {correo} with a link and an 8-digit code. Open the link or type the code here. They expire in 10 minutes.",
+    verificarTexto: "We sent an email to {correo}. Open the link **or type the 8-digit code here**. They expire in 10 minutes.",
     codigo: "8-digit code",
     verificar: "Verify",
     codigoError: "Incorrect or expired code. Check the latest email or request a new one.",
@@ -329,7 +329,7 @@ export const en: Diccionario = {
     confirmar: "Repeat the password",
     boton: "Change password",
     noCoinciden: "The passwords do not match.",
-    expirado: "The link is not valid or has expired. Request a new one.",
+    expirado: "The link has expired or was already used. Request a new one.",
     pedirOtro: "Request another link",
   },
   soporte: {
@@ -349,6 +349,11 @@ export const en: Diccionario = {
     enviar: "Send",
     enviado: "We got your message. We will reply by email.",
     error: "We could not send your message. Check the details and try again.",
+  },
+  aviso: {
+    clave: "Password changed",
+    confirmada: "Account confirmed",
+    sesionCerrada: "Signed out",
   },
   eliminar: {
     titulo: "Delete my account",
@@ -455,7 +460,6 @@ export const en: Diccionario = {
     procesando: "Processing the payment, it will update in a few seconds.",
     pagoOk: "Payment received. You now have Premium.",
     pagoError: "We could not confirm the PayPal payment. If you were charged, contact us.",
-    claveOk: "Password updated.",
     premiumActiva:
       "Premium unlocks 2 controllers, position tracking, Guardian, screens and simulation with a one-time payment.",
     verPrecios: "See pricing",

@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Proveedores from "@/components/Proveedores";
+import AvisoGlobal from "@/components/AvisoGlobal";
 import { obtenerIdioma } from "@/lib/i18n";
 import { datosAdmin } from "@/lib/admin";
 
@@ -35,6 +36,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Proveedores valor={valor}>
           <Navbar admin={esAdmin} />
+          <AvisoGlobal />
           <main id="contenido" className="flex-1">
             {children}
           </main>

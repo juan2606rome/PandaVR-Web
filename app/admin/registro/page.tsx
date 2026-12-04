@@ -1,3 +1,4 @@
+import { fechaHora } from "@/lib/fecha";
 import type { Metadata } from "next";
 import Link from "next/link";
 import EncabezadoPagina from "@/components/EncabezadoPagina";
@@ -76,7 +77,7 @@ export default async function Registro({ searchParams }: PageProps<"/admin/regis
                   <li key={e.id}>
                     <details className="py-2">
                       <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                        <span className="text-tenue">{new Date(e.creado).toLocaleString(idioma)}</span> · <strong className="font-medium">{e.tipo}</strong> · {e.email ?? "—"} · {e.actor ?? "—"}
+                        <span className="text-tenue">{fechaHora(e.creado, idioma)}</span> · <strong className="font-medium">{e.tipo}</strong> · {e.email ?? "—"} · {e.actor ?? "—"}
                       </summary>
                       <pre className="mt-2 max-h-80 overflow-auto rounded-xl bg-hundido p-3 text-xs">{JSON.stringify(e.detalle, null, 2)}</pre>
                     </details>
