@@ -1,5 +1,6 @@
 import type { Fila, Plan } from "../datos";
 import type { Diccionario } from "./es";
+import { DIAS_REEMBOLSO as D } from "../politicas";
 
 const planes: Plan[] = [
   {
@@ -23,7 +24,7 @@ const planes: Plan[] = [
     incluye: [
       "Everything in the Free plan",
       "2 controllers",
-      "Position tracking (ping-pong balls and ARCore)",
+      "Position tracking (ARCore and ping-pong balls, experimental)",
       "Guardian",
       "Floating screens",
       "Simulation",
@@ -37,7 +38,7 @@ const comparacion: Fila[] = [
   { fila: "ALVR headset with a quality preset and wide angle", gratis: true, premium: true },
   { fila: "Hands tracked with the camera", gratis: true, premium: true },
   { fila: "Controllers", gratis: "1, rotation only", premium: "2" },
-  { fila: "Position tracking (ping-pong balls and ARCore)", gratis: false, premium: true },
+  { fila: "Position tracking (ARCore and ping-pong balls, experimental)", gratis: false, premium: true },
   { fila: "Guardian", gratis: false, premium: true },
   { fila: "Floating screens", gratis: false, premium: true },
   { fila: "Simulation", gratis: false, premium: true },
@@ -82,9 +83,12 @@ export const en: Diccionario = {
     privacidad: "Privacy and telemetry",
     terminosCorto: "Terms",
     privacidadCorto: "Privacy",
+    reembolsos: "Refund policy",
+    reembolsosCorto: "Refunds",
   },
   hero: {
     titulo: "Your phone is your VR headset",
+    accesoAnticipado: "Early access",
     texto:
       "Play SteamVR on your PC over Wi-Fi with the phone you already own. Use another phone or ping-pong balls as controllers.",
     descargar: "Download for free",
@@ -127,6 +131,7 @@ export const en: Diccionario = {
   },
   funciones: {
     titulo: "What your phone does inside virtual reality",
+    experimental: "Experimental",
     bloques: [
       {
         titulo: "Six degrees of freedom",
@@ -140,6 +145,7 @@ export const en: Diccionario = {
       {
         titulo: "Ping-pong balls",
         texto: "Two balls in your hands are your controllers: the PC webcam tracks them and your phone adds the rotation.",
+        experimental: true,
       },
       {
         titulo: "SteamVR on your PC",
@@ -161,7 +167,7 @@ export const en: Diccionario = {
     interruptores: [
       { nombre: "Controllers", detalle: "1 controller on Free, 2 with Premium" },
       { nombre: "Guardian", detalle: "Warns you when you get close to a boundary" },
-      { nombre: "Position tracking", detalle: "Ping-pong balls and ARCore" },
+      { nombre: "Position tracking", detalle: "ARCore and ping-pong balls (experimental)" },
     ],
   },
   privacidadHome: {
@@ -209,6 +215,10 @@ export const en: Diccionario = {
     comprarWompi: "Buy with Wompi (COP)",
     comprarPaypal: "Buy with PayPal (USD)",
     errorPago: "We could not start the payment. Please try again.",
+    precioAnticipado:
+      "Early access price: it will go up when the stable version is released. If you buy now, you keep Premium and every future improvement without paying again.",
+    reembolso: `Refund within ${D} days`,
+    accesoReembolso: `Early access · Refund within ${D} days`,
   },
   faq: {
     titulo: "Frequently asked questions",
@@ -229,6 +239,14 @@ export const en: Diccionario = {
       {
         p: "How much does it cost?",
         r: "There is a Free plan with one controller and rotation only, and a Premium plan for a one-time payment of 3 USD (12,000 COP). No subscriptions.",
+      },
+      {
+        p: "What does early access mean?",
+        r: "PandaVR is still in development: you can use it today and it improves over time. Features marked Experimental, such as ping-pong balls, may fail or change. The current price is an early access price and will go up with the stable version; if you buy now, you keep Premium and future improvements without paying again.",
+      },
+      {
+        p: "Can I ask for a refund?",
+        r: `Yes. You can ask within ${D} days of purchase, no reason needed. Write to us from Support under "License or payment". The details are in the refund policy.`,
       },
       {
         p: "What data do you collect?",
@@ -488,6 +506,31 @@ export const en: Diccionario = {
   },
   legal: {
     actualizacion: "Last updated: December 2026. Draft pending legal review.",
+    reembolsos: {
+      titulo: "Refund policy",
+      actualizacion: "Last updated: December 4, 2026",
+      intro: "We want you to buy with peace of mind. Here is what you need to know, in short.",
+      plazoH: "Time limit",
+      plazo: `You can ask for a refund within ${D} days of purchase, without having to explain why.`,
+      unoH: "One refund per account",
+      uno: "If you buy again after a refund, the new purchase is not refundable, unless the problem is on our side or the law requires it.",
+      comoH: "How to ask",
+      comoA: "Write to us from",
+      comoLink: "Support",
+      comoB: "choosing \"License or payment\" and use your account email.",
+      despuesH: "What happens next",
+      despues: [
+        "We return the money to the same payment method. International payments are processed by Creem, our official reseller; payments in Colombia, by Wompi.",
+        "We approve it within 5 business days at most. Your bank may take longer to show it.",
+        "Your plan goes back to Free and Premium features are turned off in the PC app when the session renews (at most 30 days offline).",
+      ],
+      accesoH: "Early access",
+      acceso:
+        "PandaVR is in development. Features marked Experimental, for example ping-pong balls, may fail or change.",
+      derechosH: "Your rights",
+      derechos:
+        "This policy does not limit the rights the law gives you. In Colombia, these include the right of withdrawal and payment reversal under the Consumer Statute (Law 1480 of 2011).",
+    },
     privacidad: {
       titulo: "Privacy and telemetry",
       intro:
@@ -538,7 +581,7 @@ export const en: Diccionario = {
         "You are responsible for keeping your account secure and for everything that happens with it. You must give us a valid email address.",
       licenciaH: "License and plans",
       licencia:
-        "The Free plan has limited features (one controller, rotation only). The Premium plan is paid once and activates the license on your account. The license is personal and non-transferable. Refund conditions will be shown at checkout. The app works offline for up to 30 days and renews itself when you open PandaVR with internet.",
+        "The Free plan has limited features (one controller, rotation only). The Premium plan is paid once and activates the license on your account. The license is personal and non-transferable. You can ask for a refund under the refund policy. The app works offline for up to 30 days and renews itself when you open PandaVR with internet.",
       usoH: "Acceptable use",
       uso: [
         "Do not copy, sell or redistribute the app or your license.",
@@ -551,6 +594,9 @@ export const en: Diccionario = {
       garantiaH: "Warranty and liability",
       garantia:
         "PandaVR is provided as is. Performance depends on your PC, your phone and your network, and we cannot guarantee it will work with every game or device. To the extent permitted by law, we are not liable for indirect damages.",
+      accesoH: "Early access and refunds",
+      acceso: `PandaVR is in early access: it is still in development and features marked Experimental may fail or change. You can ask for a refund of your purchase within ${D} days, no reason needed. The details are in the`,
+      accesoLink: "refund policy",
       datosH: "Personal data",
       datosA: "How data is handled is explained in the",
       datosLink: "privacy policy",

@@ -12,6 +12,9 @@ export default async function Hero() {
       <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 px-6 md:px-8 lg:grid-cols-[4.2fr_7.8fr] lg:gap-6">
         <div>
           <Revelar>
+            <p className="mb-5 inline-flex rounded-full border border-acento/30 bg-acento/10 px-3 py-1 text-sm font-medium text-acento-fuerte">
+              {t.hero.accesoAnticipado}
+            </p>
             <h1 className="t-hero max-w-xl">{t.hero.titulo}</h1>
           </Revelar>
           <Revelar retraso={0.06}>

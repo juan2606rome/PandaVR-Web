@@ -1,6 +1,7 @@
 import type { Fila, Plan } from "../datos";
+import { DIAS_REEMBOLSO as D } from "../politicas";
 
-type Bloque = { titulo: string; texto: string };
+type Bloque = { titulo: string; texto: string; experimental?: boolean };
 
 const planes: Plan[] = [
   {
@@ -24,7 +25,7 @@ const planes: Plan[] = [
     incluye: [
       "Todo lo del plan Gratis",
       "2 mandos",
-      "Seguimiento de posición (pelotas de ping-pong y ARCore)",
+      "Seguimiento de posición (ARCore y pelotas de ping-pong, experimental)",
       "Guardián",
       "Pantallas flotantes",
       "Simulación",
@@ -38,7 +39,7 @@ const comparacion: Fila[] = [
   { fila: "Visor ALVR con preset de calidad y gran angular", gratis: true, premium: true },
   { fila: "Manos con la cámara", gratis: true, premium: true },
   { fila: "Mandos", gratis: "1, solo rotación", premium: "2" },
-  { fila: "Seguimiento de posición (pelotas de ping-pong y ARCore)", gratis: false, premium: true },
+  { fila: "Seguimiento de posición (ARCore y pelotas de ping-pong, experimental)", gratis: false, premium: true },
   { fila: "Guardián", gratis: false, premium: true },
   { fila: "Pantallas flotantes", gratis: false, premium: true },
   { fila: "Simulación", gratis: false, premium: true },
@@ -58,6 +59,7 @@ const bloques: Bloque[] = [
   {
     titulo: "Pelotas de ping-pong",
     texto: "Dos pelotas en tus manos son tus mandos: la webcam del PC las sigue y el celular aporta el giro.",
+    experimental: true,
   },
   {
     titulo: "SteamVR en tu PC",
@@ -103,9 +105,12 @@ export const es = {
     privacidad: "Privacidad y telemetría",
     terminosCorto: "Términos",
     privacidadCorto: "Privacidad",
+    reembolsos: "Política de reembolsos",
+    reembolsosCorto: "Reembolsos",
   },
   hero: {
     titulo: "Tu celular es tu visor VR",
+    accesoAnticipado: "Acceso anticipado",
     texto:
       "Juega SteamVR en tu PC por Wi-Fi con el celular que ya tienes. Mandos con otro celular o con pelotas de ping-pong.",
     descargar: "Descargar gratis",
@@ -149,6 +154,7 @@ export const es = {
   },
   funciones: {
     titulo: "Lo que hace tu celular dentro de la realidad virtual",
+    experimental: "Experimental",
     bloques,
   },
   panel: {
@@ -164,7 +170,7 @@ export const es = {
     interruptores: [
       { nombre: "Mandos", detalle: "1 mando en Gratis, 2 con Premium" },
       { nombre: "Guardián", detalle: "Avisa cuando te acercas a un límite" },
-      { nombre: "Seguimiento de posición", detalle: "Pelotas de ping-pong y ARCore" },
+      { nombre: "Seguimiento de posición", detalle: "ARCore y pelotas de ping-pong (experimental)" },
     ],
   },
   privacidadHome: {
@@ -212,6 +218,10 @@ export const es = {
     comprarWompi: "Comprar con Wompi (COP)",
     comprarPaypal: "Comprar con PayPal (USD)",
     errorPago: "No pudimos iniciar el pago. Inténtalo de nuevo.",
+    precioAnticipado:
+      "Precio de acceso anticipado: subirá cuando salga la versión estable. Si compras ahora, conservas Premium y todas las mejoras futuras sin pagar de nuevo.",
+    reembolso: `Reembolso en ${D} días`,
+    accesoReembolso: `Acceso anticipado · Reembolso en ${D} días`,
   },
   faq: {
     titulo: "Preguntas frecuentes",
@@ -232,6 +242,14 @@ export const es = {
       {
         p: "¿Cuánto cuesta?",
         r: "Hay un plan Gratis con un mando y solo rotación, y un plan Premium de 3 USD (12.000 COP) de pago único. No hay suscripciones.",
+      },
+      {
+        p: "¿Qué significa acceso anticipado?",
+        r: "PandaVR está en desarrollo: ya puedes usarlo y mejora con el tiempo. Las funciones marcadas como Experimental, como las pelotas de ping-pong, pueden fallar o cambiar. El precio actual es de acceso anticipado y subirá con la versión estable; si compras ahora, conservas Premium y las mejoras futuras sin pagar de nuevo.",
+      },
+      {
+        p: "¿Puedo pedir un reembolso?",
+        r: `Sí. Puedes pedirlo dentro de los ${D} días siguientes a la compra, sin explicar el motivo. Escríbenos desde Soporte, en «Licencia o pago». Los detalles están en la política de reembolsos.`,
       },
       {
         p: "¿Qué datos recogen?",
@@ -491,6 +509,31 @@ export const es = {
   },
   legal: {
     actualizacion: "Última actualización: diciembre de 2026. Borrador pendiente de revisión legal.",
+    reembolsos: {
+      titulo: "Política de reembolsos",
+      actualizacion: "Última actualización: 4 de diciembre de 2026",
+      intro: "Queremos que compres con tranquilidad. Esto es lo que necesitas saber, en pocas palabras.",
+      plazoH: "Plazo",
+      plazo: `Puedes pedir el reembolso dentro de los ${D} días siguientes a la compra, sin tener que explicar el motivo.`,
+      unoH: "Un reembolso por cuenta",
+      uno: "Si vuelves a comprar después de un reembolso, la nueva compra no es reembolsable, salvo que el fallo sea nuestro o que la ley lo exija.",
+      comoH: "Cómo pedirlo",
+      comoA: "Escríbenos desde",
+      comoLink: "Soporte",
+      comoB: "eligiendo «Licencia o pago» y usa el correo de tu cuenta.",
+      despuesH: "Qué pasa después",
+      despues: [
+        "Devolvemos el dinero al mismo medio de pago. Los pagos internacionales los procesa Creem, nuestro revendedor oficial; los pagos en Colombia, Wompi.",
+        "Lo aprobamos en un máximo de 5 días hábiles. Tu banco puede tardar más en reflejarlo.",
+        "Tu plan vuelve a Gratis y las funciones Premium se desactivan en la app del PC cuando se renueva la sesión (como máximo, 30 días sin conexión).",
+      ],
+      accesoH: "Acceso anticipado",
+      acceso:
+        "PandaVR está en desarrollo. Las funciones marcadas como Experimental, por ejemplo las pelotas de ping-pong, pueden fallar o cambiar.",
+      derechosH: "Tus derechos",
+      derechos:
+        "Esta política no limita los derechos que te da la ley. En Colombia, incluyen el derecho de retracto y la reversión del pago del Estatuto del Consumidor (Ley 1480 de 2011).",
+    },
     privacidad: {
       titulo: "Privacidad y telemetría",
       intro:
@@ -541,7 +584,7 @@ export const es = {
         "Eres responsable de mantener segura tu cuenta y de lo que ocurra con ella. Debes darnos un correo válido.",
       licenciaH: "Licencia y planes",
       licencia:
-        "El plan Gratis tiene funciones limitadas (un mando, solo rotación). El plan Premium se paga una sola vez y activa la licencia en tu cuenta. La licencia es personal e intransferible. Las condiciones de reembolso se mostrarán en la compra. La app funciona sin conexión hasta 30 días y se renueva sola al abrir PandaVR con internet.",
+        "El plan Gratis tiene funciones limitadas (un mando, solo rotación). El plan Premium se paga una sola vez y activa la licencia en tu cuenta. La licencia es personal e intransferible. Puedes pedir un reembolso según la política de reembolsos. La app funciona sin conexión hasta 30 días y se renueva sola al abrir PandaVR con internet.",
       usoH: "Uso aceptable",
       uso: [
         "No copies, vendas ni redistribuyas la app ni tu licencia.",
@@ -554,6 +597,9 @@ export const es = {
       garantiaH: "Garantía y responsabilidad",
       garantia:
         "PandaVR se ofrece tal cual. El rendimiento depende de tu PC, tu celular y tu red, y no podemos garantizar que funcione con todos los juegos o equipos. En lo permitido por la ley, no respondemos por daños indirectos.",
+      accesoH: "Acceso anticipado y reembolsos",
+      acceso: `PandaVR está en acceso anticipado: sigue en desarrollo y las funciones marcadas como Experimental pueden fallar o cambiar. Puedes pedir el reembolso de tu compra dentro de los ${D} días siguientes, sin explicar el motivo. Los detalles están en la`,
+      accesoLink: "política de reembolsos",
       datosH: "Datos personales",
       datosA: "El tratamiento de datos se explica en la",
       datosLink: "política de privacidad",

@@ -37,6 +37,11 @@ export default async function Terminos() {
       <h2>{p.garantiaH}</h2>
       <p>{p.garantia}</p>
 
+      <h2>{p.accesoH}</h2>
+      <p>
+        {p.acceso} <Link href="/reembolsos">{p.accesoLink}</Link>.
+      </p>
+
       <h2>{p.datosH}</h2>
       <p>
         {p.datosA} <Link href="/privacidad">{p.datosLink}</Link>.

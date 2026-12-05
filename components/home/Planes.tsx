@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Boton from "../Boton";
 import BotonComprar from "../BotonComprar";
 import Revelar from "../Revelar";
@@ -28,6 +29,14 @@ export default async function Planes({ titulo }: { titulo?: string }) {
               <p className="mt-6 flex-1 text-suave">
                 {p.destacado ? t.planes.destacado : t.planes.gratis}
               </p>
+              {p.destacado && (
+                <p className="mt-4 text-sm text-suave">
+                  {t.planes.precioAnticipado}{" "}
+                  <Link href="/reembolsos" className="enlace">
+                    {t.planes.reembolso}
+                  </Link>
+                </p>
+              )}
               <div className="mt-8">
                 {p.destacado ? (
                   <BotonComprar variante="primario" />

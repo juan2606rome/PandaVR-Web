@@ -27,6 +27,7 @@ export default async function Footer() {
       enlaces: [
         { href: "/terminos", texto: t.footer.terminos },
         { href: "/privacidad", texto: t.footer.privacidad },
+        { href: "/reembolsos", texto: t.footer.reembolsos },
         { href: "/soporte", texto: t.nav.soporte },
       ],
     },
@@ -60,6 +61,7 @@ export default async function Footer() {
           <p className="flex gap-6">
             <Link href="/terminos" className="transition-colors duration-200 hover:text-tinta">{t.footer.terminosCorto}</Link>
             <Link href="/privacidad" className="transition-colors duration-200 hover:text-tinta">{t.footer.privacidadCorto}</Link>
+            <Link href="/reembolsos" className="transition-colors duration-200 hover:text-tinta">{t.footer.reembolsosCorto}</Link>
           </p>
         </div>
       </div>

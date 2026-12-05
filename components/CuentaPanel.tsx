@@ -127,6 +127,11 @@ function Contenido({ sesion }: { sesion: Sesion }) {
             </p>
             <div className="mt-6 max-w-sm">
               <BotonComprar />
+              <p className="mt-3 text-sm text-suave">
+                <Link href="/reembolsos" className="enlace">
+                  {t.planes.accesoReembolso}
+                </Link>
+              </p>
             </div>
           </>
         )}

@@ -24,7 +24,14 @@ export default function Funciones() {
                   <span className="grid size-12 place-items-center rounded-2xl bg-acento/10 text-acento-fuerte">
                     <Icono nombre={iconos[i]} tamaño={24} />
                   </span>
-                  <h3 className="t-tarjeta mt-5">{b.titulo}</h3>
+                  <h3 className="t-tarjeta mt-5">
+                    {b.titulo}
+                    {b.experimental && (
+                      <span className="ml-2 rounded-full border border-acento/30 bg-acento/10 px-2 py-0.5 align-middle text-xs font-medium text-acento-fuerte">
+                        {t.funciones.experimental}
+                      </span>
+                    )}
+                  </h3>
                   <p className="mt-2 text-suave">{b.texto}</p>
                 </article>
               </Revelar>
